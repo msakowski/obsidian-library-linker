@@ -52,6 +52,9 @@ settings:
   bibleQuote:
     name: Biblijos citatų formatavimas
     description: Nustatykite, kaip formatuojamos įterpiamos Biblijos citatos
+    autoInsert:
+      name: Įterpti citatą automatiškai
+      description: Pasirinkus nuorodą iš pasiūlymų, po ja automatiškai įterpiama Biblijos citata. Reikia importuotos Biblijos arba interneto ryšio.
     presets:
       name: Šablonai
       short: Nuoroda + citata
