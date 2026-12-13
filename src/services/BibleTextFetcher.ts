@@ -389,8 +389,8 @@ export class BibleTextFetcher {
 
           // Remove verse number elements
           clone.querySelectorAll('.chapterNum, .verseNum').forEach((el) => el.remove());
-          // WOL: verse number links have class "vl"
-          clone.querySelectorAll('a.vl').forEach((el) => el.remove());
+          // WOL marks verse numbers with "vl" and the first chapter marker with "cl".
+          clone.querySelectorAll('a.vl, a.cl').forEach((el) => el.remove());
 
           const rawText = cleanHtmlText(clone.innerHTML).trim();
           if (rawText) {
@@ -420,8 +420,9 @@ export class BibleTextFetcher {
       return `Book ${book}:${chapter}`;
     }
 
-    const { start, end } = verseRanges[0];
-    const verseText = start === end ? `${start}` : `${start}-${end}`;
+    const verseText = verseRanges
+      .map(({ start, end }) => (start === end ? `${start}` : `${start}-${end}`))
+      .join(',');
 
     return `Book ${book}:${chapter}:${verseText}`;
   }

@@ -27,4 +27,6 @@ Include a minor Changeset for the next release. Publishing the release is a sepa
 
 Implemented on `feat/optional-verse-numbers`: persisted toggle and multi-verse preview, localized controls, shared formatter, offline repository formatting, and online extraction across all selected ranges. Existing imported chapter data and settings remain compatible. Online extraction now rejects incomplete selections instead of returning partial quotes.
 
+The editor treats comma-separated continuation links with verse-only labels as one reference. Both manual commands preserve the entire reference when a selected verse is unavailable. Independently labelled links remain separate quotes.
+
 Automated coverage includes an EPUB import-to-quote test, actual offline/configured/online provider flows with mocked HTTP, cache reuse after toggling, missing verses, source marker cleanup and settings persistence. Desktop/mobile Obsidian verification above remains a manual release check; automated tests do not validate live upstream HTML or the host UI.

@@ -5,7 +5,6 @@ import type { BibleCitationProvider, LinkReplacerSettings, LinkStyles } from '@/
 import {
   findJWLibraryLinks,
   findJWLibraryLinksInLine,
-  parseJWLibraryLink,
   type JWLibraryLinkInfo,
   type ContentSelection,
 } from '@/utils/findJWLibraryLinks';
@@ -185,7 +184,7 @@ export async function insertAllBibleQuotes(
   provider: BibleCitationProvider,
   selection?: ContentSelection,
 ): Promise<InsertQuotesResult> {
-  const links = findJWLibraryLinks(editor, selection);
+  const links = findJWLibraryLinks(editor, selection, settings.suffixInsideLink);
 
   logger.log('insertAllBibleQuotes: found links:', links.length);
 
@@ -205,8 +204,8 @@ export async function insertAllBibleQuotes(
     return { inserted: 0, linksFound: 0, fetchFailed: 0 };
   }
 
-  // Several links can share a line (a multi-range reference, or references
-  // joined by commas). Their quotes are combined into a single change per line:
+  // Several independent references can share a line.
+  // Their quotes are combined into a single change per line:
   // separate changes on the same line would overlap in the transaction.
   const linksByLine = new Map<number, JWLibraryLinkInfo[]>();
   for (const linkInfo of links) {
@@ -326,7 +325,7 @@ export async function insertBibleQuoteAtCursor(
 
   for (const lineNumber of candidateLineNumbers) {
     const lineText = editor.getLine(lineNumber);
-    const links = findJWLibraryLinksInLine(lineText, lineNumber);
+    const links = findJWLibraryLinksInLine(lineText, lineNumber, settings.suffixInsideLink);
     if (links.length > 0) {
       linksOnTargetLine = links;
       targetLineNumber = lineNumber;
@@ -341,21 +340,8 @@ export async function insertBibleQuoteAtCursor(
 
   const quoteTexts: string[] = [];
   for (const linkInfo of linksOnTargetLine) {
-    const reference = parseJWLibraryLink(linkInfo.url);
-    logger.log('reference', reference);
-    if (reference) {
-      const quoteText = await generateBibleQuoteText(
-        {
-          ...linkInfo,
-          reference,
-        },
-        settings,
-        provider,
-      );
-      if (quoteText) {
-        quoteTexts.push(quoteText);
-      }
-    }
+    const quoteText = await generateBibleQuoteText(linkInfo, settings, provider);
+    if (quoteText) quoteTexts.push(quoteText);
   }
 
   if (quoteTexts.length > 0) {
