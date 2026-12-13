@@ -62,10 +62,9 @@ let settings: LinkReplacerSettings;
 
 beforeAll((): void => {
   initializeTestBibleBooks(['E']);
-  const base = createSettings({ language: 'E', bookLength: 'short' });
   settings = {
-    ...base,
-    bibleQuote: { ...base.bibleQuote, template: BIBLE_QUOTE_TEMPLATES.short },
+    ...createSettings({ language: 'E', bookLength: 'short' }),
+    bibleQuote: { template: BIBLE_QUOTE_TEMPLATES.short, autoInsertOnLinkCreation: false },
   };
 });
 
@@ -136,7 +135,8 @@ describe('quoting with only the offline Bible (online fallback off)', (): void =
       getMetadata: () =>
         Promise.resolve(bibleImported ? ({ language: 'E' } as OfflineBibleCorpusMetadata) : null),
       getChapter: () => Promise.resolve(null),
-      getVerseRange: () => Promise.resolve(null),
+      getVerseRange: (reference: BibleReference) =>
+        Promise.resolve(reference.verseRanges?.[0].start === 17 ? 'Available verse.' : null),
     } as unknown as OfflineBibleRepository;
     const online = {
       getCitation: vi.fn(),
@@ -191,6 +191,26 @@ describe('quoting with only the offline Bible (online fallback off)', (): void =
         tooManyChapters: false,
       });
       expect(atCursor.online.getCitation).not.toHaveBeenCalled();
+    },
+  );
+
+  test.each(['bulk', 'cursor'])(
+    'preserves a missing verse error alongside a successful %s quote',
+    async (command) => {
+      const offline = createOfflineOnlyProvider(true);
+      const { editor, changes } = createEditor([
+        `${JOHN_3_16} [Joh 3:17](jwlibrary:///finder?bible=43003017&wtlocale=E)`,
+      ]);
+      const insert = command === 'bulk' ? insertAllBibleQuotes : insertBibleQuoteAtCursor;
+      const result = await insert(editor, offline.settings, offline.provider);
+      expect(result.inserted).toBeTruthy();
+      expect(result.fetchFailed).toBeTruthy();
+      expect(result.fetchError).toBe(
+        'errors.offlineBibleVerseMissing errors.onlineFallbackDisabled',
+      );
+      expect(changes).toHaveLength(1);
+      expect(changes[0].text).toContain('Available verse.');
+      expect(offline.online.getCitation).not.toHaveBeenCalled();
     },
   );
 

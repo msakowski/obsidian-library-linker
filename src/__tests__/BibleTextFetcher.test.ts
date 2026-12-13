@@ -232,6 +232,39 @@ describe('BibleTextFetcher', () => {
         expect(result.error).toBe('No Bible text found for reference');
       });
 
+      test.each([
+        ['explicit gap', false, [16, 18], 18, ''],
+        ['open-ended gap', true, [16, 18], 176, ''],
+        ['explicit missing end', false, [16, 17], 18, ''],
+        ['open chapter end', true, [16, 17], 176, '16 17'],
+      ] as const)(
+        'checks range completeness for %s',
+        async (_, toChapterEnd, verses, end, expected) => {
+          mockedRequestUrl.mockResolvedValue({
+            status: 200,
+            text: verses.map((v) => `<span id="v43-3-${v}-1">${v}</span>`).join(''),
+          });
+          const result = await BibleTextFetcher.fetchBibleText(
+            { book: 43, chapter: 3, verseRanges: [{ start: 16, end, toChapterEnd }] },
+            'E',
+          );
+          expect(result.text).toBe(expected);
+          expect(result.success).toBe(Boolean(expected));
+        },
+      );
+
+      test('allows an intentional NWT omission in a range', async () => {
+        mockedRequestUrl.mockResolvedValue({
+          status: 200,
+          text: '<span id="v40-17-20-1">First</span><span id="v40-17-22-1">Last</span>',
+        });
+        const result = await BibleTextFetcher.fetchBibleText(
+          { book: 40, chapter: 17, verseRanges: [{ start: 20, end: 22 }] },
+          'E',
+        );
+        expect(result.text).toBe('First Last');
+      });
+
       test('extracts verse range from WOL format', async () => {
         const html = `
           <span id="v40-24-14-1" class="v"><a href="#" class="vl vx vp">14 </a>And this good news of the Kingdom will be preached.</span>

@@ -19,8 +19,8 @@ import {
   exceedsQuoteChapterLimit,
   splitBibleReferenceForCitation,
 } from '@/utils/splitBibleReferenceForCitation';
-import { logger } from '@/utils/logger';
 import type { TrackedRange } from '@/utils/createdLinkTracker';
+import { logger } from '@/utils/logger';
 import { getBookLanguage } from './signLanguage';
 
 const MARKDOWN_LINK_WITH_JWLIBRARY =
@@ -464,11 +464,10 @@ export async function insertBibleQuoteAtCursor(
     editor.transaction({
       changes: [buildQuoteChange(editor, targetLineNumber, quoteTexts.join('\n\n'), replaceLine)],
     });
-    return { inserted: true, alreadyExists: false, fetchFailed: false, tooManyChapters };
   }
 
   return {
-    inserted: false,
+    inserted: quoteTexts.length > 0,
     alreadyExists: false,
     fetchFailed: failed > 0,
     fetchError,
