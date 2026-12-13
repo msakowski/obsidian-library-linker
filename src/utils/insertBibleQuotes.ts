@@ -463,11 +463,10 @@ export async function insertBibleQuoteAtCursor(
     editor.transaction({
       changes: [buildQuoteChange(editor, targetLineNumber, quoteTexts.join('\n\n'), replaceLine)],
     });
-    return { inserted: true, alreadyExists: false, fetchFailed: false, tooManyChapters };
   }
 
   return {
-    inserted: false,
+    inserted: quoteTexts.length > 0,
     alreadyExists: false,
     fetchFailed: failed > 0,
     fetchError,

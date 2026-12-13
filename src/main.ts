@@ -201,9 +201,10 @@ export default class JWLibraryLinkerPlugin extends Plugin {
               ? this.t('notices.bibleQuotesInsertedSelection')
               : this.t('notices.bibleQuotesInserted');
             new Notice(notice);
-          } else if (result.fetchFailed > 0) {
+          }
+          if (result.fetchFailed > 0) {
             new Notice(result.fetchError ?? this.t('notices.bibleQuoteFetchFailed'));
-          } else if (result.tooManyChapters === 0) {
+          } else if (result.inserted === 0 && result.tooManyChapters === 0) {
             new Notice(this.t('notices.noBibleLinksFound'));
           }
         } catch (error: unknown) {
@@ -227,18 +228,7 @@ export default class JWLibraryLinkerPlugin extends Plugin {
             this.settings,
             this.bibleCitationProvider,
           );
-          if (result.tooManyChapters) {
-            new Notice(this.tooManyChaptersNotice());
-          }
-          if (result.inserted) {
-            new Notice(this.t('notices.bibleQuoteInsertedAtCursor'));
-          } else if (result.alreadyExists) {
-            new Notice(this.t('notices.bibleQuoteAlreadyExists'));
-          } else if (result.fetchFailed) {
-            new Notice(result.fetchError ?? this.t('notices.bibleQuoteFetchFailed'));
-          } else if (!result.tooManyChapters) {
-            new Notice(this.t('notices.noBibleLinkAtCursor'));
-          }
+          this.showCursorQuoteNotices(result);
         } catch (error: unknown) {
           logger.error(
             'Error inserting Bible quote at cursor:',
@@ -272,18 +262,7 @@ export default class JWLibraryLinkerPlugin extends Plugin {
                     this.settings,
                     this.bibleCitationProvider,
                   );
-                  if (result.tooManyChapters) {
-                    new Notice(this.tooManyChaptersNotice());
-                  }
-                  if (result.inserted) {
-                    new Notice(this.t('notices.bibleQuoteInsertedAtCursor'));
-                  } else if (result.alreadyExists) {
-                    new Notice(this.t('notices.bibleQuoteAlreadyExists'));
-                  } else if (result.fetchFailed) {
-                    new Notice(result.fetchError ?? this.t('notices.bibleQuoteFetchFailed'));
-                  } else if (!result.tooManyChapters) {
-                    new Notice(this.t('notices.noBibleLinkAtCursor'));
-                  }
+                  this.showCursorQuoteNotices(result);
                 } catch (error: unknown) {
                   logger.error(
                     'Error inserting Bible quote from context menu:',
@@ -298,6 +277,24 @@ export default class JWLibraryLinkerPlugin extends Plugin {
     );
 
     logger.log('Plugin loaded');
+  }
+
+  private showCursorQuoteNotices(
+    result: Awaited<ReturnType<typeof insertBibleQuoteAtCursor>>,
+  ): void {
+    if (result.tooManyChapters) {
+      new Notice(this.tooManyChaptersNotice());
+    }
+    if (result.inserted) {
+      new Notice(this.t('notices.bibleQuoteInsertedAtCursor'));
+    } else if (result.alreadyExists) {
+      new Notice(this.t('notices.bibleQuoteAlreadyExists'));
+    } else if (!result.fetchFailed && !result.tooManyChapters) {
+      new Notice(this.t('notices.noBibleLinkAtCursor'));
+    }
+    if (result.fetchFailed) {
+      new Notice(result.fetchError ?? this.t('notices.bibleQuoteFetchFailed'));
+    }
   }
 
   private tooManyChaptersNotice(): string {
