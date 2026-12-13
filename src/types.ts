@@ -41,6 +41,7 @@ export const BIBLE_QUOTE_TEMPLATES = {
 interface BibleQuoteSettings {
   includeVerseNumbers: boolean;
   template: string; // Template for quote formatting
+  autoInsertOnLinkCreation: boolean; // Insert the quote right after the suggester created a link
 }
 
 interface OfflineBibleSettings {
@@ -68,6 +69,12 @@ export interface BibleBook {
 export interface VerseRange {
   start: number;
   end: number;
+  /**
+   * Set only on a part split from a cross-chapter reference: the range runs
+   * through the last verse of its chapter, whatever `end` says. Keeps the open
+   * end apart from a verse number the user wrote.
+   */
+  toChapterEnd?: boolean;
 }
 
 export interface BibleReference {
@@ -125,11 +132,14 @@ export interface BibleCitationResult {
   error?: string;
 }
 
+// A single verse in a multi-part quote still needs its number.
+export type VerseNumbering = 'off' | 'auto' | 'always';
+
 export interface BibleCitationProvider {
   getCitation(
     reference: BibleReference,
     language: Language,
-    includeVerseNumbers?: boolean,
+    numbering?: VerseNumbering,
   ): Promise<BibleCitationResult>;
   isLanguageAvailable(language: Language): Promise<boolean>;
 }
@@ -145,7 +155,7 @@ export interface OfflineBibleRepository {
   getVerseRange(
     reference: BibleReference,
     language: Language,
-    includeVerseNumbers?: boolean,
+    numbering?: VerseNumbering,
   ): Promise<string | null>;
   saveCorpus(metadata: OfflineBibleCorpusMetadata, chapters: OfflineBibleChapter[]): Promise<void>;
   removeLanguage(language: Language): Promise<void>;

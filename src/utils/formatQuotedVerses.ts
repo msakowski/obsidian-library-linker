@@ -1,8 +1,10 @@
+import type { VerseNumbering } from '@/types';
+
 /** Format selected verses consistently for offline and online quotes. */
 export function formatQuotedVerses(
   verses: { number: number; text: string }[],
-  includeVerseNumbers: boolean,
+  numbering: VerseNumbering,
 ): string {
-  const numbered = includeVerseNumbers && verses.length > 1;
+  const numbered = numbering === 'always' || (numbering === 'auto' && verses.length > 1);
   return verses.map(({ number, text }) => (numbered ? `${number} ${text}` : text)).join(' ');
 }

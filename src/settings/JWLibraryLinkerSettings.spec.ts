@@ -45,7 +45,7 @@ describe('searchable settings', (): void => {
     const tab = await createTab();
     const repository = vi.spyOn(tab.plugin, 'getOfflineBibleRepository');
     const groups = getGroups(tab);
-    expect(groups.map((group) => group.items?.length)).toEqual([5, 8, 4, 3]);
+    expect(groups.map((group) => group.items?.length)).toEqual([5, 8, 5, 3]);
     expect(
       groups.flatMap((group) => group.items ?? []).map((item) => ('name' in item ? item.name : '')),
     ).toEqual([
@@ -63,6 +63,7 @@ describe('searchable settings', (): void => {
       'Style presets',
       'Link preview',
       'Include verse numbers',
+      'Insert quote automatically',
       'Quote template',
       'Template presets',
       'Bible quote preview',

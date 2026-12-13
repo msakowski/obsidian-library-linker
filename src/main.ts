@@ -1,4 +1,4 @@
-import { Editor, Notice, Plugin, Menu } from 'obsidian';
+import { Editor, MarkdownView, Notice, Plugin, Menu } from 'obsidian';
 import { ConversionType, convertLinks } from '@/utils/convertLinks';
 import type { LinkReplacerSettings, LinkStyles, BibleQuoteFormat } from '@/types';
 import { BIBLE_QUOTE_TEMPLATES } from '@/types';
@@ -8,6 +8,10 @@ import { OfflineBibleCitationProvider } from '@/services/OfflineBibleCitationPro
 import { OnlineBibleCitationProvider } from '@/services/OnlineBibleCitationProvider';
 import { ConfiguredBibleCitationProvider } from '@/services/ConfiguredBibleCitationProvider';
 import { BibleEpubImportService } from '@/services/BibleEpubImportService';
+import { AutoBibleQuoteInserter } from '@/services/AutoBibleQuoteInserter';
+import { createCreatedLinkTrackingExtension } from '@/services/createdLinkTrackingExtension';
+import { createListQuoteEnterExtension } from '@/services/listQuoteEnterExtension';
+import { CreatedLinkTracker } from '@/utils/createdLinkTracker';
 import { getOfflineBibleVaultPath } from '@/services/PluginDataPathService';
 import { BibleTextFetcher } from '@/services/BibleTextFetcher';
 import { loadBibleBooks } from '@/stores/bibleBooks';
@@ -16,6 +20,7 @@ import { BibleReferenceSuggester } from '@/BibleReferenceSuggester';
 import { linkUnlinkedBibleReferences } from '@/utils/linkUnlinkedBibleReferences';
 import { ConvertSuggester } from '@/ConvertSuggester';
 import { insertAllBibleQuotes, insertBibleQuoteAtCursor } from '@/utils/insertBibleQuotes';
+import { MAX_QUOTE_CHAPTERS } from '@/utils/splitBibleReferenceForCitation';
 import { logger } from '@/utils/logger';
 import { getBookLanguage } from '@/utils/signLanguage';
 import { ContentSelection } from '@/utils/findJWLibraryLinks';
@@ -38,6 +43,7 @@ export const DEFAULT_SETTINGS: LinkReplacerSettings = {
   bibleQuote: {
     includeVerseNumbers: false,
     template: BIBLE_QUOTE_TEMPLATES.short,
+    autoInsertOnLinkCreation: false,
   },
   offlineBible: {
     allowOnlineFallback: true,
@@ -67,6 +73,7 @@ export default class JWLibraryLinkerPlugin extends Plugin {
   private offlineBibleRepository!: VaultOfflineBibleRepository;
   private bibleCitationProvider!: ConfiguredBibleCitationProvider;
   private epubImportService!: BibleEpubImportService;
+  private autoBibleQuoteInserter!: AutoBibleQuoteInserter;
 
   // Convenience binding for backward compatibility
   private t!: (key: string, variables?: Record<string, string>) => string;
@@ -94,6 +101,22 @@ export default class JWLibraryLinkerPlugin extends Plugin {
       new OnlineBibleCitationProvider(),
       this.t,
     );
+
+    const createdLinkTracker = new CreatedLinkTracker();
+    const tracking = createCreatedLinkTrackingExtension(createdLinkTracker);
+    this.registerEditorExtension(tracking.extension);
+    this.registerEditorExtension(
+      createListQuoteEnterExtension(() => this.settings.bibleQuote.autoInsertOnLinkCreation),
+    );
+
+    this.autoBibleQuoteInserter = new AutoBibleQuoteInserter(
+      () => this.settings,
+      this.bibleCitationProvider,
+      this.t,
+      (editor) => tracking.getFilePath(editor) ?? this.getEditorFilePath(editor),
+      createdLinkTracker,
+    );
+    this.register(() => this.autoBibleQuoteInserter.dispose());
 
     // Load bible books for saved language
     loadBibleBooks(getBookLanguage(this.settings.language));
@@ -193,14 +216,18 @@ export default class JWLibraryLinkerPlugin extends Plugin {
             this.bibleCitationProvider,
             contentSelection,
           );
+          if (result.tooManyChapters > 0) {
+            new Notice(this.tooManyChaptersNotice());
+          }
           if (result.inserted > 0) {
             const notice = contentSelection
               ? this.t('notices.bibleQuotesInsertedSelection')
               : this.t('notices.bibleQuotesInserted');
             new Notice(notice);
-          } else if (result.fetchFailed > 0) {
-            new Notice(this.t('notices.bibleQuoteFetchFailed'));
-          } else {
+          }
+          if (result.fetchFailed > 0) {
+            new Notice(result.fetchError ?? this.t('notices.bibleQuoteFetchFailed'));
+          } else if (result.inserted === 0 && result.tooManyChapters === 0) {
             new Notice(this.t('notices.noBibleLinksFound'));
           }
         } catch (error: unknown) {
@@ -224,15 +251,7 @@ export default class JWLibraryLinkerPlugin extends Plugin {
             this.settings,
             this.bibleCitationProvider,
           );
-          if (result.inserted) {
-            new Notice(this.t('notices.bibleQuoteInsertedAtCursor'));
-          } else if (result.alreadyExists) {
-            new Notice(this.t('notices.bibleQuoteAlreadyExists'));
-          } else if (result.fetchFailed) {
-            new Notice(this.t('notices.bibleQuoteFetchFailed'));
-          } else {
-            new Notice(this.t('notices.noBibleLinkAtCursor'));
-          }
+          this.showCursorQuoteNotices(result);
         } catch (error: unknown) {
           logger.error(
             'Error inserting Bible quote at cursor:',
@@ -266,15 +285,7 @@ export default class JWLibraryLinkerPlugin extends Plugin {
                     this.settings,
                     this.bibleCitationProvider,
                   );
-                  if (result.inserted) {
-                    new Notice(this.t('notices.bibleQuoteInsertedAtCursor'));
-                  } else if (result.alreadyExists) {
-                    new Notice(this.t('notices.bibleQuoteAlreadyExists'));
-                  } else if (result.fetchFailed) {
-                    new Notice(this.t('notices.bibleQuoteFetchFailed'));
-                  } else {
-                    new Notice(this.t('notices.noBibleLinkAtCursor'));
-                  }
+                  this.showCursorQuoteNotices(result);
                 } catch (error: unknown) {
                   logger.error(
                     'Error inserting Bible quote from context menu:',
@@ -291,6 +302,28 @@ export default class JWLibraryLinkerPlugin extends Plugin {
     logger.log('Plugin loaded');
   }
 
+  private showCursorQuoteNotices(
+    result: Awaited<ReturnType<typeof insertBibleQuoteAtCursor>>,
+  ): void {
+    if (result.tooManyChapters) {
+      new Notice(this.tooManyChaptersNotice());
+    }
+    if (result.inserted) {
+      new Notice(this.t('notices.bibleQuoteInsertedAtCursor'));
+    } else if (result.alreadyExists) {
+      new Notice(this.t('notices.bibleQuoteAlreadyExists'));
+    } else if (!result.fetchFailed && !result.tooManyChapters) {
+      new Notice(this.t('notices.noBibleLinkAtCursor'));
+    }
+    if (result.fetchFailed) {
+      new Notice(result.fetchError ?? this.t('notices.bibleQuoteFetchFailed'));
+    }
+  }
+
+  private tooManyChaptersNotice(): string {
+    return this.t('notices.bibleQuoteTooManyChapters', { max: String(MAX_QUOTE_CHAPTERS) });
+  }
+
   /**
    * Get the translation service instance
    */
@@ -300,6 +333,24 @@ export default class JWLibraryLinkerPlugin extends Plugin {
 
   getBibleCitationProvider(): ConfiguredBibleCitationProvider {
     return this.bibleCitationProvider;
+  }
+
+  /** Path of the note an editor currently shows, or null when the editor is gone. */
+  private getEditorFilePath(editor: Editor): string | null {
+    const active = this.app.workspace.activeEditor;
+    if (active?.editor === editor) return active.file?.path ?? null;
+
+    for (const leaf of this.app.workspace.getLeavesOfType('markdown')) {
+      if (leaf.view instanceof MarkdownView && leaf.view.editor === editor) {
+        return leaf.view.file?.path ?? null;
+      }
+    }
+
+    return null;
+  }
+
+  getAutoBibleQuoteInserter(): AutoBibleQuoteInserter {
+    return this.autoBibleQuoteInserter;
   }
 
   getOfflineBibleRepository(): VaultOfflineBibleRepository {

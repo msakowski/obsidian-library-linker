@@ -1,13 +1,19 @@
-import type { BibleCitationProvider, BibleCitationResult, BibleReference, Language } from '@/types';
+import type {
+  BibleCitationProvider,
+  BibleCitationResult,
+  BibleReference,
+  Language,
+  VerseNumbering,
+} from '@/types';
 import { BibleTextFetcher } from '@/services/BibleTextFetcher';
 
 export class OnlineBibleCitationProvider implements BibleCitationProvider {
   async getCitation(
     reference: BibleReference,
     language: Language,
-    includeVerseNumbers = false,
+    numbering: VerseNumbering = 'off',
   ): Promise<BibleCitationResult> {
-    const result = await BibleTextFetcher.fetchBibleText(reference, language, includeVerseNumbers);
+    const result = await BibleTextFetcher.fetchBibleText(reference, language, numbering);
 
     return {
       success: result.success,

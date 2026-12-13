@@ -7,9 +7,13 @@ import { VaultOfflineBibleRepository } from '@/services/VaultOfflineBibleReposit
 import { DEFAULT_SETTINGS } from '@/main';
 import { createInMemoryAdapter } from '@/__tests__/__helpers__/createInMemoryAdapter';
 import { initializeTestBibleBooks } from '@/__tests__/__helpers__/initializeBibleBooksForTests';
-import type { Editor } from 'obsidian';
+import { createFakeEditor } from '@/__tests__/__helpers__/createFakeEditor';
 import { convertBibleTextToMarkdownLink } from '@/utils/convertBibleTextToMarkdownLink';
-import { insertAllBibleQuotes, insertBibleQuoteAtCursor } from '@/utils/insertBibleQuotes';
+import {
+  insertBibleQuoteForCreatedLink,
+  insertAllBibleQuotes,
+  insertBibleQuoteAtCursor,
+} from '@/utils/insertBibleQuotes';
 import type { BibleReference } from '@/types';
 
 const reference: BibleReference = { book: 1, chapter: 1, verseRanges: [{ start: 1, end: 2 }] };
@@ -129,17 +133,6 @@ test('numbered quotes still respect disabled online fallback', async () => {
   expect(requestUrl).not.toHaveBeenCalled();
 });
 
-function editorFor(line: string) {
-  const transaction = vi.fn();
-  const editor = {
-    getCursor: () => ({ line: 0, ch: 0 }),
-    getLine: () => line,
-    lastLine: () => 0,
-    transaction,
-  } as unknown as Editor;
-  return { editor, transaction };
-}
-
 describe.each([insertAllBibleQuotes, insertBibleQuoteAtCursor])('%s', (insert) => {
   test('quotes a styled gapped reference once with both links and actual verse numbers', async () => {
     const { settings, provider } = await setup(true);
@@ -158,17 +151,9 @@ describe.each([insertAllBibleQuotes, insertBibleQuoteAtCursor])('%s', (insert) =
       },
       settings,
     )!;
-    const { editor, transaction } = editorFor(line);
+    const editor = createFakeEditor(line);
     await insert(editor, settings, provider);
-    expect(transaction).toHaveBeenCalledWith({
-      changes: [
-        {
-          from: { line: 0, ch: 0 },
-          to: { line: 0, ch: line.length },
-          text: line + ' | 1 First continued. 4 Fourth.',
-        },
-      ],
-    });
+    expect(editor.getContent()).toBe(line + ' | 1 First continued. 4 Fourth.');
     expect(requestUrl).not.toHaveBeenCalled();
   });
 
@@ -176,22 +161,21 @@ describe.each([insertAllBibleQuotes, insertBibleQuoteAtCursor])('%s', (insert) =
     const { settings, provider } = await setup(true);
     settings.bibleQuote.includeVerseNumbers = true;
     settings.bibleQuote.template = '{quote}';
-    const { editor, transaction } = editorFor(
+    const editor = createFakeEditor(
       '[Gen 1:1](jwlibrary:///finder?bible=01001001), [Gen 1:4](jwlibrary:///finder?bible=01001004)',
     );
     await insert(editor, settings, provider);
-    expect(transaction).toHaveBeenCalledWith({
-      changes: [expect.objectContaining({ text: 'First continued.\n\nFourth.' })],
-    });
+    expect(editor.getContent()).toBe('First continued.\n\nFourth.');
   });
 
   test('does not misread the last verse of another chapter as a verse of the first', async () => {
     const { settings, provider } = await setup(true);
     settings.bibleQuote.includeVerseNumbers = true;
     settings.offlineBible.allowOnlineFallback = false;
-    const { editor, transaction } = editorFor('jwlibrary:///finder?bible=01001001-01002002');
+    const line = 'jwlibrary:///finder?bible=01001001-01002002';
+    const editor = createFakeEditor(line);
     await insert(editor, settings, provider);
-    expect(transaction).not.toHaveBeenCalled();
+    expect(editor.getContent()).toBe(line);
   });
 
   test('leaves a gapped reference intact when a selected verse is missing', async () => {
@@ -208,9 +192,54 @@ describe.each([insertAllBibleQuotes, insertBibleQuoteAtCursor])('%s', (insert) =
       },
       settings,
     )!;
-    const { editor, transaction } = editorFor(line);
+    const editor = createFakeEditor(line);
     await insert(editor, settings, provider);
-    expect(transaction).not.toHaveBeenCalled();
+    expect(editor.getContent()).toBe(line);
     expect(requestUrl).not.toHaveBeenCalled();
+  });
+});
+
+test.each([false, true])(
+  'automatic quote spanning two chapters with numbering %s',
+  async (enabled) => {
+    const { settings, provider } = await setup(true);
+    settings.bibleQuote.autoInsertOnLinkCreation = true;
+    settings.bibleQuote.includeVerseNumbers = enabled;
+    settings.bibleQuote.template = '{bibleRefLinked}\n> {quote}';
+    // The last offline verse and the first online verse are each a single-verse part.
+    vi.mocked(requestUrl).mockResolvedValue({
+      status: 200,
+      text: '<span id="v1-2-1-1"><a class="cl">2</a>Next chapter.</span>',
+    } as Awaited<ReturnType<typeof requestUrl>>);
+    const selection = { ...reference, endChapter: 2, verseRanges: [{ start: 4, end: 1 }] };
+    const link = convertBibleTextToMarkdownLink(selection, settings)!;
+    const editor = createFakeEditor(link, { line: 0, ch: link.length });
+    const result = await insertBibleQuoteForCreatedLink(editor, selection, settings, provider, {
+      line: 0,
+      linkUrl: 'jwlibrary:///finder?bible=01001004-01002001&wtlocale=E',
+      createdLink: link,
+    });
+    expect(result.inserted).toBe(true);
+    const text = enabled ? '4 Fourth. 1 Next chapter.' : 'Fourth. Next chapter.';
+    expect(editor.getContent()).toBe(link.trim() + '\n> ' + text + '\n');
+    expect(requestUrl).toHaveBeenCalledOnce();
+  },
+);
+
+test('preserves actual verse numbers across a known omission', async () => {
+  const { settings, provider } = await setup(false);
+  settings.bibleQuote.includeVerseNumbers = true;
+  vi.mocked(requestUrl).mockResolvedValue({
+    status: 200,
+    text: '<span id="v40-17-20-1">Before.</span><span id="v40-17-22-1">After.</span>',
+  } as Awaited<ReturnType<typeof requestUrl>>);
+  expect(
+    await provider.getCitation(
+      { book: 40, chapter: 17, verseRanges: [{ start: 20, end: 22 }] },
+      'E',
+    ),
+  ).toMatchObject({
+    success: true,
+    text: '20 Before. 22 After.',
   });
 });

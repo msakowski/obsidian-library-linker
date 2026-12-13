@@ -36,6 +36,20 @@ export function getBibleQuoteDefinitions(tab: SettingsTabContext): SettingDefini
         },
       },
       {
+        name: tab.t('settings.bibleQuote.autoInsert.name'),
+        desc: tab.t('settings.bibleQuote.autoInsert.description'),
+        render: (setting): void => {
+          setting.addToggle((toggle) =>
+            toggle
+              .setValue(tab.plugin.settings.bibleQuote.autoInsertOnLinkCreation)
+              .onChange(async (value) => {
+                tab.plugin.settings.bibleQuote.autoInsertOnLinkCreation = value;
+                await tab.plugin.saveSettings();
+              }),
+          );
+        },
+      },
+      {
         name: tab.t('settings.bibleQuote.template.name'),
         desc: tab.t('settings.bibleQuote.template.description'),
         render: (setting, group): void => {
@@ -123,7 +137,7 @@ export function updateBibleQuotePreview(tab: SettingsTabContext): void {
       { number: 14, text: sampleText },
       { number: 15, text: sampleText },
     ],
-    tab.plugin.settings.bibleQuote.includeVerseNumbers,
+    tab.plugin.settings.bibleQuote.includeVerseNumbers ? 'auto' : 'off',
   );
 
   const markdown = tab.plugin.settings.bibleQuote.template

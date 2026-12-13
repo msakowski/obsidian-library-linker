@@ -13,7 +13,7 @@ Requested in [discussion #353](https://github.com/msakowski/obsidian-library-lin
 - Support contiguous and noncontiguous ranges within one chapter. Preserve gaps and add numbers only once per verse, even for split HTML segments.
 - Apply equally to imported offline EPUB Bibles and the configured online fallback (WOL and jw\.org). Reuse existing imported data; no reimport needed.
 - Keep templates, source marker/footnote removal, reference links, offline-first lookup and the online fallback control intact. Do not add network requests.
-- Reject missing verses and unsupported cross-chapter quotations rather than inserting partial text.
+- Reject incomplete quotes. Respect known translation omissions and the three-chapter limit. Split supported cross-chapter quotes into chapter lookups and restart numbering at each chapter.
 
 ## Acceptance and validation
 
@@ -27,6 +27,6 @@ Include a minor Changeset for the next release. Publishing the release is a sepa
 
 Implemented on `feat/optional-verse-numbers`: persisted toggle and multi-verse preview, localized controls, shared formatter, offline repository formatting, and online extraction across all selected ranges. Existing imported chapter data and settings remain compatible. Online extraction now rejects incomplete selections instead of returning partial quotes.
 
-The editor treats comma-separated continuation links with verse-only labels as one reference. Both manual commands preserve the entire reference when a selected verse is unavailable. Independently labelled links remain separate quotes.
+Automatic and manual quotes apply the setting to the whole selection, including single-verse parts of a longer quote. The editor treats comma-separated continuation links with verse-only labels as one reference. Both manual commands preserve the entire reference when a selected verse is unavailable. Independently labelled links remain separate quotes.
 
 Automated coverage includes an EPUB import-to-quote test, actual offline/configured/online provider flows with mocked HTTP, cache reuse after toggling, missing verses, source marker cleanup and settings persistence. Desktop/mobile Obsidian verification above remains a manual release check; automated tests do not validate live upstream HTML or the host UI.

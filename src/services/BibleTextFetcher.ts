@@ -1,8 +1,9 @@
-import type { BibleReference, Language } from '@/types';
+import { formatQuotedVerses } from '@/utils/formatQuotedVerses';
+import type { BibleReference, Language, VerseNumbering } from '@/types';
 import type { App, WorkspaceLeaf } from 'obsidian';
 import { padChapter, padVerse } from '@/utils/padNumber';
 import { Platform, requestUrl } from 'obsidian';
-import { formatQuotedVerses } from '@/utils/formatQuotedVerses';
+import { isOmittedVerse } from '@/consts/omittedVerses';
 import { cleanHtmlText } from '@/utils/cleanHtmlText';
 import { logger } from '@/utils/logger';
 import { getLocaleFromLanguage } from '@/utils/getLocaleFromLanguage';
@@ -61,7 +62,7 @@ export class BibleTextFetcher {
   static async fetchBibleText(
     reference: BibleReference,
     language: Language = 'E',
-    includeVerseNumbers = false,
+    numbering: VerseNumbering = 'off',
   ): Promise<BibleTextResult> {
     logger.log('fetchBibleText', reference, language);
     try {
@@ -81,7 +82,7 @@ export class BibleTextFetcher {
       }
 
       const html = await this.fetchChapterHtml(book, chapter, language);
-      const result = this.extractBibleText(html, reference, includeVerseNumbers);
+      const result = this.extractBibleText(html, reference, numbering);
 
       if (!result.text) {
         // Better no quote than a placeholder written into the user's note.
@@ -249,7 +250,8 @@ export class BibleTextFetcher {
 
     while (Date.now() < deadline) {
       const webview = leaf.view.containerEl.querySelector('webview');
-      if (webview?.instanceOf(HTMLElement)) {
+      const ownerWindow = webview?.ownerDocument.defaultView;
+      if (ownerWindow && webview instanceof ownerWindow.HTMLElement) {
         return webview;
       }
       await this.delay(100);
@@ -334,7 +336,7 @@ export class BibleTextFetcher {
   private static extractBibleText(
     html: string,
     reference: BibleReference,
-    includeVerseNumbers = false,
+    numbering: VerseNumbering = 'off',
   ): { text: string; citation: string } {
     const { book, chapter, verseRanges } = reference;
 
@@ -357,7 +359,9 @@ export class BibleTextFetcher {
 
     const verses: { number: number; text: string }[] = [];
 
-    for (const { start, end } of verseRanges) {
+    for (const { start, end, toChapterEnd } of verseRanges) {
+      const beforeRange = verses.length;
+      let missingVerse = false;
       for (let v = start; v <= end; v++) {
         const textParts: string[] = [];
         const verseElements = isWOL
@@ -374,6 +378,9 @@ export class BibleTextFetcher {
               return verseEl ? [verseEl] : [];
             })();
 
+        // An open end permits missing trailing verses, never holes inside the chapter.
+        if (missingVerse && verseElements.length)
+          return { text: '', citation: this.generateCitation(reference) };
         for (const verseEl of verseElements) {
           const clone = verseEl.cloneNode(true) as HTMLElement;
 
@@ -399,12 +406,19 @@ export class BibleTextFetcher {
         }
 
         const text = textParts.join(' ');
-        if (!text) return { text: '', citation: this.generateCitation(reference) };
-        verses.push({ number: v, text });
+        if (text) {
+          verses.push({ number: v, text });
+        } else if (!isOmittedVerse(book, chapter, v)) {
+          if (!toChapterEnd || verseElements.length)
+            return { text: '', citation: this.generateCitation(reference) };
+          missingVerse = true;
+        }
       }
+      if (verses.length === beforeRange)
+        return { text: '', citation: this.generateCitation(reference) };
     }
 
-    const extractedText = formatQuotedVerses(verses, includeVerseNumbers);
+    const extractedText = formatQuotedVerses(verses, numbering);
     const citation = this.generateCitation(reference);
 
     return {
