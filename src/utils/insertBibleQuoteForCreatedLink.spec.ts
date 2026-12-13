@@ -161,6 +161,39 @@ describe('insertBibleQuoteForCreatedLink', () => {
     expect(editor.getContent()).toBe(content);
   });
 
+  test('writes nothing when the quote it wrote earlier follows a blank line', async () => {
+    const link = createdLink(JOHN_3_16);
+    const content = `As we read in ${link}\n\n${link.trim()}\n> ${QUOTE}`;
+    const editor = createFakeEditor(content);
+
+    const result = await insertBibleQuoteForCreatedLink(editor, JOHN_3_16, settings, provider, {
+      line: 0,
+      linkUrl: JOHN_3_16_URL,
+    });
+
+    expect(result.alreadyExists).toBe(true);
+    expect(editor.getContent()).toBe(content);
+  });
+
+  test('puts the quote before a paragraph that mentions the same verse again', async () => {
+    const link = createdLink(JOHN_3_16);
+    const content = `As we read in ${link}\n\nLater, ${link.trim()} again`;
+    const editor = createFakeEditor(content);
+    const from = content.indexOf(link.trim());
+
+    const result = await insertBibleQuoteForCreatedLink(editor, JOHN_3_16, settings, provider, {
+      line: 0,
+      linkUrl: JOHN_3_16_URL,
+      createdLink: link,
+      range: { from, to: from + link.trim().length },
+    });
+
+    expect(result.inserted).toBe(true);
+    expect(editor.getContent()).toBe(
+      `As we read in ${link}\n\n${link.trim()}\n> ${QUOTE}\n\nLater, ${link.trim()} again`,
+    );
+  });
+
   test('quotes a link that sits right above an unrelated blockquote', async () => {
     const link = createdLink(JOHN_3_16);
     const editor = createFakeEditor(`${link}\n> Something else entirely`, {
@@ -581,5 +614,75 @@ describe('insertBibleQuoteForCreatedLink', () => {
 
     expect(result.alreadyExists).toBe(false);
     expect(result.inserted).toBe(true);
+  });
+
+  describe('keeps the nesting of the line', () => {
+    async function insertFor(content: string, line: number) {
+      const editor = createFakeEditor(content, { line, ch: content.split('\n')[line].length });
+      await insertBibleQuoteForCreatedLink(editor, JOHN_3_16, settings, provider, {
+        line,
+        linkUrl: JOHN_3_16_URL,
+      });
+      return editor;
+    }
+
+    test('nests the quote inside a list item, keeping the list tight', async () => {
+      const link = createdLink(JOHN_3_16).trim();
+      const editor = await insertFor(`- ${link}\n- Next item`, 0);
+
+      expect(editor.getContent()).toBe(`- ${link}\n  ${link}\n  > ${QUOTE}\n- Next item`);
+    });
+
+    test('nests the quote inside an indented list item', async () => {
+      const link = createdLink(JOHN_3_16).trim();
+      const editor = await insertFor(`- Parent\n\t- See ${link}`, 1);
+
+      expect(editor.getContent()).toBe(`- Parent\n\t- See ${link}\n\t  ${link}\n\t  > ${QUOTE}`);
+    });
+
+    test('nests the quote inside a numbered list item', async () => {
+      const link = createdLink(JOHN_3_16).trim();
+      const editor = await insertFor(`10. ${link}`, 0);
+
+      expect(editor.getContent()).toBe(`10. ${link}\n    ${link}\n    > ${QUOTE}`);
+    });
+
+    test('keeps a blank line before a paragraph that follows a list item', async () => {
+      const link = createdLink(JOHN_3_16).trim();
+      const editor = await insertFor(`- ${link}\nParagraph`, 0);
+
+      expect(editor.getContent()).toBe(`- ${link}\n  ${link}\n  > ${QUOTE}\n\nParagraph`);
+    });
+
+    test('keeps the indentation of a line holding only the link', async () => {
+      const link = createdLink(JOHN_3_16).trim();
+      const editor = await insertFor(`- Parent\n  ${link}`, 1);
+
+      expect(editor.getContent()).toBe(`- Parent\n  ${link}\n  > ${QUOTE}\n  `);
+      expect(editor.getCursor()).toEqual({ line: 3, ch: 2 });
+    });
+  });
+
+  test('puts the quote of a second link of the line after the quote of the first', async () => {
+    const MATT_5_3: BibleReference = { book: 40, chapter: 5, verseRanges: [{ start: 3, end: 3 }] };
+    const john = createdLink(JOHN_3_16).trim();
+    const matt = createdLink(MATT_5_3).trim();
+    const mattUrl = /\((jwlibrary:[^)]*)\)/.exec(matt)![1];
+    const line = `- ${john}, ${matt}`;
+    const editor = createFakeEditor(`${line}\n  ${john}\n  > ${QUOTE}\n- Next`, {
+      line: 0,
+      ch: line.length,
+    });
+
+    const r = await insertBibleQuoteForCreatedLink(editor, MATT_5_3, settings, provider, {
+      line: 0,
+      linkUrl: mattUrl,
+    });
+    expect(r.inserted).toBe(true);
+
+    expect(editor.getContent()).toBe(
+      `${line}\n  ${john}\n  > ${QUOTE}\n\n  ${matt}\n  > ${QUOTE}\n\n- Next`,
+    );
+    expect(editor.getCursor()).toEqual({ line: 0, ch: line.length });
   });
 });

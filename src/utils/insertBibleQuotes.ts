@@ -183,7 +183,7 @@ const LIST_ITEM_PREFIX = /^(\s*)([-*+]|\d+[.)])(\s+)/;
  * Below a list item the quote is indented to the item's text, which keeps it
  * inside the item. Any other line passes on its own indentation.
  */
-function getQuoteNesting(lineText: string): { indent: string; inListItem: boolean } {
+export function getQuoteNesting(lineText: string): { indent: string; inListItem: boolean } {
   const listItem = LIST_ITEM_PREFIX.exec(lineText);
   if (listItem) {
     const [, leading, marker, spacing] = listItem;
@@ -588,7 +588,10 @@ function locateCreatedLink(editor: Editor, anchor: CreatedLinkAnchor): LocatedLi
 
   // Its own quote, right below, may repeat the URL; any other line with it
   // makes the recorded line ambiguous.
-  const quoteEnd = hasBlockquoteBelow(editor, line) ? findBlockquoteEnd(editor, line + 1) : line;
+  const quoteEnd = Math.max(
+    hasBlockquoteBelow(editor, line) ? findBlockquoteEnd(editor, line + 1) : line,
+    findEndOfLineQuotes(editor, line),
+  );
   if (lines.some((other) => other < line || other > quoteEnd)) return null;
   // The whole created reference must still be there, not only its first link.
   if (created && !editor.getLine(line).includes(created)) return null;
@@ -597,6 +600,47 @@ function locateCreatedLink(editor: Editor, anchor: CreatedLinkAnchor): LocatedLi
 }
 
 const QUOTE_TRANSACTION_ORIGIN = 'bible-quote';
+
+/**
+ * Last line of the quotes right below `line` that belong to its links, or
+ * `line` itself when there are none. Each quote may follow a blank line and
+ * is made of blockquote lines and lines repeating one of the links, as the
+ * template writes them.
+ */
+function findEndOfLineQuotes(editor: Editor, line: number): number {
+  const urls = findJWLibraryLinksInLine(editor.getLine(line), line).map((link) => link.url);
+  const hasLink = (quoteLine: number) => {
+    const text = editor.getLine(quoteLine);
+    return urls.some((url) => containsLinkUrl(text, url));
+  };
+  const isQuoteLine = (quoteLine: number) =>
+    quoteLine <= editor.lastLine() &&
+    (editor.getLine(quoteLine).trim().startsWith('>') || hasLink(quoteLine));
+  let end = line;
+
+  for (;;) {
+    let start = end + 1;
+    if (start <= editor.lastLine() && isBlankLine(editor, start)) start++;
+    if (!isQuoteLine(start)) break;
+
+    let blockEnd = start;
+    while (isQuoteLine(blockEnd + 1)) blockEnd++;
+
+    // A quote repeats one of the links and has blockquote lines: a paragraph
+    // that merely mentions the same verse again is the user's own text.
+    let belongsToLine = false;
+    let isBlockquote = false;
+    for (let quoteLine = start; quoteLine <= blockEnd; quoteLine++) {
+      belongsToLine ||= hasLink(quoteLine);
+      isBlockquote ||= editor.getLine(quoteLine).trim().startsWith('>');
+    }
+    if (!belongsToLine || !isBlockquote) break;
+
+    end = blockEnd;
+  }
+
+  return end;
+}
 
 /** Last line of the blockquote or callout that `line` belongs to. */
 function findBlockquoteEnd(editor: Editor, line: number): number {
@@ -631,12 +675,16 @@ function hasBlockquoteBelow(editor: Editor, line: number): boolean {
   );
 }
 
+/**
+ * Whether `linkUrl` is already quoted below `line`: in the blockquote right
+ * below it, or in the quotes this plugin writes for the line's links, which
+ * follow a blank line and may start with the linked reference.
+ */
 function hasQuoteBelow(editor: Editor, line: number, linkUrl: string): boolean {
-  if (!hasBlockquoteBelow(editor, line)) {
-    return false;
-  }
-
-  const blockEnd = findBlockquoteEnd(editor, line + 1);
+  const blockEnd = Math.max(
+    hasBlockquoteBelow(editor, line) ? findBlockquoteEnd(editor, line + 1) : line,
+    findEndOfLineQuotes(editor, line),
+  );
 
   for (let quoteLine = line + 1; quoteLine <= blockEnd; quoteLine++) {
     if (containsLinkUrl(editor.getLine(quoteLine), linkUrl)) return true;
@@ -754,16 +802,19 @@ export async function insertBibleQuoteForCreatedLink(
   // A link inside a blockquote or callout gets its quote after the whole
   // block, so the block is not split in two. A link in a plain paragraph keeps
   // its quote right below, even when an unrelated callout follows.
-  const insertLine =
-    standalone || !targetText.trim().startsWith('>')
-      ? targetLine
-      : findBlockquoteEnd(editor, targetLine);
+  // Quotes already written below for the other links of the line come first,
+  // so the quotes follow the order of their links.
+  const insertLine = standalone
+    ? targetLine
+    : targetText.trim().startsWith('>')
+      ? findBlockquoteEnd(editor, targetLine)
+      : findEndOfLineQuotes(editor, targetLine);
   const change = buildQuoteChange(editor, insertLine, quoteText, standalone);
 
   // When the quote replaces the reference the user is done with that line, so
   // make sure there is a line left to keep writing on.
   if (standalone && insertLine >= editor.lastLine()) {
-    change.text += '\n';
+    change.text += '\n' + getQuoteNesting(targetText).indent;
   }
 
   // An origin of its own keeps the quote out of the undo step of the typing
