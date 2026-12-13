@@ -15,9 +15,9 @@ export class LanguageSuggest extends AbstractInputSuggest<Language> {
     const lower = query.toLocaleLowerCase();
     return LANGUAGE_ARRAY.filter(
       ({ code, name, vernacular }) =>
-        code.toLocaleLowerCase().contains(lower) ||
-        name.toLocaleLowerCase().contains(lower) ||
-        vernacular.toLocaleLowerCase().contains(lower),
+        code.toLocaleLowerCase().includes(lower) ||
+        name.toLocaleLowerCase().includes(lower) ||
+        vernacular.toLocaleLowerCase().includes(lower),
     ).map(({ code }) => code);
   }
 
