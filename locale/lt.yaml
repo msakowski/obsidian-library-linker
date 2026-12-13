@@ -54,7 +54,7 @@ settings:
     description: Nustatykite, kaip formatuojamos įterpiamos Biblijos citatos
     autoInsert:
       name: Įterpti citatą automatiškai
-      description: Įjungus, sukūrus nuorodą iš pasiūlymų, Biblijos citata gaunama ir įterpiama iš karto po jos. Reikia interneto ryšio arba importuotos Biblijos be interneto.
+      description: Pasirinkus nuorodą iš pasiūlymų, po ja automatiškai įterpiama Biblijos citata. Reikia importuotos Biblijos arba interneto ryšio.
     presets:
       name: Šablonai
       short: Nuoroda + citata

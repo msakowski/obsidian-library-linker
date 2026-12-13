@@ -1,3 +1,5 @@
+import { VaultOfflineBibleRepository } from '@/services/VaultOfflineBibleRepository';
+import { createInMemoryAdapter } from '@/__tests__/__helpers__/createInMemoryAdapter';
 import { Notice } from 'obsidian';
 
 // The Obsidian mock exports a real Notice class — replace it with a spy so the
@@ -173,6 +175,48 @@ describe('AutoBibleQuoteInserter', () => {
     expect(result.fetchFailed).toBe(true);
     expect(editor.getContent()).toBe(link);
     expect(Notice).toHaveBeenCalledWith('notices.bibleQuoteFetchFailed');
+  });
+
+  test('quotes from the installed Bible offline and resets the notice after a successful import', async () => {
+    const repository = new VaultOfflineBibleRepository(createInMemoryAdapter(), 'offline-bible');
+    settings.offlineBible = { allowOnlineFallback: false };
+    const online = { getCitation, isLanguageAvailable: vi.fn() };
+    provider = new ConfiguredBibleCitationProvider(
+      () => settings,
+      new OfflineBibleCitationProvider(repository, t),
+      online,
+      t,
+    );
+    const inserter = createInserter();
+    const link = convertBibleTextToMarkdownLink(JOHN_3_16, settings)!;
+    const schedule = () => {
+      const editor = createEditor(link);
+      inserter.scheduleForCreatedLink(editor, JOHN_3_16, link, { line: 0, ch: 0 });
+      return editor;
+    };
+    schedule();
+    await vi.waitFor(() => expect(Notice).toHaveBeenCalledTimes(1));
+
+    const source = { sourceFileChecksum: 'sha256:abc', importedAt: '2026-11-03T00:00:00.000Z' };
+    await repository.saveCorpus(
+      {
+        ...source,
+        language: 'E',
+        sourceFileName: 'test.epub',
+        bookCount: 1,
+        chapterCount: 1,
+        verseCount: 1,
+      },
+      [{ language: 'E', book: 43, chapter: 3, verses: { '16': 'Local verse.' }, source }],
+    );
+    const editor = schedule();
+    await vi.waitFor(() => expect(editor.getContent()).toBe(`${link.trim()}\n> Local verse.\n`));
+    expect(Notice).toHaveBeenCalledTimes(1);
+    await repository.removeLanguage('E');
+    schedule();
+    await vi.waitFor(() => expect(Notice).toHaveBeenCalledTimes(2));
+    expect(online.getCitation).not.toHaveBeenCalled();
+    expect(online.isLanguageAvailable).not.toHaveBeenCalled();
   });
 
   test.each([
