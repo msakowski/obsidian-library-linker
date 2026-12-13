@@ -244,7 +244,8 @@ export class BibleTextFetcher {
 
     while (Date.now() < deadline) {
       const webview = leaf.view.containerEl.querySelector('webview');
-      if (webview?.instanceOf(HTMLElement)) {
+      const ownerWindow = webview?.ownerDocument.defaultView;
+      if (ownerWindow && webview instanceof ownerWindow.HTMLElement) {
         return webview;
       }
       await this.delay(100);
