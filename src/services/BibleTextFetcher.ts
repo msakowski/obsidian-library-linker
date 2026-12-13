@@ -2,6 +2,7 @@ import type { BibleReference, Language } from '@/types';
 import type { App, WorkspaceLeaf } from 'obsidian';
 import { padChapter, padVerse } from '@/utils/padNumber';
 import { Platform, requestUrl } from 'obsidian';
+import { isOmittedVerse } from '@/consts/omittedVerses';
 import { cleanHtmlText } from '@/utils/cleanHtmlText';
 import { logger } from '@/utils/logger';
 import { getLocaleFromLanguage } from '@/utils/getLocaleFromLanguage';
@@ -338,7 +339,7 @@ export class BibleTextFetcher {
       };
     }
 
-    const { start, end } = verseRanges[0];
+    const { start, end, toChapterEnd } = verseRanges[0];
 
     const doc = new DOMParser().parseFromString(html, 'text/html');
 
@@ -347,6 +348,7 @@ export class BibleTextFetcher {
     const isWOL = doc.querySelector(`[id^="v${book}-${chapter}-"]`) !== null;
 
     const textParts: string[] = [];
+    let missingVerse = false;
 
     for (let v = start; v <= end; v++) {
       const verseElements = isWOL
@@ -361,6 +363,13 @@ export class BibleTextFetcher {
             return verseEl ? [verseEl] : [];
           })();
 
+      // An open range can end before the scan limit. A later verse proves
+      // that the missing number was an internal gap, not the chapter end.
+      if (missingVerse && verseElements.length > 0) {
+        return { text: '', citation: this.generateCitation(reference) };
+      }
+
+      const previousLength = textParts.length;
       for (const verseEl of verseElements) {
         const clone = verseEl.cloneNode(true) as HTMLElement;
 
@@ -376,13 +385,21 @@ export class BibleTextFetcher {
 
         // Remove verse number elements
         clone.querySelectorAll('.chapterNum, .verseNum').forEach((el) => el.remove());
-        // WOL: verse number links have class "vl"
-        clone.querySelectorAll('a.vl').forEach((el) => el.remove());
+        // WOL: verse number links have class "vl"; the first verse of a
+        // chapter carries the chapter number instead, with class "cl"
+        clone.querySelectorAll('a.vl, a.cl').forEach((el) => el.remove());
 
         const rawText = cleanHtmlText(clone.innerHTML).trim();
         if (rawText) {
           textParts.push(rawText);
         }
+      }
+
+      if (textParts.length === previousLength && !isOmittedVerse(book, chapter, v)) {
+        if (!toChapterEnd || verseElements.length > 0) {
+          return { text: '', citation: this.generateCitation(reference) };
+        }
+        missingVerse = true;
       }
     }
 
