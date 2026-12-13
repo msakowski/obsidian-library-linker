@@ -130,9 +130,7 @@ export class AutoBibleQuoteInserter {
         line,
         linkUrl,
         createdLink,
-        // Only the line-based fallback needs it; a tracked link spares a scan
-        // of the whole note on every created link.
-        uniqueInNote: range ? undefined : isLinkUrlUniqueInNote(editor, linkUrl),
+        uniqueInNote: !range && isLinkUrlUniqueInNote(editor, linkUrl),
         range,
       },
       isSameNote,
@@ -188,10 +186,15 @@ export class AutoBibleQuoteInserter {
     return !this.disposed && this.getSettings().bibleQuote.autoInsertOnLinkCreation;
   }
 
-  private async notifyFetchFailed(): Promise<void> {
-    const language = getBookLanguage(this.getSettings().language);
+  /**
+   * Shows why the quote could not be fetched: the provider's reason when it
+   * gave one (offline Bible missing or lacking the verses, with online
+   * fallback off), the generic notice otherwise.
+   */
+  private async notifyFetchFailed(language: Language, reason?: string): Promise<void> {
     const available = await this.provider.isLanguageAvailable(language).catch(() => true);
 
+    if (!this.isActive()) return;
     if (available) {
       this.unavailableNoticeShown.delete(language);
     } else {
@@ -199,7 +202,7 @@ export class AutoBibleQuoteInserter {
       this.unavailableNoticeShown.add(language);
     }
 
-    new Notice(this.t('notices.bibleQuoteFetchFailed'));
+    new Notice(reason ?? this.t('notices.bibleQuoteFetchFailed'));
   }
 
   /**
@@ -213,10 +216,12 @@ export class AutoBibleQuoteInserter {
     isSameNote?: () => boolean,
   ): Promise<CreatedLinkQuoteResult> {
     try {
+      const settings = this.getSettings();
+      const language = getBookLanguage(settings.language);
       const result = await insertBibleQuoteForCreatedLink(
         editor,
         reference,
-        this.getSettings(),
+        settings,
         this.provider,
         anchor,
         // Checked again once the text arrives: the feature may have been
@@ -224,8 +229,10 @@ export class AutoBibleQuoteInserter {
         () => this.isActive() && (isSameNote?.() ?? true),
       );
 
-      if (result.fetchFailed && this.isActive()) {
-        await this.notifyFetchFailed();
+      if (result.inserted) {
+        this.unavailableNoticeShown.delete(language);
+      } else if (result.fetchFailed && this.isActive()) {
+        await this.notifyFetchFailed(language, result.fetchError);
       }
 
       return result;

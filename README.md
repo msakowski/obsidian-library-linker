@@ -53,7 +53,7 @@ Use `John 3` for a whole chapter, or `Jude 1:*` for the whole chapter of a singl
 
 ### 2. Insert Bible Quotes
 
-Fetch actual Bible text from jw\.org and insert it directly into your notes.
+Quotes use your imported Bible first. If a passage is unavailable and online fallback is enabled, the plugin requests the chapter from wol.jw\.org using the book, chapter and language. Disable online fallback to keep lookups local.
 
 **Four ways to insert quotes:**
 
@@ -147,9 +147,9 @@ Customize the format of inserted Bible quotes with a live preview. Choose from p
 
 ### Insert Quote Automatically
 
-Off by default. When turned on, every link created from the suggestions (silent mode, `/b` and "create link and open") is followed by its quote. The text is fetched in the background, so typing is never blocked, and the quote is written next to the link once it arrives. If the text cannot be fetched, a notice is shown and the note is left untouched.
+Off by default. When turned on, each verse link created from the suggestions (silent mode, `/b` and "create link and open") is followed by its quote. The text is fetched in the background, so typing is never blocked, and the quote is written next to the link once it arrives. Whole chapters are skipped. References spanning more than three chapters show a notice. If a lookup fails, the link stays in place. Undo removes the automatic quote first and leaves the link intact.
 
-- A reference alone on its line — including one wrapped in your configured prefix and suffix, like `(Matthew 24:14)` — is **replaced** by the quote, so the reference is not repeated above it. A reference inside a sentence keeps its place and the quote goes below.
+- With a template containing `{bibleRefLinked}`, a reference alone on its line — including one wrapped in your configured prefix and suffix, like `(Matthew 24:14)` — is **replaced** by the quote, so the reference is not repeated above it. A reference inside a sentence keeps its place and the quote goes below.
 - The cursor lands on a fresh line after the quote, ready for the next sentence. If you moved on to another paragraph in the meantime, you are left where you are.
 - A collapsed callout template (`> [!quote]-`) is inserted open (`> [!quote]+`), so the quote can be read straight away and still folded by hand.
 

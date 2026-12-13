@@ -2,6 +2,7 @@ import type { BibleReference, Language } from '@/types';
 import type { App, WorkspaceLeaf } from 'obsidian';
 import { padChapter, padVerse } from '@/utils/padNumber';
 import { Platform, requestUrl } from 'obsidian';
+import { isOmittedVerse } from '@/consts/omittedVerses';
 import { cleanHtmlText } from '@/utils/cleanHtmlText';
 import { logger } from '@/utils/logger';
 import { getLocaleFromLanguage } from '@/utils/getLocaleFromLanguage';
@@ -36,6 +37,7 @@ const WOL_LANG_CONFIG: Record<string, WOLLangConfig> = {
   TPO: { region: 'r296', lp: 'lp-tpo' },
   C: { region: 'r19', lp: 'lp-c' },
   VT: { region: 'r47', lp: 'lp-vt' },
+  L: { region: 'r32', lp: 'lp-l' },
 };
 
 export class BibleTextFetcher {
@@ -337,7 +339,7 @@ export class BibleTextFetcher {
       };
     }
 
-    const { start, end } = verseRanges[0];
+    const { start, end, toChapterEnd } = verseRanges[0];
 
     const doc = new DOMParser().parseFromString(html, 'text/html');
 
@@ -346,6 +348,7 @@ export class BibleTextFetcher {
     const isWOL = doc.querySelector(`[id^="v${book}-${chapter}-"]`) !== null;
 
     const textParts: string[] = [];
+    let missingVerse = false;
 
     for (let v = start; v <= end; v++) {
       const verseElements = isWOL
@@ -360,6 +363,13 @@ export class BibleTextFetcher {
             return verseEl ? [verseEl] : [];
           })();
 
+      // An open range can end before the scan limit. A later verse proves
+      // that the missing number was an internal gap, not the chapter end.
+      if (missingVerse && verseElements.length > 0) {
+        return { text: '', citation: this.generateCitation(reference) };
+      }
+
+      const previousLength = textParts.length;
       for (const verseEl of verseElements) {
         const clone = verseEl.cloneNode(true) as HTMLElement;
 
@@ -383,6 +393,13 @@ export class BibleTextFetcher {
         if (rawText) {
           textParts.push(rawText);
         }
+      }
+
+      if (textParts.length === previousLength && !isOmittedVerse(book, chapter, v)) {
+        if (!toChapterEnd || verseElements.length > 0) {
+          return { text: '', citation: this.generateCitation(reference) };
+        }
+        missingVerse = true;
       }
     }
 

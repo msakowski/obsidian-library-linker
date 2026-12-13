@@ -19,12 +19,21 @@ export function createCreatedLinkTrackingExtension(tracker: CreatedLinkTracker) 
     view.state.field(editorInfoField, false);
 
   const extension = ViewPlugin.define((view) => {
-    const editor = infoOf(view)?.editor;
+    let editor = infoOf(view)?.editor;
     if (editor) views.set(editor, view);
 
+    const forgetEditor = () => {
+      if (editor && views.get(editor) === view) views.delete(editor);
+    };
+
     return {
+      destroy: forgetEditor,
       update(update: ViewUpdate) {
         const current = infoOf(update.view)?.editor;
+        if (editor !== current) {
+          forgetEditor();
+          editor = current;
+        }
         if (!current) return;
 
         views.set(current, update.view);
