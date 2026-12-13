@@ -3,6 +3,7 @@ import type {
   BibleCitationResult,
   BibleReference,
   Language,
+  VerseNumbering,
   LinkReplacerSettings,
 } from '@/types';
 
@@ -21,8 +22,12 @@ export class ConfiguredBibleCitationProvider implements BibleCitationProvider {
    * provider is only asked when the offline lookup fails and online fallback
    * is allowed.
    */
-  async getCitation(reference: BibleReference, language: Language): Promise<BibleCitationResult> {
-    const offlineResult = await this.offlineProvider.getCitation(reference, language);
+  async getCitation(
+    reference: BibleReference,
+    language: Language,
+    numbering: VerseNumbering = this.getSettings().bibleQuote.includeVerseNumbers ? 'auto' : 'off',
+  ): Promise<BibleCitationResult> {
+    const offlineResult = await this.offlineProvider.getCitation(reference, language, numbering);
     if (offlineResult.success) {
       return offlineResult;
     }
@@ -34,7 +39,7 @@ export class ConfiguredBibleCitationProvider implements BibleCitationProvider {
       };
     }
 
-    return this.onlineProvider.getCitation(reference, language);
+    return this.onlineProvider.getCitation(reference, language, numbering);
   }
 
   async isLanguageAvailable(language: Language): Promise<boolean> {

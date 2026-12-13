@@ -8,7 +8,7 @@ Read relevant sections when changing reference parsing, localization, settings, 
 - `src/BibleReferenceSuggester.ts`: reference suggestions and silent detection.
 - `src/ConvertSuggester.ts`: conversion selection modal.
 - `src/settings/`: settings tab, sections, controls, and language suggestions.
-- `src/services/`: translations, Bible text fetching, configured online/offline citation providers, EPUB import, vault offline storage, and plugin data paths.
+- `src/services/`: translations, Bible text fetching, configured online/offline citation providers, EPUB import, vault offline storage, and plugin data paths. Quote insertion reads `bibleQuote.includeVerseNumbers` once per quote. It passes `always` for each part of a numbered multi-part quote, `auto` for a single range that may contain several verses, or `off` for plain text. Direct configured lookups default to the saved preference. Offline storage keeps verse text unchanged; offline lookup and online HTML extraction share `formatQuotedVerses()` to number multi-verse quotes. Online cache entries contain raw chapter HTML, so toggling the setting needs no refetch.
 - `src/stores/bibleBooks.ts`: book data cache.
 - `src/utils/`: parsers, formatters, conversion, quote insertion, and logger.
 - `src/consts/`: chapter counts and language metadata.

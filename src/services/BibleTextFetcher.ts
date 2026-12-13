@@ -1,4 +1,5 @@
-import type { BibleReference, Language } from '@/types';
+import { formatQuotedVerses } from '@/utils/formatQuotedVerses';
+import type { BibleReference, Language, VerseNumbering } from '@/types';
 import type { App, WorkspaceLeaf } from 'obsidian';
 import { padChapter, padVerse } from '@/utils/padNumber';
 import { Platform, requestUrl } from 'obsidian';
@@ -61,12 +62,17 @@ export class BibleTextFetcher {
   static async fetchBibleText(
     reference: BibleReference,
     language: Language = 'E',
+    numbering: VerseNumbering = 'off',
   ): Promise<BibleTextResult> {
     logger.log('fetchBibleText', reference, language);
     try {
       const { book, chapter, verseRanges } = reference;
 
-      if (!verseRanges || verseRanges.length === 0) {
+      if (
+        !verseRanges ||
+        verseRanges.length === 0 ||
+        (reference.endChapter && reference.endChapter !== chapter)
+      ) {
         return {
           text: '',
           citation: '',
@@ -76,7 +82,7 @@ export class BibleTextFetcher {
       }
 
       const html = await this.fetchChapterHtml(book, chapter, language);
-      const result = this.extractBibleText(html, reference);
+      const result = this.extractBibleText(html, reference, numbering);
 
       if (!result.text) {
         // Better no quote than a placeholder written into the user's note.
@@ -330,17 +336,20 @@ export class BibleTextFetcher {
   private static extractBibleText(
     html: string,
     reference: BibleReference,
+    numbering: VerseNumbering = 'off',
   ): { text: string; citation: string } {
     const { book, chapter, verseRanges } = reference;
 
-    if (!verseRanges || verseRanges.length === 0) {
+    if (
+      !verseRanges ||
+      verseRanges.length === 0 ||
+      (reference.endChapter && reference.endChapter !== chapter)
+    ) {
       return {
         text: '',
         citation: this.generateCitation(reference),
       };
     }
-
-    const { start, end, toChapterEnd } = verseRanges[0];
 
     const doc = new DOMParser().parseFromString(html, 'text/html');
 
@@ -348,63 +357,68 @@ export class BibleTextFetcher {
     // then fall back to jw.org format (id="v{paddedBook}{paddedChapter}{paddedVerse}")
     const isWOL = doc.querySelector(`[id^="v${book}-${chapter}-"]`) !== null;
 
-    const textParts: string[] = [];
-    let missingVerse = false;
+    const verses: { number: number; text: string }[] = [];
 
-    for (let v = start; v <= end; v++) {
-      const verseElements = isWOL
-        ? Array.from(doc.querySelectorAll(`span[id^="v${book}-${chapter}-${v}-"]`)).sort((a, b) => {
-            const aSegment = Number(a.id.split('-').pop()) || 0;
-            const bSegment = Number(b.id.split('-').pop()) || 0;
-            return aSegment - bSegment;
-          })
-        : (() => {
-            const verseId = `v${book}${padChapter(chapter)}${padVerse(v)}`;
-            const verseEl = doc.getElementById(verseId);
-            return verseEl ? [verseEl] : [];
-          })();
+    for (const { start, end, toChapterEnd } of verseRanges) {
+      const beforeRange = verses.length;
+      let missingVerse = false;
+      for (let v = start; v <= end; v++) {
+        const textParts: string[] = [];
+        const verseElements = isWOL
+          ? Array.from(doc.querySelectorAll(`span[id^="v${book}-${chapter}-${v}-"]`)).sort(
+              (a, b) => {
+                const aSegment = Number(a.id.split('-').pop()) || 0;
+                const bSegment = Number(b.id.split('-').pop()) || 0;
+                return aSegment - bSegment;
+              },
+            )
+          : (() => {
+              const verseId = `v${book}${padChapter(chapter)}${padVerse(v)}`;
+              const verseEl = doc.getElementById(verseId);
+              return verseEl ? [verseEl] : [];
+            })();
 
-      // An open range can end before the scan limit. A later verse proves
-      // that the missing number was an internal gap, not the chapter end.
-      if (missingVerse && verseElements.length > 0) {
-        return { text: '', citation: this.generateCitation(reference) };
-      }
-
-      const previousLength = textParts.length;
-      for (const verseEl of verseElements) {
-        const clone = verseEl.cloneNode(true) as HTMLElement;
-
-        // Remove footnote/cross-reference links (both jw.org and WOL formats).
-        // Removing the WOL footnote link (a.fn) instead of stripping its "*" later
-        // keeps its tag from leaving a space before the next punctuation mark.
-        clone
-          .querySelectorAll('a.footnoteLink, a.xrefLink, a.b, a.fn')
-          .forEach((el) => el.remove());
-
-        // Remove study note sections
-        clone.querySelectorAll('.studyBible, .study-notes, .notes').forEach((el) => el.remove());
-
-        // Remove verse number elements
-        clone.querySelectorAll('.chapterNum, .verseNum').forEach((el) => el.remove());
-        // WOL: verse number links have class "vl"; the first verse of a
-        // chapter carries the chapter number instead, with class "cl"
-        clone.querySelectorAll('a.vl, a.cl').forEach((el) => el.remove());
-
-        const rawText = cleanHtmlText(clone.innerHTML).trim();
-        if (rawText) {
-          textParts.push(rawText);
-        }
-      }
-
-      if (textParts.length === previousLength && !isOmittedVerse(book, chapter, v)) {
-        if (!toChapterEnd || verseElements.length > 0) {
+        // An open end permits missing trailing verses, never holes inside the chapter.
+        if (missingVerse && verseElements.length)
           return { text: '', citation: this.generateCitation(reference) };
+        for (const verseEl of verseElements) {
+          const clone = verseEl.cloneNode(true) as HTMLElement;
+
+          // Remove footnote/cross-reference links (both jw.org and WOL formats).
+          // Removing the WOL footnote link (a.fn) instead of stripping its "*" later
+          // keeps its tag from leaving a space before the next punctuation mark.
+          clone
+            .querySelectorAll('a.footnoteLink, a.xrefLink, a.b, a.fn')
+            .forEach((el) => el.remove());
+
+          // Remove study note sections
+          clone.querySelectorAll('.studyBible, .study-notes, .notes').forEach((el) => el.remove());
+
+          // Remove verse number elements
+          clone.querySelectorAll('.chapterNum, .verseNum').forEach((el) => el.remove());
+          // WOL marks verse numbers with "vl" and the first chapter marker with "cl".
+          clone.querySelectorAll('a.vl, a.cl').forEach((el) => el.remove());
+
+          const rawText = cleanHtmlText(clone.innerHTML).trim();
+          if (rawText) {
+            textParts.push(rawText);
+          }
         }
-        missingVerse = true;
+
+        const text = textParts.join(' ');
+        if (text) {
+          verses.push({ number: v, text });
+        } else if (!isOmittedVerse(book, chapter, v)) {
+          if (!toChapterEnd || verseElements.length)
+            return { text: '', citation: this.generateCitation(reference) };
+          missingVerse = true;
+        }
       }
+      if (verses.length === beforeRange)
+        return { text: '', citation: this.generateCitation(reference) };
     }
 
-    const extractedText = textParts.join(' ');
+    const extractedText = formatQuotedVerses(verses, numbering);
     const citation = this.generateCitation(reference);
 
     return {
@@ -420,8 +434,9 @@ export class BibleTextFetcher {
       return `Book ${book}:${chapter}`;
     }
 
-    const { start, end } = verseRanges[0];
-    const verseText = start === end ? `${start}` : `${start}-${end}`;
+    const verseText = verseRanges
+      .map(({ start, end }) => (start === end ? `${start}` : `${start}-${end}`))
+      .join(',');
 
     return `Book ${book}:${chapter}:${verseText}`;
   }

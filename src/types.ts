@@ -39,6 +39,7 @@ export const BIBLE_QUOTE_TEMPLATES = {
 } as const;
 
 interface BibleQuoteSettings {
+  includeVerseNumbers: boolean;
   template: string; // Template for quote formatting
   autoInsertOnLinkCreation: boolean; // Insert the quote right after the suggester created a link
 }
@@ -131,8 +132,15 @@ export interface BibleCitationResult {
   error?: string;
 }
 
+// A single verse in a multi-part quote still needs its number.
+export type VerseNumbering = 'off' | 'auto' | 'always';
+
 export interface BibleCitationProvider {
-  getCitation(reference: BibleReference, language: Language): Promise<BibleCitationResult>;
+  getCitation(
+    reference: BibleReference,
+    language: Language,
+    numbering?: VerseNumbering,
+  ): Promise<BibleCitationResult>;
   isLanguageAvailable(language: Language): Promise<boolean>;
 }
 
@@ -144,7 +152,11 @@ export interface OfflineBibleRepository {
     book: number,
     chapter: number,
   ): Promise<OfflineBibleChapter | null>;
-  getVerseRange(reference: BibleReference, language: Language): Promise<string | null>;
+  getVerseRange(
+    reference: BibleReference,
+    language: Language,
+    numbering?: VerseNumbering,
+  ): Promise<string | null>;
   saveCorpus(metadata: OfflineBibleCorpusMetadata, chapters: OfflineBibleChapter[]): Promise<void>;
   removeLanguage(language: Language): Promise<void>;
 }

@@ -3,10 +3,12 @@ import type { DataAdapter } from 'obsidian';
 import type {
   BibleReference,
   Language,
+  VerseNumbering,
   OfflineBibleChapter,
   OfflineBibleCorpusMetadata,
   OfflineBibleRepository,
 } from '@/types';
+import { formatQuotedVerses } from '@/utils/formatQuotedVerses';
 import { padBook, padChapter } from '@/utils/padNumber';
 
 interface SchemaFile {
@@ -66,7 +68,11 @@ export class VaultOfflineBibleRepository implements OfflineBibleRepository {
     }
   }
 
-  async getVerseRange(reference: BibleReference, language: Language): Promise<string | null> {
+  async getVerseRange(
+    reference: BibleReference,
+    language: Language,
+    numbering: VerseNumbering = 'off',
+  ): Promise<string | null> {
     if (reference.endChapter && reference.endChapter !== reference.chapter) {
       return null;
     }
@@ -81,7 +87,7 @@ export class VaultOfflineBibleRepository implements OfflineBibleRepository {
       .filter((verse) => !Number.isNaN(verse));
     const lastVerse = Math.max(0, ...verseNumbers);
 
-    const parts: string[] = [];
+    const parts: { number: number; text: string }[] = [];
     for (const range of reference.verseRanges) {
       // Only the open end of a part split from a cross-chapter reference runs
       // to the chapter's last verse. An explicit end is taken as written, so a
@@ -91,11 +97,11 @@ export class VaultOfflineBibleRepository implements OfflineBibleRepository {
       const end = range.toChapterEnd ? lastVerse : range.end;
       if (range.start > end) return null;
 
-      const rangeParts: string[] = [];
+      const beforeRange = parts.length;
       for (let verse = range.start; verse <= end; verse++) {
         const text = chapter.verses[String(verse)];
         if (text) {
-          rangeParts.push(text);
+          parts.push({ number: verse, text });
         } else if (!isOmittedVerse(reference.book, reference.chapter, verse)) {
           // Missing data (e.g. a verse the importer could not extract), not a
           // verse the translation omits: fail so the caller can fall back.
@@ -103,10 +109,9 @@ export class VaultOfflineBibleRepository implements OfflineBibleRepository {
         }
       }
 
-      if (rangeParts.length === 0) return null;
-      parts.push(...rangeParts);
+      if (parts.length === beforeRange) return null;
     }
-    return parts.join(' ');
+    return formatQuotedVerses(parts, numbering);
   }
 
   async saveCorpus(

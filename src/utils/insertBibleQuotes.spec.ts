@@ -64,7 +64,11 @@ beforeAll((): void => {
   initializeTestBibleBooks(['E']);
   settings = {
     ...createSettings({ language: 'E', bookLength: 'short' }),
-    bibleQuote: { template: BIBLE_QUOTE_TEMPLATES.short, autoInsertOnLinkCreation: false },
+    bibleQuote: {
+      template: BIBLE_QUOTE_TEMPLATES.short,
+      includeVerseNumbers: false,
+      autoInsertOnLinkCreation: false,
+    },
   };
 });
 

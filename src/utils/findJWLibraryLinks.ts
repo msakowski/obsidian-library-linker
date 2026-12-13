@@ -1,5 +1,5 @@
 import type { Editor } from 'obsidian';
-import type { BibleReference } from '@/types';
+import type { BibleReference, VerseRange } from '@/types';
 import { logger } from './logger';
 
 export interface JWLibraryLinkInfo {
@@ -71,6 +71,7 @@ export function parseJWLibraryLink(url: string): BibleReference | null {
 export function findJWLibraryLinks(
   editor: Editor,
   selection?: ContentSelection,
+  suffixInsideLink = '',
 ): JWLibraryLinkInfo[] {
   const links: JWLibraryLinkInfo[] = [];
 
@@ -80,24 +81,46 @@ export function findJWLibraryLinks(
 
   for (let i = startLine; i <= endLine; i++) {
     const line = editor.getLine(i);
-    links.push(...findJWLibraryLinksInLine(line, i));
+    links.push(...findJWLibraryLinksInLine(line, i, suffixInsideLink));
   }
 
   return links;
 }
 
-export function findJWLibraryLinksInLine(line: string, lineNumber: number): JWLibraryLinkInfo[] {
+export function findJWLibraryLinksInLine(
+  line: string,
+  lineNumber: number,
+  suffixInsideLink = '',
+): JWLibraryLinkInfo[] {
   const links: JWLibraryLinkInfo[] = [];
   const jwLibraryRegex = /jwlibrary:\/\/\/finder\?bible=\d{8}(?:-\d{8})?(?:&[^)\s]*)?/g;
-  const matches = Array.from(line.matchAll(jwLibraryRegex));
+  let previousEnd = 0;
 
-  for (const match of matches) {
-    logger.log('match', match);
+  for (const match of line.matchAll(jwLibraryRegex)) {
+    const separator = line.slice(previousEnd, match.index);
 
     const reference = parseJWLibraryLink(match[0]);
 
+    previousEnd = reference ? match.index + match[0].length : 0;
     logger.log('reference', reference);
     if (reference) {
+      // Generated multi-range links use a verse-only label after the comma.
+      // Independently labelled references on the same line stay separate.
+      const previous = links[links.length - 1]?.reference;
+      const range = reference.verseRanges?.[0];
+      if (
+        previous?.verseRanges &&
+        range &&
+        !previous.endChapter &&
+        !reference.endChapter &&
+        previous.book === reference.book &&
+        previous.chapter === reference.chapter &&
+        isRangeContinuation(separator, range, suffixInsideLink)
+      ) {
+        previous.verseRanges.push(range);
+        continue;
+      }
+
       links.push({
         url: match[0],
         reference,
@@ -108,4 +131,12 @@ export function findJWLibraryLinksInLine(line: string, lineNumber: number): JWLi
   }
 
   return links;
+}
+
+function isRangeContinuation(separator: string, range: VerseRange, suffix: string): boolean {
+  const match = /^\),\s*\[(.*?)\]\($/.exec(separator);
+  if (!match) return false;
+  const label = match[1].replace(/^(\*{1,2})(.*)\1$/, '$2');
+  const expected = range.start === range.end ? String(range.start) : `${range.start}-${range.end}`;
+  return label === expected || label === expected + suffix;
 }

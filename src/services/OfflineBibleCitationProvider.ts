@@ -1,6 +1,12 @@
 import { LANGUAGE_LABELS } from '@/consts/languages';
-import type { BibleCitationProvider, BibleCitationResult, BibleReference, Language } from '@/types';
-import type { OfflineBibleRepository } from '@/types';
+import type {
+  OfflineBibleRepository,
+  BibleCitationProvider,
+  BibleCitationResult,
+  BibleReference,
+  Language,
+  VerseNumbering,
+} from '@/types';
 import { formatBibleText } from '@/utils/formatBibleText';
 
 type TranslateFn = (key: string, variables?: Record<string, string>) => string;
@@ -11,7 +17,11 @@ export class OfflineBibleCitationProvider implements BibleCitationProvider {
     private readonly t: TranslateFn,
   ) {}
 
-  async getCitation(reference: BibleReference, language: Language): Promise<BibleCitationResult> {
+  async getCitation(
+    reference: BibleReference,
+    language: Language,
+    numbering: VerseNumbering = 'off',
+  ): Promise<BibleCitationResult> {
     const metadata = await this.repository.getMetadata(language);
 
     if (!metadata) {
@@ -24,7 +34,7 @@ export class OfflineBibleCitationProvider implements BibleCitationProvider {
       };
     }
 
-    const text = await this.repository.getVerseRange(reference, language);
+    const text = await this.repository.getVerseRange(reference, language, numbering);
 
     if (!text) {
       return {

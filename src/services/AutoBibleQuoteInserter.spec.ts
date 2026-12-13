@@ -48,6 +48,7 @@ beforeEach(() => {
   settings = createSettings({
     bibleQuote: {
       template: BIBLE_QUOTE_TEMPLATES.short,
+      includeVerseNumbers: false,
       autoInsertOnLinkCreation: true,
     },
   });

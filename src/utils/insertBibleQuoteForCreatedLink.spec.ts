@@ -24,6 +24,7 @@ beforeEach(() => {
   settings = createSettings({
     bibleQuote: {
       template: BIBLE_QUOTE_TEMPLATES.short,
+      includeVerseNumbers: false,
       autoInsertOnLinkCreation: true,
     },
   });
@@ -327,6 +328,7 @@ describe('insertBibleQuoteForCreatedLink', () => {
       suffixOutsideLink: ')',
       bibleQuote: {
         template: BIBLE_QUOTE_TEMPLATES.foldable,
+        includeVerseNumbers: false,
         autoInsertOnLinkCreation: true,
       },
     });
@@ -428,11 +430,13 @@ describe('insertBibleQuoteForCreatedLink', () => {
         verseRanges: [{ start: 1, end: MAX_VERSES_IN_CHAPTER, toChapterEnd: true }],
       },
       'E',
+      'off',
     );
     expect(getCitation).toHaveBeenNthCalledWith(
       2,
       { book: 40, chapter: 4, verseRanges: [{ start: 1, end: 11 }] },
       'E',
+      'off',
     );
     expect(editor.getContent()).toBe(`${link.trim()}\n> Chapter three. Chapter four.\n`);
   });

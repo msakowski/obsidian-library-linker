@@ -11,7 +11,6 @@ import type {
 import {
   findJWLibraryLinks,
   findJWLibraryLinksInLine,
-  parseJWLibraryLink,
   type JWLibraryLinkInfo,
   type ContentSelection,
 } from '@/utils/findJWLibraryLinks';
@@ -101,8 +100,14 @@ async function fetchCitationText(
 
   const texts: string[] = [];
 
+  // Decide once for the whole quote, even when a chapter contributes just one verse.
+  const numbering = settings.bibleQuote.includeVerseNumbers
+    ? parts.length > 1
+      ? 'always'
+      : 'auto'
+    : 'off';
   for (const part of parts) {
-    const result = await provider.getCitation(part, getBookLanguage(settings.language));
+    const result = await provider.getCitation(part, getBookLanguage(settings.language), numbering);
 
     if (!result.success || !result.text) {
       logger.warn(
@@ -261,7 +266,7 @@ export async function insertAllBibleQuotes(
   provider: BibleCitationProvider,
   selection?: ContentSelection,
 ): Promise<InsertQuotesResult> {
-  const links = findJWLibraryLinks(editor, selection);
+  const links = findJWLibraryLinks(editor, selection, settings.suffixInsideLink);
 
   logger.log('insertAllBibleQuotes: found links:', links.length);
 
@@ -281,8 +286,8 @@ export async function insertAllBibleQuotes(
     return { inserted: 0, linksFound: 0, fetchFailed: 0, tooManyChapters: 0 };
   }
 
-  // Several links can share a line (a multi-range reference, or references
-  // joined by commas). Their quotes are combined into a single change per line:
+  // Several independent references can share a line.
+  // Their quotes are combined into a single change per line:
   // separate changes on the same line would overlap in the transaction.
   const linksByLine = new Map<number, JWLibraryLinkInfo[]>();
   for (const linkInfo of links) {
@@ -417,7 +422,7 @@ export async function insertBibleQuoteAtCursor(
 
   for (const lineNumber of candidateLineNumbers) {
     const lineText = editor.getLine(lineNumber);
-    const links = findJWLibraryLinksInLine(lineText, lineNumber);
+    const links = findJWLibraryLinksInLine(lineText, lineNumber, settings.suffixInsideLink);
     if (links.length > 0) {
       linksOnTargetLine = links;
       targetLineNumber = lineNumber;
@@ -435,7 +440,7 @@ export async function insertBibleQuoteAtCursor(
   let failed = 0;
   let fetchError: string | undefined;
   for (const linkInfo of linksOnTargetLine) {
-    const reference = parseJWLibraryLink(linkInfo.url);
+    const { reference } = linkInfo;
     logger.log('reference', reference);
     // A whole-chapter link names no verses: nothing to quote, nothing failed
     if (!reference?.verseRanges?.length) continue;

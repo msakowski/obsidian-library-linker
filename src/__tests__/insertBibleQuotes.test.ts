@@ -51,6 +51,7 @@ describe('insertAllBibleQuotes', () => {
     settings = {
       ...TEST_DEFAULT_SETTINGS,
       bibleQuote: {
+        includeVerseNumbers: false,
         template: BIBLE_QUOTE_TEMPLATES.short,
         autoInsertOnLinkCreation: false,
       },
@@ -244,8 +245,8 @@ describe('insertAllBibleQuotes', () => {
 
       expect(result.inserted).toBe(1);
       expect((BibleTextFetcher.fetchBibleText as Mock).mock.calls).toEqual([
-        [{ book: 43, chapter: 1, verseRanges: [{ start: 1, end: 2 }] }, 'E'],
-        [{ book: 43, chapter: 1, verseRanges: [{ start: 4, end: 4 }] }, 'E'],
+        [{ book: 43, chapter: 1, verseRanges: [{ start: 1, end: 2 }] }, 'E', 'off'],
+        [{ book: 43, chapter: 1, verseRanges: [{ start: 4, end: 4 }] }, 'E', 'off'],
       ]);
       expect(mockTransaction).toHaveBeenCalledWith({
         changes: [
@@ -284,8 +285,9 @@ describe('insertAllBibleQuotes', () => {
             verseRanges: [{ start: 1, end: MAX_VERSES_IN_CHAPTER, toChapterEnd: true }],
           },
           'E',
+          'off',
         ],
-        [{ book: 40, chapter: 4, verseRanges: [{ start: 1, end: 11 }] }, 'E'],
+        [{ book: 40, chapter: 4, verseRanges: [{ start: 1, end: 11 }] }, 'E', 'off'],
       ]);
       expect(mockTransaction).toHaveBeenCalledWith({
         changes: [
@@ -649,6 +651,7 @@ describe('insertBibleQuoteAtCursor', () => {
     settings = {
       ...TEST_DEFAULT_SETTINGS,
       bibleQuote: {
+        includeVerseNumbers: false,
         template: BIBLE_QUOTE_TEMPLATES.short,
         autoInsertOnLinkCreation: false,
       },
