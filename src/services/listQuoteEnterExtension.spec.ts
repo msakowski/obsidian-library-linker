@@ -8,11 +8,12 @@ import {
 
 const LINK = '[John 3:16](jwlibrary:///finder?bible=43003016&wtlocale=E)';
 
-// Presses Enter with the cursor where `|` is and returns the note, cursor shown as `|`.
+// Presses Enter with the cursor at the first `|` and returns the note, cursor shown as `|`.
 function enter(textWithCursor: string): string | null {
   const cursor = textWithCursor.indexOf('|');
+  if (cursor < 0) throw new Error('Missing cursor marker');
   const state = EditorState.create({
-    doc: textWithCursor.replace('|', ''),
+    doc: textWithCursor.slice(0, cursor) + textWithCursor.slice(cursor + 1),
     selection: { anchor: cursor },
   });
   const spec = continueListAfterQuote(state);
@@ -28,6 +29,12 @@ describe('continueListAfterQuote', () => {
   test('adds the next item after the quote of the item', () => {
     expect(enter(`- ${LINK}|\n  > [!quote]+ ${LINK}\n  > For God loved the world.\n- Next`)).toBe(
       `- ${LINK}\n  > [!quote]+ ${LINK}\n  > For God loved the world.\n- |\n- Next`,
+    );
+  });
+
+  test('preserves literal pipes in the quote when adding the next item', () => {
+    expect(enter(`- ${LINK}|\n  > ${LINK}\n  > A | B`)).toBe(
+      `- ${LINK}\n  > ${LINK}\n  > A | B\n- |`,
     );
   });
 
