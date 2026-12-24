@@ -121,6 +121,8 @@ suggestions:
   createLink: 'Link maken: {{text}}'
   createLinks: 'Links maken: {{text}}'
   createAndOpen: 'Link maken en openen: {{text}}'
+  createAndQuote: 'Link maken en citeren: {{text}}'
+  createLinksAndQuote: 'Links maken en citeren: {{text}}'
   createMultipleAndOpenFirst: 'Links maken en eerste openen: {{text}}'
   typing: 'Bijbelverwijzing invoeren: {{text}}'
   typingEmpty: Bijbelverwijzing invoeren

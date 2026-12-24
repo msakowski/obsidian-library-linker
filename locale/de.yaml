@@ -121,6 +121,8 @@ suggestions:
   createLink: 'Link erstellen: {{text}}'
   createLinks: 'Links erstellen: {{text}}'
   createAndOpen: 'Link erstellen und öffnen: {{text}}'
+  createAndQuote: 'Link erstellen und zitieren: {{text}}'
+  createLinksAndQuote: 'Links erstellen und zitieren: {{text}}'
   createMultipleAndOpenFirst: 'Links erstellen und ersten öffnen: {{text}}'
   typing: 'Bibelverweis eingeben: {{text}}'
   typingEmpty: Bibelverweis eingeben

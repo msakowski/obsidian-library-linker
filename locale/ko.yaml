@@ -121,6 +121,8 @@ suggestions:
   createLink: '링크 생성: {{text}}'
   createLinks: '링크 생성: {{text}}'
   createAndOpen: '링크 생성 및 열기: {{text}}'
+  createAndQuote: '링크 생성 및 인용: {{text}}'
+  createLinksAndQuote: '링크 생성 및 인용: {{text}}'
   createMultipleAndOpenFirst: '링크 생성 및 첫 번째 링크 열기: {{text}}'
   typing: '성경 참조 입력: {{text}}'
   typingEmpty: 성경 참조 입력

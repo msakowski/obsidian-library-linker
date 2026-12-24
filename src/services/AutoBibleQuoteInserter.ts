@@ -20,6 +20,8 @@ import {
 } from '@/utils/splitBibleReferenceForCitation';
 import type { CreatedLinkTracker, TrackedRange } from '@/utils/createdLinkTracker';
 
+type QuoteMode = 'automatic' | 'explicit';
+
 type TranslateFn = (key: string, variables?: Record<string, string>) => string;
 
 /** A link whose quote is being fetched. */
@@ -80,8 +82,9 @@ export class AutoBibleQuoteInserter {
     reference: BibleReference,
     createdLink: string,
     at: EditorPosition,
+    mode: QuoteMode = 'automatic',
   ): void {
-    if (!this.getSettings().bibleQuote.autoInsertOnLinkCreation) return;
+    if (!this.isActive(mode)) return;
 
     // A whole-chapter link (`John 3`) names no verses to quote.
     if (!reference.verseRanges?.length) return;
@@ -134,6 +137,7 @@ export class AutoBibleQuoteInserter {
         range,
       },
       isSameNote,
+      mode,
     ).finally(() => {
       if (editorInFlight.get(key) === pending) editorInFlight.delete(key);
       if (range) this.tracker?.release(editor, range);
@@ -182,8 +186,11 @@ export class AutoBibleQuoteInserter {
   }
 
   /** Whether a pending insertion may still edit the note. */
-  private isActive(): boolean {
-    return !this.disposed && this.getSettings().bibleQuote.autoInsertOnLinkCreation;
+  private isActive(mode: QuoteMode): boolean {
+    return (
+      !this.disposed &&
+      (mode === 'explicit' || this.getSettings().bibleQuote.autoInsertOnLinkCreation)
+    );
   }
 
   /**
@@ -194,7 +201,7 @@ export class AutoBibleQuoteInserter {
   private async notifyFetchFailed(language: Language, reason?: string): Promise<void> {
     const available = await this.provider.isLanguageAvailable(language).catch(() => true);
 
-    if (!this.isActive()) return;
+    if (!this.isActive('automatic')) return;
     if (available) {
       this.unavailableNoticeShown.delete(language);
     } else {
@@ -214,6 +221,7 @@ export class AutoBibleQuoteInserter {
     reference: BibleReference,
     anchor: CreatedLinkAnchor,
     isSameNote?: () => boolean,
+    mode: QuoteMode = 'automatic',
   ): Promise<CreatedLinkQuoteResult> {
     try {
       const settings = this.getSettings();
@@ -226,13 +234,17 @@ export class AutoBibleQuoteInserter {
         anchor,
         // Checked again once the text arrives: the feature may have been
         // turned off, or the plugin unloaded, during the lookup.
-        () => this.isActive() && (isSameNote?.() ?? true),
+        () => this.isActive(mode) && (isSameNote?.() ?? true),
       );
 
       if (result.inserted) {
         this.unavailableNoticeShown.delete(language);
-      } else if (result.fetchFailed && this.isActive()) {
-        await this.notifyFetchFailed(language, result.fetchError);
+      } else if (result.fetchFailed && this.isActive(mode)) {
+        if (mode === 'explicit') {
+          new Notice(result.fetchError ?? this.t('notices.bibleQuoteFetchFailed'));
+        } else {
+          await this.notifyFetchFailed(language, result.fetchError);
+        }
       }
 
       return result;
@@ -241,7 +253,7 @@ export class AutoBibleQuoteInserter {
         'AutoBibleQuoteInserter: error inserting Bible quote:',
         error instanceof Error ? error.message : String(error),
       );
-      if (this.isActive()) {
+      if (this.isActive(mode)) {
         new Notice(this.t('notices.errorInsertingQuotes'));
       }
 

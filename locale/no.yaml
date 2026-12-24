@@ -121,6 +121,8 @@ suggestions:
   createLink: 'Opprett lenke: {{text}}'
   createLinks: 'Opprett lenker: {{text}}'
   createAndOpen: 'Opprett lenke og åpne: {{text}}'
+  createAndQuote: 'Opprett lenke og sett inn sitat: {{text}}'
+  createLinksAndQuote: 'Opprett lenker og sett inn sitat: {{text}}'
   createMultipleAndOpenFirst: 'Opprett lenker og åpne den første: {{text}}'
   typing: 'Skriv inn bibelhenvisning: {{text}}'
   typingEmpty: Skriv inn bibelhenvisning

@@ -29,12 +29,12 @@ Read relevant sections when changing reference parsing, localization, settings, 
 - Utility errors use translation keys as messages, for example `errors.invalidReferenceFormat`.
 - Follow [Contributing a new language](../LOCALIZATION.md#contributing-a-new-language) when adding language support.
 
-### Automatic quotes
+### Quotes from suggestions
 
-Opt-in through `bibleQuote.autoInsertOnLinkCreation` (off by default). The quote text comes from the configured citation provider, so it follows the offline Bible settings: offline first, online fallback only when enabled.
+The plain link action uses `bibleQuote.autoInsertOnLinkCreation` (off by default). The explicit quote action requests one quote independently of that setting. The open action skips quote scheduling. The quote text comes from the configured citation provider, so it follows the offline Bible settings: offline first, online fallback only when enabled.
 
 - `BibleReferenceSuggester` calls `AutoBibleQuoteInserter.scheduleForCreatedLink()` after it writes a link. It returns at once; the lookup never runs in the typing path.
-- `src/services/AutoBibleQuoteInserter.ts` skips whole-chapter links and references of more than `MAX_QUOTE_CHAPTERS` chapters, records the note of the editor, keeps one lookup per link, and checks again when the text arrives that the setting is still on, the plugin loaded, and the note unchanged. Failures show a notice and leave the note untouched; while no Bible text is available at all, that notice is shown once per session and language.
+- `src/services/AutoBibleQuoteInserter.ts` skips whole-chapter links and references of more than `MAX_QUOTE_CHAPTERS` chapters, records the note of the editor, keeps one lookup per link, and checks again when the text arrives that automatic insertion is still enabled for automatic requests, the plugin loaded, and the note unchanged. Failures show a notice and leave the note untouched; while no Bible text is available at all, automatic requests show that notice once per session and language. Explicit requests always report lookup failures.
 - `src/utils/createdLinkTracker.ts` (`CreatedLinkTracker`) follows the created link by document offsets through every edit made during the lookup, so the quote goes next to that very occurrence even when the same verse is cited elsewhere. The whole created reference must still be there unchanged before anything is written.
 - `src/services/createdLinkTrackingExtension.ts` is the CodeMirror extension registered with `registerEditorExtension()`: it maps edits through the tracker and tells which note an `Editor` shows.
 - `insertBibleQuoteForCreatedLink()` in `src/utils/insertBibleQuotes.ts` writes the quote in its own transaction origin, so undo removes the quote without the link.

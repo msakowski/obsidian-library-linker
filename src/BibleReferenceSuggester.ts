@@ -287,6 +287,17 @@ export class BibleReferenceSuggester extends EditorSuggest<BibleSuggestion> {
       suggestions.unshift(suggestions.pop()!);
     }
 
+    if (reference.verseRanges?.length) {
+      suggestions.push({
+        text: query,
+        command: 'quote',
+        description: this.t(
+          hasMultipleLinks ? 'suggestions.createLinksAndQuote' : 'suggestions.createAndQuote',
+          { text: formattedText },
+        ),
+      });
+    }
+
     return suggestions;
   }
 
@@ -328,13 +339,6 @@ export class BibleReferenceSuggester extends EditorSuggest<BibleSuggestion> {
       this.selecting = false;
     }
 
-    // Opt-in: fetch and insert the quote for the link that was just created.
-    // Runs in the background so typing is never blocked.
-    this.plugin
-      .getAutoBibleQuoteInserter()
-      .scheduleForCreatedLink(editor, reference, convertedLink, context.start);
-
-    // Handle opening links
     if (suggestion.command === 'open') {
       const url = formatJWLibraryLink(reference, linkLanguage);
       if (Array.isArray(url)) {
@@ -343,6 +347,16 @@ export class BibleReferenceSuggester extends EditorSuggest<BibleSuggestion> {
       } else {
         window.open(url);
       }
+    } else {
+      this.plugin
+        .getAutoBibleQuoteInserter()
+        .scheduleForCreatedLink(
+          editor,
+          reference,
+          linkText,
+          context.start,
+          suggestion.command === 'quote' ? 'explicit' : 'automatic',
+        );
     }
   }
 }

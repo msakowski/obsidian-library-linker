@@ -121,6 +121,8 @@ suggestions:
   createLink: 'Gumawa ng link: {{text}}'
   createLinks: 'Gumawa ng mga link: {{text}}'
   createAndOpen: 'Gumawa ng link at buksan: {{text}}'
+  createAndQuote: 'Gumawa ng link at sipiin: {{text}}'
+  createLinksAndQuote: 'Gumawa ng mga link at sipiin: {{text}}'
   createMultipleAndOpenFirst: 'Gumawa ng mga link at buksan ang una: {{text}}'
   typing: 'Maglagay ng reperensiya sa Bibliya: {{text}}'
   typingEmpty: Maglagay ng reperensiya sa Bibliya

@@ -121,6 +121,8 @@ suggestions:
   createLink: 'Hivatkozás létrehozása: {{text}}'
   createLinks: 'Hivatkozások létrehozása: {{text}}'
   createAndOpen: 'Hivatkozás létrehozása és megnyitása: {{text}}'
+  createAndQuote: 'Hivatkozás létrehozása és idézet beszúrása: {{text}}'
+  createLinksAndQuote: 'Hivatkozások létrehozása és idézet beszúrása: {{text}}'
   createMultipleAndOpenFirst: 'Hivatkozások létrehozása és az első megnyitása: {{text}}'
   typing: 'Add meg a bibliai hivatkozást: {{text}}'
   typingEmpty: Add meg a bibliai hivatkozást

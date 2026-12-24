@@ -121,6 +121,8 @@ suggestions:
   createLink: 'Panga linki: {{text}}'
   createLinks: 'Panga amalinki: {{text}}'
   createAndOpen: 'Panga linki kabili isula: {{text}}'
+  createAndQuote: 'Panga linki kabili bikapo amashiwi ya Baibolo: {{text}}'
+  createLinksAndQuote: 'Panga amalinki kabili bikapo amashiwi ya Baibolo: {{text}}'
   createMultipleAndOpenFirst: 'Panga amalinki kabili isula uwa kubalilapo: {{text}}'
   typing: 'Lemba lembo lya Baibolo: {{text}}'
   typingEmpty: Lemba lembo lya Baibolo
