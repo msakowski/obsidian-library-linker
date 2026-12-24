@@ -1,5 +1,11 @@
 # obsidian-library-linker
 
+## 0.19.0
+
+### Minor Changes
+
+- [#383](https://github.com/msakowski/obsidian-library-linker/pull/383) [`2d5c13e`](https://github.com/msakowski/obsidian-library-linker/commit/2d5c13e8df12fcf5487c162ad479fe5f6d922cff) Thanks [@msakowski](https://github.com/msakowski)! - Choose “Create link and quote” to insert a verse inline without opening JW Library. “Create link and open” now skips automatic quotes.
+
 ## 0.18.0
 
 ### Minor Changes
