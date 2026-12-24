@@ -121,6 +121,8 @@ suggestions:
   createLink: 'Vytvořit odkaz: {{text}}'
   createLinks: 'Vytvořit odkazy: {{text}}'
   createAndOpen: 'Vytvořit odkaz a otevřít: {{text}}'
+  createAndQuote: 'Vytvořit odkaz a vložit citaci: {{text}}'
+  createLinksAndQuote: 'Vytvořit odkazy a vložit citaci: {{text}}'
   createMultipleAndOpenFirst: 'Vytvořit odkazy a otevřít první: {{text}}'
   typing: 'Zadejte biblickou referenci: {{text}}'
   typingEmpty: Zadejte biblickou referenci

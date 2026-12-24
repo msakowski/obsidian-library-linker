@@ -121,6 +121,8 @@ suggestions:
   createLink: 'Sukurti nuorodą: {{text}}'
   createLinks: 'Sukurti nuorodas: {{text}}'
   createAndOpen: 'Sukurti nuorodą ir atidaryti: {{text}}'
+  createAndQuote: 'Sukurti nuorodą ir įterpti citatą: {{text}}'
+  createLinksAndQuote: 'Sukurti nuorodas ir įterpti citatą: {{text}}'
   createMultipleAndOpenFirst: 'Sukurti nuorodas ir atidaryti pirmąją: {{text}}'
   typing: 'Įveskite Biblijos nuorodą: {{text}}'
   typingEmpty: Įveskite Biblijos nuorodą

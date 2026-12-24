@@ -121,6 +121,8 @@ suggestions:
   createLink: 'リンクを作成： {{text}}'
   createLinks: 'リンクを作成： {{text}}'
   createAndOpen: 'リンクを作成して開く： {{text}}'
+  createAndQuote: 'リンクを作成して引用： {{text}}'
+  createLinksAndQuote: 'リンクを作成して引用： {{text}}'
   createMultipleAndOpenFirst: 'リンクを作成して最初のものを開く： {{text}}'
   typing: '聖書の引照を入力： {{text}}'
   typingEmpty: 聖書の引照を入力

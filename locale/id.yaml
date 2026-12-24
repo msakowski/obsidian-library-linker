@@ -121,6 +121,8 @@ suggestions:
   createLink: 'Buat Tautan: {{text}}'
   createLinks: 'Buat Beberapa Tautan: {{text}}'
   createAndOpen: 'Buat tautan dan buka: {{text}}'
+  createAndQuote: 'Buat tautan dan kutip: {{text}}'
+  createLinksAndQuote: 'Buat beberapa tautan dan kutip: {{text}}'
   createMultipleAndOpenFirst: 'Buat beberapa tautan dan buka yang pertama: {{text}}'
   typing: 'Masukan Referensi Alkitab: {{text}}'
   typingEmpty: Masukan Referensi Alkitab

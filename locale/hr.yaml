@@ -121,6 +121,8 @@ suggestions:
   createLink: 'Izradi link: {{text}}'
   createLinks: 'Izradi linkove: {{text}}'
   createAndOpen: 'Izradi link i otvori: {{text}}'
+  createAndQuote: 'Izradi link i umetni citat: {{text}}'
+  createLinksAndQuote: 'Izradi linkove i umetni citat: {{text}}'
   createMultipleAndOpenFirst: 'Izradi linkove i otvori prvi: {{text}}'
   typing: 'Unesite biblijsku referencu: {{text}}'
   typingEmpty: Unesite biblijsku referencu

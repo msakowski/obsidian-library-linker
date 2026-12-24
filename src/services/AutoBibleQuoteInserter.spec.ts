@@ -93,6 +93,24 @@ describe('AutoBibleQuoteInserter', () => {
     await vi.waitFor(() => expect(editor.getContent()).toBe(`${link.trim()}\n> ${QUOTE}\n`));
   });
 
+  test('an explicit quote works once without enabling automatic insertion', async () => {
+    settings.bibleQuote.autoInsertOnLinkCreation = false;
+    const link = convertBibleTextToMarkdownLink(JOHN_3_16, settings)!;
+    const editor = createEditor(link);
+
+    createInserter().scheduleForCreatedLink(
+      editor,
+      JOHN_3_16,
+      link,
+      { line: 0, ch: 0 },
+      'explicit',
+    );
+
+    await vi.waitFor(() => expect(editor.getContent()).toBe(`${link.trim()}\n> ${QUOTE}\n`));
+    expect(getCitation).toHaveBeenCalledOnce();
+    expect(settings.bibleQuote.autoInsertOnLinkCreation).toBe(false);
+  });
+
   test('does nothing when the setting is off', async () => {
     settings.bibleQuote.autoInsertOnLinkCreation = false;
 

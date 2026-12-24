@@ -121,6 +121,8 @@ suggestions:
   createLink: 'Criar hiperligação: {{text}}'
   createLinks: 'Criar hiperligação: {{text}}'
   createAndOpen: 'Criar hiperligação e abrir: {{text}}'
+  createAndQuote: 'Criar hiperligação e citar: {{text}}'
+  createLinksAndQuote: 'Criar hiperligação e citar: {{text}}'
   createMultipleAndOpenFirst: 'Criar hiperligação e abrir primeiro: {{text}}'
   typing: 'Insira referência bíblica: {{text}}'
   typingEmpty: Insira referência bíblica

@@ -121,6 +121,8 @@ suggestions:
   createLink: 'Luo linkki: {{text}}'
   createLinks: 'Luo linkit: {{text}}'
   createAndOpen: 'Luo linkki ja avaa: {{text}}'
+  createAndQuote: 'Luo linkki ja lisää lainaus: {{text}}'
+  createLinksAndQuote: 'Luo linkit ja lisää lainaus: {{text}}'
   createMultipleAndOpenFirst: 'Luo linkkejä ja avaa ensin: {{text}}'
   typing: 'Syötä raamatunviite: {{text}}'
   typingEmpty: Syötä raamatunviite

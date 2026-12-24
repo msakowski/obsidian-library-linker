@@ -121,6 +121,8 @@ suggestions:
   createLink: 'Tạo liên kết: {{text}}'
   createLinks: 'Tạo các liên kết: {{text}}'
   createAndOpen: 'Tạo liên kết và mở: {{text}}'
+  createAndQuote: 'Tạo liên kết và trích dẫn: {{text}}'
+  createLinksAndQuote: 'Tạo các liên kết và trích dẫn: {{text}}'
   createMultipleAndOpenFirst: 'Tạo các liên kết và mở liên kết đầu tiên: {{text}}'
   typing: 'Nhập tham chiếu Kinh Thánh: {{text}}'
   typingEmpty: Nhập tham chiếu Kinh Thánh

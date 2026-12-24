@@ -121,6 +121,8 @@ suggestions:
   createLink: 'Создать ссылку: {{text}}'
   createLinks: 'Создать ссылки: {{text}}'
   createAndOpen: 'Создать ссылку и открыть: {{text}}'
+  createAndQuote: 'Создать ссылку и вставить цитату: {{text}}'
+  createLinksAndQuote: 'Создать ссылки и вставить цитату: {{text}}'
   createMultipleAndOpenFirst: 'Создать ссылки и открыть первую: {{text}}'
   typing: 'Введите библейскую ссылку: {{text}}'
   typingEmpty: Введите библейскую ссылку

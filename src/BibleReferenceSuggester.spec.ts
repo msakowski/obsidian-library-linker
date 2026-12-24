@@ -11,13 +11,12 @@ beforeAll(() => {
 
 const LINK = '[John 3:16](jwlibrary:///finder?bible=43003016&wtlocale=E)';
 
-function createSuggester(): BibleReferenceSuggester {
+function createSuggester(scheduleForCreatedLink = vi.fn()): BibleReferenceSuggester {
   const plugin = {
     app: {},
     settings: createSettings(),
     getTranslationService: () => ({ t: (key: string) => key }),
-    // Used once automatic quotes are in (#343); harmless before
-    getAutoBibleQuoteInserter: () => ({ scheduleForCreatedLink: () => {} }),
+    getAutoBibleQuoteInserter: () => ({ scheduleForCreatedLink }),
   } as unknown as JWLibraryLinkerPlugin;
   return new BibleReferenceSuggester(plugin);
 }
@@ -208,6 +207,56 @@ describe('BibleReferenceSuggester.onTrigger', () => {
 });
 
 describe('BibleReferenceSuggester.selectSuggestion', () => {
+  function menu(line: string, openFirst = false, autoQuote = false) {
+    const schedule = vi.fn();
+    const suggester = createSuggester(schedule);
+    const settings = suggester.plugin.settings;
+    settings.openAutomatically = openFirst;
+    settings.bibleQuote = { ...settings.bibleQuote, autoInsertOnLinkCreation: autoQuote };
+    const replaceRange = vi.fn();
+    const editor = { replaceRange } as unknown as Editor;
+    const context = { ...triggerOn(suggester, editor, line)!, editor, file: null } as never;
+    suggester.context = context;
+    return { suggester, items: suggester.getSuggestions(context), schedule, replaceRange };
+  }
+
+  it.each(['John 3:16|', '/b John 3:16|'])(
+    'offers a one-time quote for %s without opening',
+    (line) => {
+      const { suggester, items, schedule, replaceRange } = menu(line);
+      expect(items.map((item) => item.command)).toEqual(['link', 'open', 'quote']);
+      const open = vi.spyOn(window, 'open').mockReturnValue(null);
+      try {
+        suggester.selectSuggestion(items[2]);
+        expect(replaceRange).toHaveBeenCalledOnce();
+        expect(replaceRange.mock.calls[0][0]).toContain('jwlibrary:///finder?bible=43003016');
+        expect(schedule).toHaveBeenCalledOnce();
+        expect(schedule.mock.calls[0][4]).toBe('explicit');
+        expect(open).not.toHaveBeenCalled();
+      } finally {
+        open.mockRestore();
+      }
+    },
+  );
+
+  it('opens without quoting even when automatic quotes are enabled', () => {
+    const { suggester, items, schedule } = menu('John 3:16|', true, true);
+    expect(items.map((item) => item.command)).toEqual(['open', 'link', 'quote']);
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    try {
+      suggester.selectSuggestion(items[0]);
+      expect(open).toHaveBeenCalledOnce();
+      expect(schedule).not.toHaveBeenCalled();
+    } finally {
+      open.mockRestore();
+    }
+  });
+
+  it('offers one quote for multiple links and none for a whole chapter', () => {
+    expect(menu('/b John 3:16,18|').items[2].description).toBe('suggestions.createLinksAndQuote');
+    expect(menu('/b John 3|').items.map((item) => item.command)).toEqual(['link', 'open']);
+  });
+
   // Chooses the link suggestion for the command in `line`, which ends at `endCh`
   function choose(line: string, endCh: number): string {
     const replaceRange = vi.fn();

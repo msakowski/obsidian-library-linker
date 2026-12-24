@@ -55,12 +55,13 @@ Use `John 3` for a whole chapter, or `Jude 1:*` for the whole chapter of a singl
 
 Quotes use your imported Bible first. If a passage is unavailable and online fallback is enabled, the plugin requests the chapter from wol.jw\.org using the book, chapter and language. Disable online fallback to keep lookups local.
 
-**Four ways to insert quotes:**
+**Five ways to insert quotes:**
 
 1. **Command palette** → "Insert Bible quotes for JW Library links" — processes selected text or the entire note
 2. **Command palette** → "Insert Bible quote at cursor" — inserts a quote for the link at your cursor
 3. **Right-click** on a JW Library link → "Insert Bible quote"
-4. **Automatically** — turn on "Insert quote automatically" to get the quote as soon as a link is created from the suggestions (off by default)
+4. **Suggestions** — choose "Create link and quote" to link a verse and insert its text without opening JW Library
+5. **Automatically** — turn on "Insert quote automatically" to quote verses when you choose "Create link" (off by default)
 
 **Customizable quote templates:**
 
@@ -147,7 +148,7 @@ Customize the format of inserted Bible quotes with a live preview. Choose from p
 
 ### Insert Quote Automatically
 
-Off by default. When turned on, each verse link created from the suggestions (silent mode, `/b` and "create link and open") is followed by its quote. The text is fetched in the background, so typing is never blocked, and the quote is written next to the link once it arrives. Whole chapters are skipped. References spanning more than three chapters show a notice. If a lookup fails, the link stays in place. Undo removes the automatic quote first and leaves the link intact.
+Off by default. When turned on, choosing "Create link" in silent mode or with `/b` also inserts the quote. "Create link and open" never inserts a quote. "Create link and quote" works with either setting. The text is fetched in the background, so typing is never blocked, and the quote is written next to the link once it arrives. Whole chapters are skipped. References spanning more than three chapters show a notice. If a lookup fails, the link stays in place. Undo removes the automatic quote first and leaves the link intact.
 
 - With a template containing `{bibleRefLinked}`, a reference alone on its line — including one wrapped in your configured prefix and suffix, like `(Matthew 24:14)` — is **replaced** by the quote, so the reference is not repeated above it. A reference inside a sentence keeps its place and the quote goes below.
 - The cursor lands on a fresh line after the quote, ready for the next sentence. If you moved on to another paragraph in the meantime, you are left where you are.
