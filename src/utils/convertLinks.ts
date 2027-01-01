@@ -22,7 +22,7 @@ export function convertLinks(
       type !== 'publication' &&
       !/[?&](?:pub|srcid|prefer)=/.test(url)
     ) {
-      const reference = parseJWLibraryLink(url);
+      const reference = parseJWLibraryLink(url, 'rewrite');
       if (reference) {
         const convertedLink = convertBibleTextToMarkdownLink(reference, settings, text);
         if (convertedLink) {
