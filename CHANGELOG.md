@@ -1,5 +1,11 @@
 # obsidian-library-linker
 
+## 0.20.1
+
+### Patch Changes
+
+- [#390](https://github.com/msakowski/obsidian-library-linker/pull/390) [`e3a8908`](https://github.com/msakowski/obsidian-library-linker/commit/e3a89086f5edff388b178e852fb5dd5348bece09) Thanks [@msakowski](https://github.com/msakowski)! - Fix migration of Bible links around images and restore quotes for legacy Bible links with extra query parameters. If you migrated linked images with 0.20.0, run **Scan Vault for old Bible links** again. Check previously changed image URLs against your backup, as the new migration leaves image URLs untouched.
+
 ## 0.20.0
 
 ### Minor Changes
