@@ -16,8 +16,11 @@ export interface ContentSelection {
   endLine: number;
 }
 
-export function parseJWLibraryLink(url: string): BibleReference | null {
-  const target = bibleTarget(url);
+export function parseJWLibraryLink(
+  url: string,
+  mode: 'read' | 'rewrite' = 'read',
+): BibleReference | null {
+  const target = bibleTarget(url, mode);
   if (!target) return null;
   const [first, last = first] = target.split('-');
   const book = Number(first.slice(0, 2));

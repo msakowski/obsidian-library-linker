@@ -73,3 +73,16 @@ test('keeps table separators and does not change code samples inside callouts', 
   const text = row + '\n\n' + sample;
   expect(rewriteLinks(text, legacyBibleLinks(text))).toBe(row.replace(old, web) + '\n\n' + sample);
 });
+
+test.each([verse, 'photo.png', verse.replace(old, web)])(
+  'migrates only the link around image %s',
+  (image) => {
+    const label = `[![alt](${image})]`;
+    const source = `${label}(${verse} "${verse}")`;
+    const links = legacyBibleLinks(source);
+    expect(links).toEqual([{ offset: label.length + 1, url: verse }]);
+    const result = rewriteLinks(source, links);
+    expect(result).toBe(`${label}(${verse.replace(old, web)} "${verse}")`);
+    expect(legacyBibleLinks(result)).toEqual([]);
+  },
+);
