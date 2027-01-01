@@ -2,7 +2,9 @@
 
 Instantly create, convert, and enrich Bible references with direct links to [JW Library](https://www.jw.org/en/online-help/jw-library/). Type a reference, get a clickable link — it's that simple.
 
-New links use `https://www.jw.org/finder`. For example, `[John 3:16](https://www.jw.org/finder?bible=43003016&wtlocale=E)` opens the English passage when the device routes the link to JW Library. Older installations that support JW\.org sharing links can handle the same format. The plugin still recognizes old Bible links for quotes and reconversion. JW Library 26.12.1 on macOS no longer registers `jwlibrary:///`.
+JW Library 26.12.1 on macOS no longer registers `jwlibrary:///`. Starting with JW Library Linker 1.0, new links use `https://www.jw.org/finder`. For example, `[John 3:16](https://www.jw.org/finder?bible=43003016&wtlocale=E)` opens the English passage when the device routes the link to JW Library.
+
+We verified this format with JW Library 26.12.1 on macOS. Older versions may also handle JW\.org sharing links. Before migrating, update JW Library and test a passage in each language you use on each device. If the app opens but stays on the previous chapter, check that a Bible is available in the linked language. The plugin still recognizes old Bible links for quotes and reconversion.
 
 Creating, scanning and updating links work offline. Following a link, including via **Open passage** or **Link and open**, can open a browser if the OS or Obsidian handles web links there. In that case JW\.org receives the URL, including the reference and any language or publication parameters, and the page requires internet access. This is separate from the online fallback for quotes.
 
