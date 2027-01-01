@@ -7,7 +7,7 @@ test('converts direct finder targets offline, preserving labels, language and pa
   const input =
     '[Jeremia](https://www.jw.org/finder?srcid=jwlshare&wtlocale=X&bible=24048027); [*Moab*](https://www.jw.org/finder?srcid=jwlshare&wtlocale=X&prefer=lang&docid=1200003097&par=25)';
   expect(convertLinks(input, 'all', settings)).toBe(
-    '[Jeremia](jwlibrary:///finder?bible=24048027&wtlocale=X); [*Moab*](jwlibrary:///finder?docid=1200003097&par=25&wtlocale=X)',
+    '[Jeremia](https://www.jw.org/finder?bible=24048027&wtlocale=X); [*Moab*](https://www.jw.org/finder?docid=1200003097&par=25&wtlocale=X)',
   );
 });
 
@@ -15,7 +15,7 @@ test('converts explicit WOL Bible and document targets without following cross-r
   const input =
     '[Verse](https://wol.jw.org/de/wol/b/r10/lp-x/nwtsty/24/48#v=24:48:27-24:48:28) [Moab](https://wol.jw.org/de/wol/d/r10/lp-x/1200003097)';
   expect(convertLinks(input, 'all', settings)).toBe(
-    '[Verse](jwlibrary:///finder?bible=24048027-24048028&wtlocale=X&pub=nwtsty) [Moab](jwlibrary:///finder?docid=1200003097&wtlocale=X)',
+    '[Verse](https://www.jw.org/finder?bible=24048027-24048028&wtlocale=X&pub=nwtsty) [Moab](https://www.jw.org/finder?docid=1200003097&wtlocale=X)',
   );
   for (const path of ['bc', 'pc']) {
     const unresolved = `[Citation](https://wol.jw.org/de/wol/${path}/r10/lp-x/202026259/1/0)`;
@@ -56,11 +56,16 @@ test('respects Bible/publication filters and preserves target parameters without
   expect(convertLinks(bible, 'publication', settings)).toBe(bible);
   expect(convertLinks(publication, 'bible', settings)).toBe(publication);
   expect(convertLinks(bible, 'bible', settings)).toBe(
-    '[John](jwlibrary:///finder?bible=43003016-43003017&wtlocale=X&pub=nwtsty)',
+    '[John](https://www.jw.org/finder?bible=43003016-43003017&wtlocale=X&pub=nwtsty)',
   );
   expect(convertLinks(publication, 'publication', settings)).toBe(
-    '[Article](jwlibrary:///finder?docid=1200003097&par=25-26)',
+    '[Article](https://www.jw.org/finder?docid=1200003097&par=25-26)',
   );
+});
+
+test('keeps the explicit edition and target language even when reconversion is enabled', () => {
+  const link = '[Original](https://www.jw.org/finder?bible=43003016&wtlocale=X&pub=nwtsty)';
+  expect(convertLinks(link, 'all', createSettings({ reconvertExistingLinks: true }))).toBe(link);
 });
 
 test('preserves Markdown titles instead of consuming them as URL parameters', () => {

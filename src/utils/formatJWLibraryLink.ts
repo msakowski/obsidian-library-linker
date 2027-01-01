@@ -1,3 +1,4 @@
+import { FINDER } from '@/utils/finder';
 import { bibleBookExists } from '@/utils/bibleBookExists';
 import type { BibleReference, Language } from '@/types';
 import { padBook, padChapter, padVerse } from '@/utils/padNumber';
@@ -13,7 +14,7 @@ export function formatJWLibraryLink(
   }
 
   const link = (range: string) =>
-    `jwlibrary:///finder?bible=${range}${language ? `&wtlocale=${language}` : ''}`;
+    `${FINDER}bible=${range}${language ? `&wtlocale=${language}` : ''}`;
 
   const padRange = (book: number, chapter: number, start: number) =>
     `${padBook(book)}${padChapter(chapter)}${padVerse(start)}`;

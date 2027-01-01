@@ -53,3 +53,16 @@ The plain link action uses `bibleQuote.autoInsertOnLinkCreation` (off by default
 - `styles.css` is a tracked stylesheet. The current esbuild configuration builds JavaScript only; there is no CSS generator, Tailwind pipeline, or `src/styles.src.css`.
 - Use `logger` from `@/utils/logger`. It prefixes output with `[JWLinker]`; warnings/errors remain enabled in production, other levels require the build-time `DEBUG=true` flag.
 - Keep initialization light; load large data on demand, batch storage access, and debounce repeated expensive events.
+
+## Finder links and vault migration
+
+New links use the same HTTPS finder endpoint on desktop and mobile. The OS chooses the handler. A browser can receive the link, so neither native routing nor offline navigation is guaranteed. No shell, platform override, network lookup or protocol registration is involved. Keep JW Library language codes separate from UI locales.
+
+- `src/utils/finder.ts` defines the endpoint and validates Bible targets. The quote, list and conversion paths recognize both generations. Keep the explicit selection converter separate from bulk migration. It can intentionally reformat references and translate supported publication targets.
+- `src/utils/legacyBibleLinks.ts` parses only candidate notes, skips frontmatter and uses Markdown source offsets. It accepts known finder parameters and a single seven- or eight-digit Bible code or ordered same-book range. A standalone verse field of `000` means a chapter. Invalid and omitted endpoints are skipped. The migration replaces only the URL prefix, preserving original query text. It never follows a link while scanning.
+- `src/services/BibleLinkMigration.ts` scans Markdown files sequentially. It compares destinations and offsets again within an editor transaction preparation or the synchronous `Vault.process` callback. If the file identity or matches changed, skip that file. A write failure does not roll back earlier notes. A complete follow-up scan must verify zero eligible links before hiding the UI.
+- `src/settings/sections/bibleLinkMigration.ts` owns the in-memory preview and disables overlapping runs. Plugin unload cancels remaining work. Only `bibleLinkMigration.detected` and `complete` persist through vault-specific plugin settings. The command `scan-legacy-bible-links` can surface the group again. Settings indexing and startup perform no scans.
+
+### Manual release checks
+
+In a disposable vault, test an old link, a handwritten range with reordered parameters, a chapter link, a publication, a code example and a current HTTPS link. Check counts, review and open a passage, cancel the confirmation, then confirm. Verify exact diffs, editor undo, saved state after reload and rediscovery via the command. Repeat on mobile. Check links from Reading view, Live Preview and suggestions with a downloaded Bible online and offline. Test quote insertion, mixed generations and the browser fallback on devices with different app versions.

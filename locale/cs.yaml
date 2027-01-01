@@ -9,13 +9,13 @@ settings:
     name: Zachovat text odkazu
     description: Pokud je zapnuto, aktuální text odkazu bude zachován při převodu biblického textu
     keepCurrentStructure: Zachovat aktuální strukturu
-    usePluginSettings: Použít nastavení pluginu
+    usePluginSettings: Použít nastavení pro plugin
   noLanguageParameter:
     name: Vytvářet odkazy bez jazykového parametru
     description: Pokud je zapnuto, jazykový parametr nebude přidán do odkazu. Odkaz se otevře v jazyce aplikace JW Library
   reconvertExistingLinks:
     name: Znovu převést existující odkazy
-    description: Pokud je zapnuto, již převedené jwlibrary:// odkazy budou znovu převedeny podle aktuálního nastavení formátování. Umožňuje aktualizovat všechny odkazy podle nejnovějších preferencí.
+    description: Pokud je zapnuto, již převedené JW Library odkazy budou znovu převedeny podle aktuálního nastavení formátování. Umožňuje aktualizovat všechny odkazy podle nejnovějších preferencí.
   bookLength:
     name: Délka textu odkazu
     description: Vyberte délku textu odkazu
@@ -62,8 +62,8 @@ settings:
       name: Přednastavené šablony
       short: Odkaz + citace
       plain: Odkaz v citaci
-      foldable: Sbalitelný blok
-      expanded: Rozbalený blok
+      foldable: Sbalitelný Callout
+      expanded: Rozbalený Callout
     template:
       name: Šablona citace
       description: 'Přizpůsobte formát citace pomocí proměnných: {bibleRef}, {bibleRefLinked}, {quote}'
@@ -133,7 +133,20 @@ errors:
   invalidVerseFormat: Neplatný formát verše
   invalidReferenceFormat: Neplatný formát reference
   unsupportedLanguage: Nepodporovaný jazyk
-  offlineBibleNotInstalled: Pro jazyk {{language}} není nainstalována žádná offline Bible. Pro povolení offline citací naimportujte v nastavení biblické EPUB.
+  offlineBibleNotInstalled: Pro jazyk {{language}} není nainstalována žádná offline Bible. Pro povolení offline citací naimportujte v části Settings biblické EPUB.
   offlineBibleVerseMissing: Požadované verše v offline Bibli pro jazyk {{language}} chybí nebo je nelze přečíst.
   offlineBibleLookupFailed: Vyhledání v offline Bibli se nezdařilo.
   onlineFallbackDisabled: Online záloha je vypnuta.
+migration:
+  title: "Aktualizovat staré biblické odkazy"
+  description: "Vyhledat staré biblické odkazy v poznámkách Markdown. Ostatní odkazy se nezmění."
+  scan: "Prohledat Vault"
+  command: "Vyhledat ve Vault staré biblické odkazy"
+  busy: "Pracuji…"
+  count: "Odkazy: {{links}} · Poznámky: {{notes}}"
+  open: "Otevřít pasáž"
+  rewrite: "Nahradit vše"
+  warning: "Nejprve zálohujte Vault. Uvedené biblické odkazy budou nahrazeny odkazy HTTPS na jw.org. Všechny změny nelze vrátit najednou."
+  cancel: "Zrušit"
+  retry: "Některé poznámky nebo nastavení nelze zpracovat. Opakujte hledání."
+  done: "Nezbývají žádné staré biblické odkazy."

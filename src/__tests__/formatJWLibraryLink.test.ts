@@ -8,7 +8,7 @@ describe('formatJWLibraryLink', () => {
       chapter: 3,
       verseRanges: [{ start: 16, end: 16 }],
     };
-    expect(formatJWLibraryLink(reference)).toBe('jwlibrary:///finder?bible=43003016');
+    expect(formatJWLibraryLink(reference)).toBe('https://www.jw.org/finder?bible=43003016');
   });
 
   test('formats verse range reference', () => {
@@ -17,7 +17,9 @@ describe('formatJWLibraryLink', () => {
       chapter: 23,
       verseRanges: [{ start: 1, end: 3 }],
     };
-    expect(formatJWLibraryLink(reference)).toBe('jwlibrary:///finder?bible=19023001-19023003');
+    expect(formatJWLibraryLink(reference)).toBe(
+      'https://www.jw.org/finder?bible=19023001-19023003',
+    );
   });
 
   test('formats complex verse reference with multiple ranges', () => {
@@ -32,10 +34,10 @@ describe('formatJWLibraryLink', () => {
       ],
     };
     expect(formatJWLibraryLink(reference)).toEqual([
-      'jwlibrary:///finder?bible=43001001-43001002',
-      'jwlibrary:///finder?bible=43001004',
-      'jwlibrary:///finder?bible=43001006-43001008',
-      'jwlibrary:///finder?bible=43001012-43001014',
+      'https://www.jw.org/finder?bible=43001001-43001002',
+      'https://www.jw.org/finder?bible=43001004',
+      'https://www.jw.org/finder?bible=43001006-43001008',
+      'https://www.jw.org/finder?bible=43001012-43001014',
     ]);
   });
 
@@ -50,9 +52,9 @@ describe('formatJWLibraryLink', () => {
       ],
     };
     expect(formatJWLibraryLink(reference)).toEqual([
-      'jwlibrary:///finder?bible=43001001',
-      'jwlibrary:///finder?bible=43001004',
-      'jwlibrary:///finder?bible=43001006',
+      'https://www.jw.org/finder?bible=43001001',
+      'https://www.jw.org/finder?bible=43001004',
+      'https://www.jw.org/finder?bible=43001006',
     ]);
   });
 
@@ -65,7 +67,9 @@ describe('formatJWLibraryLink', () => {
         endChapter: 4,
         verseRanges: [{ start: 1, end: 11 }],
       };
-      expect(formatJWLibraryLink(reference)).toBe('jwlibrary:///finder?bible=40003001-40004011');
+      expect(formatJWLibraryLink(reference)).toBe(
+        'https://www.jw.org/finder?bible=40003001-40004011',
+      );
     });
 
     test('formats multi-chapter reference with language', () => {
@@ -76,7 +80,7 @@ describe('formatJWLibraryLink', () => {
         verseRanges: [{ start: 1, end: 11 }],
       };
       expect(formatJWLibraryLink(reference, 'E')).toBe(
-        'jwlibrary:///finder?bible=40003001-40004011&wtlocale=E',
+        'https://www.jw.org/finder?bible=40003001-40004011&wtlocale=E',
       );
     });
 
@@ -87,7 +91,9 @@ describe('formatJWLibraryLink', () => {
         endChapter: 50,
         verseRanges: [{ start: 1, end: 26 }],
       };
-      expect(formatJWLibraryLink(reference)).toBe('jwlibrary:///finder?bible=01001001-01050026');
+      expect(formatJWLibraryLink(reference)).toBe(
+        'https://www.jw.org/finder?bible=01001001-01050026',
+      );
     });
   });
 });

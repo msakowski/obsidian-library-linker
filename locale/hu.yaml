@@ -15,7 +15,7 @@ settings:
     description: Ha be van kapcsolva, a hivatkozáshoz nem kerül nyelvi paraméter. A hivatkozások a JW Library nyelvén nyílnak meg
   reconvertExistingLinks:
     name: Meglévő hivatkozások újbóli átalakítása
-    description: Ha be van kapcsolva, a már átalakított jwlibrary:// hivatkozások a jelenlegi formázási beállítások szerint újra átalakulnak. Így az összes hivatkozás a legfrissebb beállításokhoz igazítható.
+    description: Ha be van kapcsolva, a már átalakított JW Library hivatkozások a jelenlegi formázási beállítások szerint újra átalakulnak. Így az összes hivatkozás a legfrissebb beállításokhoz igazítható.
   bookLength:
     name: Hivatkozásszöveg hossza
     description: Válaszd ki a hivatkozásszöveg hosszát
@@ -62,8 +62,8 @@ settings:
       name: Sablon-előbeállítások
       short: Hivatkozás + idézet
       plain: Hivatkozás az idézetben
-      foldable: Összecsukható kiemelés
-      expanded: Kinyitott kiemelés
+      foldable: Összecsukható Callout
+      expanded: Kinyitott Callout
     template:
       name: Idézetsablon
       description: 'Szabd testre az idézet formátumát változókkal: {bibleRef}, {bibleRefLinked}, {quote}'
@@ -133,7 +133,20 @@ errors:
   invalidVerseFormat: Érvénytelen versformátum
   invalidReferenceFormat: Érvénytelen hivatkozásformátum
   unsupportedLanguage: Nem támogatott nyelv
-  offlineBibleNotInstalled: Nincs telepítve offline Biblia {{language}} nyelvhez. Az offline idézetek engedélyezéséhez importálj egy Biblia EPUB-fájlt a beállításokban.
+  offlineBibleNotInstalled: Nincs telepítve offline Biblia {{language}} nyelvhez. Az offline idézetek engedélyezéséhez importálj egy Biblia EPUB-fájlt a Settings menüben.
   offlineBibleVerseMissing: A kért versek hiányoznak vagy nem olvashatók az offline Bibliában ({{language}}).
   offlineBibleLookupFailed: Az offline Biblia keresése nem sikerült.
   onlineFallbackDisabled: Az online tartalék le van tiltva.
+migration:
+  title: "Régi bibliai hivatkozások frissítése"
+  description: "Régi bibliai hivatkozások keresése a Markdown-jegyzetekben. A többi hivatkozás nem változik."
+  scan: "Vault átvizsgálása"
+  command: "Vault átvizsgálása régi bibliai hivatkozásokért"
+  busy: "Feldolgozás…"
+  count: "Hivatkozások: {{links}} · Jegyzetek: {{notes}}"
+  open: "Igehely megnyitása"
+  rewrite: "Összes cseréje"
+  warning: "Először készíts biztonsági másolatot a Vault tartalmáról. A listázott bibliai hivatkozások helyére a jw.org HTTPS-hivatkozásai kerülnek. A változtatások egyszerre nem vonhatók vissza."
+  cancel: "Mégse"
+  retry: "Néhány jegyzet vagy beállítás feldolgozása sikertelen. Próbáld újra."
+  done: "Nincs több régi bibliai hivatkozás."

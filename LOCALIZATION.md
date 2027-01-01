@@ -81,6 +81,14 @@ Norwegian and Norwegian Sign Language recognize the official Bible abbreviations
 
 When parsing complete Bible references, exact book names and abbreviations take precedence over partial-name matches. Suggestions still include books matching the typed prefix.
 
+## Obsidian terminology
+
+Keep Obsidian terms in English in every UI locale. Use **Vault**, **Callout**, **Markdown**, **Settings** (the named screen), **Command palette**, **Live Preview**, **Reading view**, and **Source mode**. Keep **plugin** in English with capitalization appropriate to the language. Preserve the names **Obsidian** and **JW Library**.
+
+Translate the surrounding instructions and ordinary words such as “notes” or “settings” when referring to saved preferences. For example, translate **Scan Vault** as **Vault durchsuchen** in German. Rephrase the sentence if the grammar would otherwise change the term.
+
+The locale validation suite checks these terms against the English UI strings. Extend the list in `src/__tests__/localeValidation.test.ts` when introducing another Obsidian feature name.
+
 ## Contributing a new language
 
 Thank you for considering adding a new language — every contribution makes the plugin more useful for more people around the world!

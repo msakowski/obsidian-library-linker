@@ -9,13 +9,13 @@ settings:
     name: リンクテキストを保持する
     description: 有効にすると、聖書の本文を変換する際に現在のリンクテキストが保持されます
     keepCurrentStructure: 現在の構造を保持する
-    usePluginSettings: プラグインの設定を使用する
+    usePluginSettings: plugin の設定を使用する
   noLanguageParameter:
     name: 言語に依存しないリンクを作成する
     description: 有効にすると、リンクに言語パラメータが追加されません。リンクはJW Libraryの言語で開きます
   reconvertExistingLinks:
     name: 既存のリンクを再変換する
-    description: 有効にすると、すでに変換済みの jwlibrary:// リンクが現在のフォーマット設定に従って再変換されます。これにより、すべてのリンクを最新の設定に合わせて更新できます。
+    description: 有効にすると、すでに変換済みの JW Library リンクが現在のフォーマット設定に従って再変換されます。これにより、すべてのリンクを最新の設定に合わせて更新できます。
   bookLength:
     name: リンクテキストの長さ
     description: リンクテキストの長さを選択してください
@@ -62,8 +62,8 @@ settings:
       name: テンプレートプリセット
       short: リンク + 引用
       plain: 引用内のリンク
-      foldable: 折りたたみ可能なコールアウト
-      expanded: 展開されたコールアウト
+      foldable: 折りたたみ可能な Callout
+      expanded: 展開された Callout
     template:
       name: 引用テンプレート
       description: '変数を使って引用フォーマットをカスタマイズします： {bibleRef}, {bibleRefLinked}, {quote}'
@@ -74,7 +74,7 @@ settings:
     description: 聖書のEPUBを一度インポートし、ローカルの章データをオフラインの引用検索に使用します。
     allowOnlineFallback:
       name: オンラインフォールバックを許可する
-      description: オフラインデータが不足している場合、プラグインがオンラインの引用プロバイダーを試すことを許可します。
+      description: オフラインデータがない場合、plugin がオンラインで引用を検索できるようにします。
     installedList:
       name: インストール済みのオフライン聖書
       description: 言語ごとに1つのオフライン聖書をインストールできます。言語はEPUBのメタデータから検出されます。
@@ -133,7 +133,20 @@ errors:
   invalidVerseFormat: 節の形式が無効です
   invalidReferenceFormat: 引照の形式が無効です
   unsupportedLanguage: サポートされていない言語です
-  offlineBibleNotInstalled: '{{language}}のオフライン聖書はインストールされていません。設定で聖書EPUBをインポートしてオフライン引用を有効にしてください。'
+  offlineBibleNotInstalled: '{{language}}のオフライン聖書はインストールされていません。Settings で聖書EPUBをインポートしてオフライン引用を有効にしてください。'
   offlineBibleVerseMissing: '{{language}}のオフライン聖書では、要求された節が見つからないか読み取れません。'
   offlineBibleLookupFailed: オフライン聖書の検索に失敗しました。
   onlineFallbackDisabled: オンラインフォールバックは無効です。
+migration:
+  title: "古い聖書リンクを更新"
+  description: "Markdown ノート内の古い聖書リンクを検索します。他のリンクは変更しません。"
+  scan: "Vault を検索"
+  command: "Vault 内の古い聖書リンクを検索"
+  busy: "処理中…"
+  count: "リンク {{links}} 件・ノート {{notes}} 件"
+  open: "聖句を開く"
+  rewrite: "全て置換"
+  warning: "先に Vault のバックアップを作成してください。一覧の聖書リンクを jw.org の HTTPS リンクに置き換えます。全ての変更を一括で元に戻すことはできません。"
+  cancel: "キャンセル"
+  retry: "一部のノートまたは設定を処理できませんでした。再度検索してください。"
+  done: "古い聖書リンクはありません。"

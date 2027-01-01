@@ -1,6 +1,7 @@
 import type { Editor } from 'obsidian';
 import type { BibleReference, VerseRange } from '@/types';
-import { logger } from './logger';
+import { logger } from '@/utils/logger';
+import { bibleTarget, finderMatches } from '@/utils/finder';
 
 export interface JWLibraryLinkInfo {
   url: string;
@@ -15,57 +16,21 @@ export interface ContentSelection {
   endLine: number;
 }
 
-function parseSingleBibleCode(code: string): BibleReference | null {
-  if (code.length !== 8) return null;
-
-  const book = parseInt(code.substring(0, 2), 10);
-  const chapter = parseInt(code.substring(2, 5), 10);
-  const verse = parseInt(code.substring(5, 8), 10);
-
-  if (isNaN(book) || isNaN(chapter) || isNaN(verse)) return null;
-
-  if (verse === 0) return { book, chapter };
-
+export function parseJWLibraryLink(url: string): BibleReference | null {
+  const target = bibleTarget(url);
+  if (!target) return null;
+  const [first, last = first] = target.split('-');
+  const book = Number(first.slice(0, 2));
+  const chapter = Number(first.slice(2, 5));
+  const start = Number(first.slice(5));
+  if (!start) return { book, chapter };
+  const endChapter = Number(last.slice(2, 5));
   return {
     book,
     chapter,
-    verseRanges: [{ start: verse, end: verse }],
+    ...(endChapter !== chapter && { endChapter }),
+    verseRanges: [{ start, end: Number(last.slice(5)) }],
   };
-}
-
-export function parseJWLibraryLink(url: string): BibleReference | null {
-  // Parse jwlibrary:///finder?bible={bookChapterVerse} format
-  const match = url.match(/jwlibrary:\/\/\/finder\?bible=(\d{8}(?:-\d{8})?)(?:&|$)/);
-  if (!match) return null;
-
-  const bibleCode = match[1];
-
-  // Handle range format (e.g., 40005003-40005005)
-  if (bibleCode.includes('-')) {
-    const [start, end] = bibleCode.split('-');
-    const startRef = parseSingleBibleCode(start);
-    const endRef = parseSingleBibleCode(end);
-
-    if (!startRef?.verseRanges || !endRef?.verseRanges) return null;
-
-    return {
-      book: startRef.book,
-      chapter: startRef.chapter,
-      // A cross-chapter range (e.g. Matt. 3:1-4:11) keeps its last chapter,
-      // otherwise the end verse would be read inside the first chapter. The
-      // end of a range spanning two books is not a chapter of the first one.
-      ...(endRef.book === startRef.book &&
-        endRef.chapter > startRef.chapter && { endChapter: endRef.chapter }),
-      verseRanges: [
-        {
-          start: startRef.verseRanges[0].start,
-          end: endRef.verseRanges[0].start,
-        },
-      ],
-    };
-  }
-
-  return parseSingleBibleCode(bibleCode);
 }
 
 export function findJWLibraryLinks(
@@ -93,15 +58,14 @@ export function findJWLibraryLinksInLine(
   suffixInsideLink = '',
 ): JWLibraryLinkInfo[] {
   const links: JWLibraryLinkInfo[] = [];
-  const jwLibraryRegex = /jwlibrary:\/\/\/finder\?bible=\d{8}(?:-\d{8})?(?:&[^)\s]*)?/g;
   let previousEnd = 0;
 
-  for (const match of line.matchAll(jwLibraryRegex)) {
-    const separator = line.slice(previousEnd, match.index);
+  for (const { url, index } of finderMatches(line)) {
+    const separator = line.slice(previousEnd, index);
 
-    const reference = parseJWLibraryLink(match[0]);
+    const reference = parseJWLibraryLink(url);
 
-    previousEnd = reference ? match.index + match[0].length : 0;
+    previousEnd = reference ? index + url.length : 0;
     logger.log('reference', reference);
     if (reference) {
       // Generated multi-range links use a verse-only label after the comma.
@@ -122,7 +86,7 @@ export function findJWLibraryLinksInLine(
       }
 
       links.push({
-        url: match[0],
+        url,
         reference,
         lineNumber,
         lineText: line,

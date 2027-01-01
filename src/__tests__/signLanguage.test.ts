@@ -102,19 +102,19 @@ describe('formatJWLibraryLink uses sign language code as wtlocale', () => {
 
   test('ASL produces wtlocale=ASL', () => {
     expect(formatJWLibraryLink(reference, 'ASL')).toBe(
-      'jwlibrary:///finder?bible=40024014&wtlocale=ASL',
+      'https://www.jw.org/finder?bible=40024014&wtlocale=ASL',
     );
   });
 
   test('SLV produces wtlocale=SLV', () => {
     expect(formatJWLibraryLink(reference, 'SLV')).toBe(
-      'jwlibrary:///finder?bible=40024014&wtlocale=SLV',
+      'https://www.jw.org/finder?bible=40024014&wtlocale=SLV',
     );
   });
 
   test('DGS produces wtlocale=DGS', () => {
     expect(formatJWLibraryLink(reference, 'DGS')).toBe(
-      'jwlibrary:///finder?bible=40024014&wtlocale=DGS',
+      'https://www.jw.org/finder?bible=40024014&wtlocale=DGS',
     );
   });
 });

@@ -16,17 +16,17 @@ beforeAll(() => initializeTestBibleBooks());
 test('converts a chapter reference without inventing a verse range', () => {
   const reference = parseBibleReference('1 Kings 1', 'E');
   expect(convertBibleTextToMarkdownLink(reference, createSettings({ bookLength: 'long' }))).toBe(
-    '[1 Kings 1](jwlibrary:///finder?bible=11001000&wtlocale=E)',
+    '[1 Kings 1](https://www.jw.org/finder?bible=11001000&wtlocale=E)',
   );
 });
 
 test('offers explicit whole chapters for single-chapter books without changing verse shorthand', () => {
   const settings = createSettings({ bookLength: 'long' });
   expect(convertBibleTextToMarkdownLink(parseBibleReference('Jude 1:*', 'E'), settings)).toBe(
-    '[Jude 1:*](jwlibrary:///finder?bible=65001000&wtlocale=E)',
+    '[Jude 1:*](https://www.jw.org/finder?bible=65001000&wtlocale=E)',
   );
   expect(convertBibleTextToMarkdownLink(parseBibleReference('Jude 5', 'E'), settings)).toBe(
-    '[Jude 5](jwlibrary:///finder?bible=65001005&wtlocale=E)',
+    '[Jude 5](https://www.jw.org/finder?bible=65001005&wtlocale=E)',
   );
 });
 
@@ -34,9 +34,9 @@ test('finds full chapters for bulk linking without consuming partial references 
   const settings = createSettings({ bookLength: 'long' });
   linkUnlinkedBibleReferences('Read John 3; Jude 1:*; John 3:16.', settings, (result) => {
     expect(result.changes.map((change) => change.text)).toEqual([
-      '[John 3](jwlibrary:///finder?bible=43003000&wtlocale=E)',
-      '[Jude 1:*](jwlibrary:///finder?bible=65001000&wtlocale=E)',
-      '[John 3:16](jwlibrary:///finder?bible=43003016&wtlocale=E)',
+      '[John 3](https://www.jw.org/finder?bible=43003000&wtlocale=E)',
+      '[Jude 1:*](https://www.jw.org/finder?bible=65001000&wtlocale=E)',
+      '[John 3:16](https://www.jw.org/finder?bible=43003016&wtlocale=E)',
     ]);
   });
   for (const text of ['John 3:', 'John 3-', 'John 3a', 'LongJohn 3', 'John 30', 'John 0']) {
@@ -65,7 +65,7 @@ test('offers chapter suggestions after the editor trigger', () => {
 
 test('preserves chapter links beside quoted verses without requesting a verse-zero quote', async () => {
   const line =
-    '[John 3](jwlibrary:///finder?bible=43003000&wtlocale=E),[John 3:16](jwlibrary:///finder?bible=43003016&wtlocale=E)';
+    '[John 3](https://www.jw.org/finder?bible=43003000&wtlocale=E),[John 3:16](https://www.jw.org/finder?bible=43003016&wtlocale=E)';
   const transaction = vi.fn<Editor['transaction']>();
   const editor = {
     lastLine: () => 0,
@@ -91,11 +91,11 @@ test('preserves chapter links beside quoted verses without requesting a verse-ze
   expect(transaction.mock.calls[0][0].changes?.[0].from).toEqual({ line: 0, ch: line.length });
   expect(
     convertLinks(
-      '[John 3](jwlibrary:///finder?bible=43003000&wtlocale=E)',
+      '[John 3](https://www.jw.org/finder?bible=43003000&wtlocale=E)',
       'bible',
       createSettings({ reconvertExistingLinks: true, bookLength: 'long' }),
     ),
-  ).toBe('[John 3](jwlibrary:///finder?bible=43003000&wtlocale=E)');
+  ).toBe('[John 3](https://www.jw.org/finder?bible=43003000&wtlocale=E)');
 });
 
 test('supports localized chapter references and rejects invalid chapters', () => {
@@ -104,7 +104,7 @@ test('supports localized chapter references and rejects invalid chapters', () =>
       parseBibleReference('요한 1서 3', 'KO'),
       createSettings({ language: 'KO', bookLength: 'long', noLanguageParameter: true }),
     ),
-  ).toBe('[요한 1서 3](jwlibrary:///finder?bible=62003000)');
+  ).toBe('[요한 1서 3](https://www.jw.org/finder?bible=62003000)');
   for (const input of ['John 22', 'John 0', 'Jude 2:*', 'John 1-2', 'John 1x:*']) {
     expect(() => parseBibleReference(input, 'E'), input).toThrow();
   }

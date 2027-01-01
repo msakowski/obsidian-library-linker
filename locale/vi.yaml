@@ -15,7 +15,7 @@ settings:
     description: Khi bật, tham số ngôn ngữ sẽ không được thêm vào liên kết. Liên kết sẽ mở theo ngôn ngữ của JW Library
   reconvertExistingLinks:
     name: Chuyển đổi lại các liên kết hiện có
-    description: Khi bật, các liên kết jwlibrary:// đã được chuyển đổi trước đó sẽ được chuyển đổi lại theo cài đặt định dạng hiện tại. Điều này cho phép bạn cập nhật tất cả liên kết để phù hợp với tùy chọn mới nhất của mình.
+    description: Khi bật, các liên kết JW Library đã được chuyển đổi trước đó sẽ được chuyển đổi lại theo cài đặt định dạng hiện tại. Điều này cho phép bạn cập nhật tất cả liên kết để phù hợp với tùy chọn mới nhất của mình.
   bookLength:
     name: Độ dài văn bản liên kết
     description: Chọn độ dài của văn bản liên kết
@@ -74,7 +74,7 @@ settings:
     description: Import a Bible EPUB once and use local chapter data for offline citation lookup.
     allowOnlineFallback:
       name: Allow online fallback
-      description: If offline data is missing, allow the plugin to try the online citation provider.
+      description: Nếu thiếu dữ liệu ngoại tuyến, cho phép plugin tìm câu trích dẫn trên mạng.
     installedList:
       name: Kinh Thánh ngoại tuyến đã cài đặt
       description: Mỗi ngôn ngữ có thể cài đặt một bản Kinh Thánh ngoại tuyến. Ngôn ngữ được phát hiện từ siêu dữ liệu EPUB.
@@ -133,7 +133,20 @@ errors:
   invalidVerseFormat: Định dạng câu không hợp lệ
   invalidReferenceFormat: Định dạng tham chiếu không hợp lệ
   unsupportedLanguage: Ngôn ngữ không được hỗ trợ
-  offlineBibleNotInstalled: Chưa cài đặt Kinh Thánh ngoại tuyến cho {{language}}. Nhập tệp EPUB Kinh Thánh trong cài đặt để bật trích dẫn ngoại tuyến.
+  offlineBibleNotInstalled: Chưa cài đặt Kinh Thánh ngoại tuyến cho {{language}}. Nhập tệp EPUB Kinh Thánh trong Settings để bật trích dẫn ngoại tuyến.
   offlineBibleVerseMissing: Các câu được yêu cầu bị thiếu hoặc không thể đọc được trong Kinh Thánh ngoại tuyến cho {{language}}.
   offlineBibleLookupFailed: Tra cứu Kinh Thánh ngoại tuyến thất bại.
   onlineFallbackDisabled: Phương án trực tuyến dự phòng đã bị tắt.
+migration:
+  title: "Cập nhật liên kết Kinh Thánh cũ"
+  description: "Tìm liên kết Kinh Thánh cũ trong ghi chú Markdown. Các liên kết khác không thay đổi."
+  scan: "Quét Vault"
+  command: "Tìm liên kết Kinh Thánh cũ trong Vault"
+  busy: "Đang xử lý…"
+  count: "Liên kết: {{links}} · Ghi chú: {{notes}}"
+  open: "Mở đoạn Kinh Thánh"
+  rewrite: "Thay thế tất cả"
+  warning: "Hãy sao lưu Vault trước. Các liên kết Kinh Thánh trong danh sách sẽ được thay bằng liên kết HTTPS đến jw.org. Không thể hoàn tác tất cả cùng lúc."
+  cancel: "Hủy"
+  retry: "Không thể xử lý một số ghi chú hoặc cài đặt. Hãy quét lại."
+  done: "Không còn liên kết Kinh Thánh cũ."

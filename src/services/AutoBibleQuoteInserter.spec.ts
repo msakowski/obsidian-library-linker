@@ -188,7 +188,7 @@ describe('AutoBibleQuoteInserter', () => {
 
     const result = await createInserter().insertNow(editor, JOHN_3_16, {
       line: 0,
-      linkUrl: 'jwlibrary:///finder?bible=43003016&wtlocale=E',
+      linkUrl: 'https://www.jw.org/finder?bible=43003016&wtlocale=E',
     });
 
     expect(result.fetchFailed).toBe(true);
@@ -266,7 +266,7 @@ describe('AutoBibleQuoteInserter', () => {
 
       const result = await createInserter().insertNow(editor, JOHN_3_16, {
         line: 0,
-        linkUrl: 'jwlibrary:///finder?bible=43003016&wtlocale=E',
+        linkUrl: 'https://www.jw.org/finder?bible=43003016&wtlocale=E',
       });
 
       expect(result.fetchFailed).toBe(true);
@@ -319,7 +319,7 @@ describe('AutoBibleQuoteInserter', () => {
 
     const link = convertBibleTextToMarkdownLink(JOHN_3_16, settings)!;
     const inserter = createInserter();
-    const anchor = { line: 0, linkUrl: 'jwlibrary:///finder?bible=43003016&wtlocale=E' };
+    const anchor = { line: 0, linkUrl: 'https://www.jw.org/finder?bible=43003016&wtlocale=E' };
 
     await inserter.insertNow(createEditor(link), JOHN_3_16, anchor);
     await inserter.insertNow(createEditor(link), JOHN_3_16, anchor);
@@ -339,7 +339,7 @@ describe('AutoBibleQuoteInserter', () => {
 
     const link = convertBibleTextToMarkdownLink(JOHN_3_16, settings)!;
     const inserter = createInserter();
-    const anchor = { line: 0, linkUrl: 'jwlibrary:///finder?bible=43003016&wtlocale=E' };
+    const anchor = { line: 0, linkUrl: 'https://www.jw.org/finder?bible=43003016&wtlocale=E' };
     const fail = () => inserter.insertNow(createEditor(link), JOHN_3_16, anchor);
 
     await fail();
@@ -365,7 +365,7 @@ describe('AutoBibleQuoteInserter', () => {
 
     const link = convertBibleTextToMarkdownLink(JOHN_3_16, settings)!;
     const inserter = createInserter();
-    const anchor = { line: 0, linkUrl: 'jwlibrary:///finder?bible=43003016&wtlocale=E' };
+    const anchor = { line: 0, linkUrl: 'https://www.jw.org/finder?bible=43003016&wtlocale=E' };
 
     await inserter.insertNow(createEditor(link), JOHN_3_16, anchor);
     await inserter.insertNow(createEditor(link), JOHN_3_16, anchor);
@@ -381,7 +381,7 @@ describe('AutoBibleQuoteInserter', () => {
 
     const result = await createInserter().insertNow(editor, JOHN_3_16, {
       line: 0,
-      linkUrl: 'jwlibrary:///finder?bible=43003016&wtlocale=E',
+      linkUrl: 'https://www.jw.org/finder?bible=43003016&wtlocale=E',
     });
 
     expect(result.inserted).toBe(false);
@@ -437,7 +437,7 @@ describe('AutoBibleQuoteInserter', () => {
       const editor = createEditor(link);
       const pending = createInserter().insertNow(editor, JOHN_3_16, {
         line: 0,
-        linkUrl: 'jwlibrary:///finder?bible=43003016&wtlocale=E',
+        linkUrl: 'https://www.jw.org/finder?bible=43003016&wtlocale=E',
       });
 
       settings.bibleQuote.autoInsertOnLinkCreation = false;
@@ -453,7 +453,7 @@ describe('AutoBibleQuoteInserter', () => {
       const inserter = createInserter();
       const pending = inserter.insertNow(editor, JOHN_3_16, {
         line: 0,
-        linkUrl: 'jwlibrary:///finder?bible=43003016&wtlocale=E',
+        linkUrl: 'https://www.jw.org/finder?bible=43003016&wtlocale=E',
       });
 
       inserter.dispose();
@@ -569,7 +569,7 @@ describe('AutoBibleQuoteInserter', () => {
       const editor = createEditor(content);
       const pending = createInserter(false).insertNow(editor, JOHN_3_16, {
         line: 1,
-        linkUrl: 'jwlibrary:///finder?bible=43003016&wtlocale=E',
+        linkUrl: 'https://www.jw.org/finder?bible=43003016&wtlocale=E',
         createdLink: link,
         uniqueInNote: false,
       });

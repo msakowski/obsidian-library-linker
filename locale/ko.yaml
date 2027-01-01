@@ -9,13 +9,13 @@ settings:
     name: 링크 텍스트 유지
     description: 활성화하면 성경 텍스트를 변환할 때 현재 링크 텍스트가 유지됩니다
     keepCurrentStructure: 현재 구조 유지
-    usePluginSettings: 플러그인 설정 사용
+    usePluginSettings: plugin 설정 사용
   noLanguageParameter:
     name: 링크를 언어 독립적으로 생성
     description: 활성화하면 링크에 언어 매개변수가 추가되지 않습니다. 링크는 JW Library의 언어로 열립니다
   reconvertExistingLinks:
     name: 기존 링크 재변환
-    description: 활성화하면 이미 변환된 jwlibrary:// 링크가 현재 형식 설정에 따라 재변환됩니다. 이를 통해 모든 링크를 최신 설정에 맞게 업데이트할 수 있습니다.
+    description: 활성화하면 이미 변환된 JW Library 링크가 현재 형식 설정에 따라 재변환됩니다. 이를 통해 모든 링크를 최신 설정에 맞게 업데이트할 수 있습니다.
   bookLength:
     name: 링크 텍스트 길이
     description: 링크 텍스트의 길이를 선택합니다
@@ -62,8 +62,8 @@ settings:
       name: 템플릿 프리셋
       short: 링크 + 인용문
       plain: 인용문 안의 링크
-      foldable: 접을 수 있는 콜아웃
-      expanded: 펼쳐진 콜아웃
+      foldable: 접을 수 있는 Callout
+      expanded: 펼쳐진 Callout
     template:
       name: 인용문 템플릿
       description: '변수를 사용하여 인용문 형식을 사용자 정의하세요: {bibleRef}, {bibleRefLinked}, {quote}'
@@ -74,7 +74,7 @@ settings:
     description: Import a Bible EPUB once and use local chapter data for offline citation lookup.
     allowOnlineFallback:
       name: Allow online fallback
-      description: If offline data is missing, allow the plugin to try the online citation provider.
+      description: 오프라인 데이터가 없으면 plugin이 온라인에서 인용문을 검색하도록 허용합니다.
     installedList:
       name: 설치된 오프라인 성경
       description: 언어당 하나의 오프라인 성경을 설치할 수 있습니다. 언어는 EPUB 메타데이터에서 감지됩니다.
@@ -133,7 +133,20 @@ errors:
   invalidVerseFormat: 잘못된 절 형식
   invalidReferenceFormat: 잘못된 참조 형식
   unsupportedLanguage: 지원되지 않는 언어
-  offlineBibleNotInstalled: '{{language}}용 오프라인 성경이 설치되어 있지 않습니다. 오프라인 인용을 사용하려면 설정에서 성경 EPUB를 가져오세요.'
+  offlineBibleNotInstalled: '{{language}}용 오프라인 성경이 설치되어 있지 않습니다. 오프라인 인용을 사용하려면 Settings에서 성경 EPUB를 가져오세요.'
   offlineBibleVerseMissing: '{{language}}용 오프라인 성경에서 요청한 절을 찾을 수 없거나 읽을 수 없습니다.'
   offlineBibleLookupFailed: 오프라인 성경 검색에 실패했습니다.
   onlineFallbackDisabled: 온라인 대체가 비활성화되어 있습니다.
+migration:
+  title: "이전 성경 링크 업데이트"
+  description: "Markdown 노트에서 이전 성경 링크를 찾습니다. 다른 링크는 변경되지 않습니다."
+  scan: "Vault 검사"
+  command: "Vault에서 이전 성경 링크 찾기"
+  busy: "처리 중…"
+  count: "링크 {{links}}개 · 노트 {{notes}}개"
+  open: "성구 열기"
+  rewrite: "모두 바꾸기"
+  warning: "먼저 Vault를 백업하세요. 목록의 성경 링크를 jw.org HTTPS 링크로 바꿉니다. 모든 변경 사항을 한 번에 취소할 수 없습니다."
+  cancel: "취소"
+  retry: "일부 노트 또는 설정을 처리할 수 없습니다. 다시 검사하세요."
+  done: "이전 성경 링크가 남아 있지 않습니다."

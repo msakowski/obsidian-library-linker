@@ -2,6 +2,23 @@
 
 Instantly create, convert, and enrich Bible references with direct links to [JW Library](https://www.jw.org/en/online-help/jw-library/). Type a reference, get a clickable link — it's that simple.
 
+JW Library 26.12.1 on macOS no longer registers `jwlibrary:///`. Starting with JW Library Linker 0.20.0, new links use `https://www.jw.org/finder`. For example, `[John 3:16](https://www.jw.org/finder?bible=43003016&wtlocale=E)` opens the English passage when the device routes the link to JW Library.
+
+We verified this format with JW Library 26.12.1 on macOS. Older versions may also handle JW\.org sharing links. Before migrating, update JW Library and test a passage in each language you use on each device. If the app opens but stays on the previous chapter, check that a Bible is available in the linked language. The plugin still recognizes old Bible links for quotes and reconversion.
+
+Creating, scanning and updating links work offline. Following a link, including via **Open passage** or **Link and open**, can open a browser if the OS or Obsidian handles web links there. In that case JW\.org receives the URL, including the reference and any language or publication parameters, and the page requires internet access. This is separate from the online fallback for quotes.
+
+## Update old Bible links
+
+1. Back up your vault and let sync finish. In **Settings → JW Library Linker**, select **Scan Vault**. This only reads Markdown notes. No notes change during a scan.
+2. Check the link and note counts. Select **Open passage** to search by passage or note path and open a result using its new URL. You can leave the old links in place.
+3. Choose **Rewrite all** and confirm to change the matched URLs. Cancel to leave the notes untouched. Each note is updated separately. There is no single undo for the vault.
+4. The plugin scans again. If a link changed during review or a file failed, check the notes and run **Scan Vault** again. Completed edits are kept.
+
+The scan finds manual and generated `jwlibrary:///finder?bible=…` destinations, including verse ranges and whole chapters. It checks the reference against the New World Translation and keeps the existing labels, titles, language, edition and query order. Each destination counts once, including a reference definition shared by several links. It skips non-Bible links, properties, code, ambiguous targets and unsupported parameters. It does not convert publication or media links in bulk.
+
+After a complete scan finds no eligible links, the box disappears for this vault. Only a count and completion flag are saved in plugin settings. If older notes arrive later, run **Scan Vault for old Bible links** from the command palette. Matches bring the box back.
+
 ## Supported Languages
 
 | Code | Language                          |
@@ -32,8 +49,8 @@ Complete references prefer exact book names and abbreviations. For example, Norw
 **Command mode** — type `/b` followed by a reference:
 
 ```txt
-/b mat 24:14     →  [Matthew 24:14](jwlibrary:///finder?bible=40024014)
-/b joh 3:16      →  [John 3:16](jwlibrary:///finder?bible=43003016)
+/b mat 24:14     →  [Matthew 24:14](https://www.jw.org/finder?bible=40024014)
+/b joh 3:16      →  [John 3:16](https://www.jw.org/finder?bible=43003016)
 ```
 
 **Silent mode** — just type the reference directly. Once a valid reference is detected, the suggestion popup appears automatically.
@@ -68,18 +85,18 @@ Quotes use your imported Bible first. If a passage is unavailable and online fal
 ```markdown
 <!-- Link + quote -->
 
-[Matthew 6:33](jwlibrary:///finder?bible=40006033)
+[Matthew 6:33](https://www.jw.org/finder?bible=40006033)
 
 > But keep on seeking first the Kingdom...
 
 <!-- Foldable callout (collapsed by default) -->
 
-> [!quote]- [Matthew 6:33](jwlibrary:///finder?bible=40006033)
+> [!quote]- [Matthew 6:33](https://www.jw.org/finder?bible=40006033)
 > But keep on seeking first the Kingdom...
 
 <!-- Expanded callout -->
 
-> [!quote]+ [Matthew 6:33](jwlibrary:///finder?bible=40006033)
+> [!quote]+ [Matthew 6:33](https://www.jw.org/finder?bible=40006033)
 > But keep on seeking first the Kingdom...
 ```
 
@@ -87,7 +104,7 @@ You can also create your own template using the variables `{bibleRef}`, `{bibleR
 
 ### 3. Convert Existing Links
 
-Convert `jwpub://` links, publication links, and jw\.org web links into `jwlibrary://` links that open directly in JW Library.
+Convert `jwpub://` links, publication links, and jw\.org web links into HTTPS finder links for JW Library.
 
 Conversion runs entirely offline. Supported web links are HTTPS JW\.org finder links containing `bible` or `docid`, direct WOL document links without fragments, and WOL Bible links with an explicit `#v=book:chapter:verse` target (including ranges). Web-link labels and target language are preserved. WOL `/bc/` and `/pc/` citation links require online resolution and are left unchanged, as are titled Markdown web links and unsupported URL forms, fragments, or parameters.
 
@@ -140,7 +157,7 @@ When converting existing links, choose whether to preserve the original link tex
 
 ### Reconvert Existing Links
 
-Re-process already converted `jwlibrary://` links with your current formatting settings.
+Apply current formatting to Bible links in the selection, including older `jwlibrary:///` links. This can change labels and language. For a vault-wide update that keeps both, use [Update old Bible links](#update-old-bible-links).
 
 ### Bible Quote Template
 
@@ -158,6 +175,7 @@ Off by default. When turned on, choosing "Create link" in silent mode or with `/
 
 | Command                                        | Description                                                |
 | ---------------------------------------------- | ---------------------------------------------------------- |
+| Scan Vault for old Bible links                 | Find old Bible links and reopen migration when needed      |
 | Link unlinked Bible references                 | Convert plain text references in selection to links        |
 | Convert links in selection to JW Library links | Convert jwpub/web links to JW Library format               |
 | Insert Bible quotes for JW Library links       | Fetch and insert Bible text for links in selection or note |

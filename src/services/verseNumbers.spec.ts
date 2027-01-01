@@ -162,7 +162,7 @@ describe.each([insertAllBibleQuotes, insertBibleQuoteAtCursor])('%s', (insert) =
     settings.bibleQuote.includeVerseNumbers = true;
     settings.bibleQuote.template = '{quote}';
     const editor = createFakeEditor(
-      '[Gen 1:1](jwlibrary:///finder?bible=01001001), [Gen 1:4](jwlibrary:///finder?bible=01001004)',
+      '[Gen 1:1](https://www.jw.org/finder?bible=01001001), [Gen 1:4](https://www.jw.org/finder?bible=01001004)',
     );
     await insert(editor, settings, provider);
     expect(editor.getContent()).toBe('First continued.\n\nFourth.');
@@ -172,7 +172,7 @@ describe.each([insertAllBibleQuotes, insertBibleQuoteAtCursor])('%s', (insert) =
     const { settings, provider } = await setup(true);
     settings.bibleQuote.includeVerseNumbers = true;
     settings.offlineBible.allowOnlineFallback = false;
-    const line = 'jwlibrary:///finder?bible=01001001-01002002';
+    const line = 'https://www.jw.org/finder?bible=01001001-01002002';
     const editor = createFakeEditor(line);
     await insert(editor, settings, provider);
     expect(editor.getContent()).toBe(line);
@@ -216,7 +216,7 @@ test.each([false, true])(
     const editor = createFakeEditor(link, { line: 0, ch: link.length });
     const result = await insertBibleQuoteForCreatedLink(editor, selection, settings, provider, {
       line: 0,
-      linkUrl: 'jwlibrary:///finder?bible=01001004-01002001&wtlocale=E',
+      linkUrl: 'https://www.jw.org/finder?bible=01001004-01002001&wtlocale=E',
       createdLink: link,
     });
     expect(result.inserted).toBe(true);

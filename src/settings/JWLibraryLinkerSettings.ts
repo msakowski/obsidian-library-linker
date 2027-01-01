@@ -1,3 +1,4 @@
+import { BibleLinkMigration } from '@/settings/sections/bibleLinkMigration';
 import { App, PluginSettingTab } from 'obsidian';
 import type { SettingDefinitionItem } from 'obsidian';
 import type JWLibraryLinkerPlugin from '@/main';
@@ -13,15 +14,18 @@ export class JWLibraryLinkerSettings extends PluginSettingTab {
   plugin: JWLibraryLinkerPlugin;
   t: (key: string, variables?: Record<string, string>) => string;
   importInFlight = false;
+  readonly migration: BibleLinkMigration;
 
   constructor(app: App, plugin: JWLibraryLinkerPlugin) {
     super(app, plugin);
     this.plugin = plugin;
+    this.migration = new BibleLinkMigration(this);
     this.t = this.plugin.getTranslationService().t.bind(this.plugin.getTranslationService());
   }
 
   override getSettingDefinitions(): SettingDefinitionItem[] {
     return [
+      ...this.migration.definitions(),
       getGeneralSettingsDefinitions(this),
       getLinkStylingDefinitions(this),
       getBibleQuoteDefinitions(this),

@@ -23,7 +23,7 @@ import { insertAllBibleQuotes, insertBibleQuoteAtCursor } from '@/utils/insertBi
 import { MAX_QUOTE_CHAPTERS } from '@/utils/splitBibleReferenceForCitation';
 import { logger } from '@/utils/logger';
 import { getBookLanguage } from '@/utils/signLanguage';
-import { ContentSelection } from '@/utils/findJWLibraryLinks';
+import { type ContentSelection, findJWLibraryLinksInLine } from '@/utils/findJWLibraryLinks';
 
 export const DEFAULT_STYLES: LinkStyles = {
   bookLength: 'medium',
@@ -122,7 +122,13 @@ export default class JWLibraryLinkerPlugin extends Plugin {
     loadBibleBooks(getBookLanguage(this.settings.language));
 
     // Add settings tab
-    this.addSettingTab(new JWLibraryLinkerSettings(this.app, this));
+    const tab = new JWLibraryLinkerSettings(this.app, this);
+    this.addSettingTab(tab);
+    this.addCommand({
+      id: 'scan-legacy-bible-links',
+      name: this.t('migration.command'),
+      callback: () => tab.migration.scanFromCommand(),
+    });
 
     // Add command to link unlinked Bible references
     this.addCommand({
@@ -272,8 +278,7 @@ export default class JWLibraryLinkerPlugin extends Plugin {
         const line = editor.getLine(cursor.line);
 
         // Check if the cursor line contains a JW Library link
-        const jwLibraryRegex = /jwlibrary:\/\/\/finder\?bible=\d{8}(?:-\d{8})?(?:&[^)\s]*)?/;
-        if (jwLibraryRegex.test(line)) {
+        if (findJWLibraryLinksInLine(line, cursor.line).length) {
           menu.addItem((item) => {
             item
               .setTitle(this.t('contextMenu.insertBibleQuote'))

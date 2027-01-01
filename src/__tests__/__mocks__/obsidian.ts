@@ -29,6 +29,7 @@ export class Plugin {
 }
 
 export class PluginSettingTab {
+  update() {}
   containerEl = document.createElement('div');
   app: App;
   plugin: Plugin;
@@ -171,6 +172,7 @@ export class FileSystemAdapter {
 }
 
 export class FuzzySuggestModal<T> {
+  setPlaceholder(_text: string) {}
   constructor() {}
   open() {}
   close() {}
@@ -229,3 +231,20 @@ export const getLanguage = vi.fn(() => 'en');
 
 /** Stand-in for the CodeMirror state field that links an editor to its note. */
 export const editorInfoField = {};
+
+export function getFrontMatterInfo(text: string) {
+  return { contentStart: /^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/.exec(text)?.[0].length ?? 0 };
+}
+export class Modal {
+  contentEl = Object.assign(document.createElement('div'), {
+    createEl: () => document.createElement('p'),
+  });
+  setTitle() {
+    return this;
+  }
+  onOpen() {}
+
+  constructor(public app: App) {}
+  open() {}
+  close() {}
+}

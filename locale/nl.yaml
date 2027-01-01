@@ -15,7 +15,7 @@ settings:
     description: Indien ingeschakeld, worden geen taalparameters toegevoegd aan het einde van een link. Links worden geopend in de taal van de JW Library
   reconvertExistingLinks:
     name: Bestaande links opnieuw converteren
-    description: Indien ingeschakeld, worden reeds geconverteerde jwlibrary:// links opnieuw geconverteerd volgens de huidige opmaak-instellingen. Dit maakt het mogelijk om alle links bij te werken naar je nieuwste voorkeuren.
+    description: Indien ingeschakeld, worden reeds geconverteerde JW Library links opnieuw geconverteerd volgens de huidige opmaak-instellingen. Dit maakt het mogelijk om alle links bij te werken naar je nieuwste voorkeuren.
   bookLength:
     name: Linktekst-lengte
     description: Kies de lengte van de linktekst
@@ -62,8 +62,8 @@ settings:
       name: Sjabloonvoorinstellingen
       short: Link + citaat
       plain: Link in citaat
-      foldable: Inklapbare callout
-      expanded: Uitgeklapte callout
+      foldable: Inklapbare Callout
+      expanded: Uitgeklapte Callout
     template:
       name: Citaatsjabloon
       description: 'Pas het citaatformaat aan met variabelen: {bibleRef}, {bibleRefLinked}, {quote}'
@@ -74,7 +74,7 @@ settings:
     description: Import a Bible EPUB once and use local chapter data for offline citation lookup.
     allowOnlineFallback:
       name: Allow online fallback
-      description: If offline data is missing, allow the plugin to try the online citation provider.
+      description: Als offlinegegevens ontbreken, mag de plugin het citaat online opzoeken.
     installedList:
       name: Geïnstalleerde offline Bijbels
       description: Per taal kan één offline Bijbel worden geïnstalleerd. De taal wordt gedetecteerd uit de EPUB-metadata.
@@ -133,7 +133,20 @@ errors:
   invalidVerseFormat: Ongeldig versformaat
   invalidReferenceFormat: Ongeldig referentieformaat
   unsupportedLanguage: Niet ondersteunde taal
-  offlineBibleNotInstalled: Er is geen offline Bijbel geïnstalleerd voor {{language}}. Importeer een Bijbel-EPUB in de instellingen om offline citaten in te schakelen.
+  offlineBibleNotInstalled: Er is geen offline Bijbel geïnstalleerd voor {{language}}. Importeer een Bijbel-EPUB via Settings om offline citaten in te schakelen.
   offlineBibleVerseMissing: De gevraagde verzen ontbreken of zijn onleesbaar in de offline Bijbel voor {{language}}.
   offlineBibleLookupFailed: Offline Bijbel-zoekopdracht mislukt.
   onlineFallbackDisabled: Online terugval is uitgeschakeld.
+migration:
+  title: "Oude Bijbellinks bijwerken"
+  description: "Zoek oude Bijbellinks in Markdown-notities. Andere links blijven ongewijzigd."
+  scan: "Vault scannen"
+  command: "Vault doorzoeken op oude Bijbellinks"
+  busy: "Bezig…"
+  count: "Links: {{links}} · Notities: {{notes}}"
+  open: "Bijbelgedeelte openen"
+  rewrite: "Alles vervangen"
+  warning: "Maak eerst een back-up van je Vault. De getoonde Bijbellinks worden vervangen door HTTPS-links naar jw.org. Dit kan niet in één keer ongedaan worden gemaakt."
+  cancel: "Annuleren"
+  retry: "Sommige notities of instellingen konden niet worden verwerkt. Scan opnieuw."
+  done: "Geen oude Bijbellinks meer."

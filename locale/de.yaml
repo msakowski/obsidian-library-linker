@@ -15,7 +15,7 @@ settings:
     description: Wenn aktiviert, werden am Ende eines Links keine Sprachparameter hinzugefügt. Links werden in der jeweiligen Sprache der JW Library geöffnet
   reconvertExistingLinks:
     name: Bestehende Links erneut konvertieren
-    description: Wenn aktiviert, werden bereits konvertierte jwlibrary:// Links gemäß den aktuellen Formatierungseinstellungen erneut konvertiert. Dies ermöglicht es, alle Links an die neuesten Einstellungen anzupassen.
+    description: Wenn aktiviert, werden bereits konvertierte JW Library Links gemäß den aktuellen Formatierungseinstellungen erneut konvertiert. Dies ermöglicht es, alle Links an die neuesten Einstellungen anzupassen.
   bookLength:
     name: Linktext-Länge
     description: Wähle die Länge des Linktextes
@@ -133,7 +133,20 @@ errors:
   invalidVerseFormat: Ungültiges Versformat
   invalidReferenceFormat: Ungültiges Referenzformat
   unsupportedLanguage: Nicht unterstützte Sprache
-  offlineBibleNotInstalled: Für {{language}} ist keine Offline-Bibel installiert. Eine Bibel-EPUB kann in den Einstellungen importiert werden, um Offline-Zitate zu aktivieren.
+  offlineBibleNotInstalled: Für {{language}} ist keine Offline-Bibel installiert. Eine Bibel-EPUB kann unter Settings importiert werden, um Offline-Zitate zu aktivieren.
   offlineBibleVerseMissing: Die angeforderten Verse fehlen oder sind in der Offline-Bibel für {{language}} nicht lesbar.
   offlineBibleLookupFailed: Offline-Bibel-Suche fehlgeschlagen.
   onlineFallbackDisabled: Online-Rückfall ist deaktiviert.
+migration:
+  title: "Alte Bibellinks aktualisieren"
+  description: "Markdown-Notizen nach alten Bibellinks durchsuchen. Andere Links bleiben unverändert."
+  scan: "Vault durchsuchen"
+  command: "Vault nach alten Bibellinks durchsuchen"
+  busy: "In Arbeit…"
+  count: "Links: {{links}} · Notizen: {{notes}}"
+  open: "Bibelstelle öffnen"
+  rewrite: "Alle ersetzen"
+  warning: "Erstelle zuerst ein Backup für deinen Vault. Die aufgeführten Bibellinks werden durch HTTPS-Links zu jw.org ersetzt. Du kannst diese Änderungen nicht alle auf einmal rückgängig machen."
+  cancel: "Abbrechen"
+  retry: "Einige Notizen oder Einstellungen konnten nicht verarbeitet werden. Bitte erneut suchen."
+  done: "Keine alten Bibellinks mehr vorhanden."

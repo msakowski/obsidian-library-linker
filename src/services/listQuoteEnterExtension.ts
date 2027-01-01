@@ -1,9 +1,9 @@
+import { hasBibleLink } from '@/utils/finder';
 import { Prec, type ChangeSpec, type EditorState, type TransactionSpec } from '@codemirror/state';
 import { keymap } from '@codemirror/view';
 import { getQuoteNesting } from '@/utils/insertBibleQuotes';
 
 const LIST_ITEM = /^(\s*)([-*+]|\d+[.)])(\s+)(\[.\]\s+)?/;
-const JW_LIBRARY_LINK = 'jwlibrary:///';
 
 /**
  * The edit Enter makes at the end of a list item followed by its quote: a new
@@ -38,7 +38,7 @@ export function continueListAfterQuote(state: EditorState): TransactionSpec | nu
   const isQuoteLine = (number: number) => {
     const content = state.doc.line(number).text.slice(nestedIndent.length);
     if (content.startsWith('>')) return true;
-    return content.includes(JW_LIBRARY_LINK) && !/^\s/.test(content) && !LIST_ITEM.test(content);
+    return hasBibleLink(content) && !/^\s/.test(content) && !LIST_ITEM.test(content);
   };
 
   if (line.number >= state.doc.lines || !isNested(line.number + 1)) return null;
@@ -50,7 +50,7 @@ export function continueListAfterQuote(state: EditorState): TransactionSpec | nu
   for (let number = line.number + 1; number <= state.doc.lines; number++) {
     if (isNested(number) && isQuoteLine(number)) {
       const text = state.doc.line(number).text.trim();
-      hasLink ||= text.includes(JW_LIBRARY_LINK);
+      hasLink ||= hasBibleLink(text);
       hasBlockquote ||= text.startsWith('>');
       last = number;
     } else if (

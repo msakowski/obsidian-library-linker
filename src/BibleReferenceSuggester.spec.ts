@@ -9,7 +9,7 @@ beforeAll(() => {
   initializeTestBibleBooks();
 });
 
-const LINK = '[John 3:16](jwlibrary:///finder?bible=43003016&wtlocale=E)';
+const LINK = '[John 3:16](https://www.jw.org/finder?bible=43003016&wtlocale=E)';
 
 function createSuggester(scheduleForCreatedLink = vi.fn()): BibleReferenceSuggester {
   const plugin = {
@@ -74,7 +74,7 @@ describe('BibleReferenceSuggester.onTrigger', () => {
 
   it('does not suggest a reference that is already linked', () => {
     expect(trigger(`${LINK}|`)).toBeNull();
-    expect(trigger(`[**John 3:1|6**](jwlibrary:///finder?bible=43003016)`)).toBeNull();
+    expect(trigger(`[**John 3:1|6**](https://www.jw.org/finder?bible=43003016)`)).toBeNull();
   });
 
   it('still suggests single-chapter book references', () => {
@@ -229,7 +229,7 @@ describe('BibleReferenceSuggester.selectSuggestion', () => {
       try {
         suggester.selectSuggestion(items[2]);
         expect(replaceRange).toHaveBeenCalledOnce();
-        expect(replaceRange.mock.calls[0][0]).toContain('jwlibrary:///finder?bible=43003016');
+        expect(replaceRange.mock.calls[0][0]).toContain('https://www.jw.org/finder?bible=43003016');
         expect(schedule).toHaveBeenCalledOnce();
         expect(schedule.mock.calls[0][4]).toBe('explicit');
         expect(open).not.toHaveBeenCalled();

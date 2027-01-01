@@ -15,11 +15,12 @@ export function convertLinks(
   const wikiLinkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
 
   return content.replace(wikiLinkRegex, (match, text: string, url: string) => {
-    // Handle already-converted jwlibrary:// Bible references if reconversion is enabled
+    // Explicit sharing and edition parameters belong to the web converter.
+    // Reformat only plain finder references, where no edition can be lost.
     if (
       settings.reconvertExistingLinks &&
-      url.match(/^jwlibrary:\/\/\/finder\?bible=\d{8}(?:-\d{8})?/) &&
-      (type === 'bible' || type === 'all')
+      type !== 'publication' &&
+      !/[?&](?:pub|srcid|prefer)=/.test(url)
     ) {
       const reference = parseJWLibraryLink(url);
       if (reference) {
@@ -28,7 +29,6 @@ export function convertLinks(
           return convertedLink;
         }
       }
-      return match;
     }
 
     // Handle Bible references

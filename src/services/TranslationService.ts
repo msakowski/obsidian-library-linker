@@ -5,6 +5,21 @@ import BUNDLED_LOCALES from 'locale:all';
 import { logger } from '@/utils/logger';
 
 type Translation = {
+  migration: Record<
+    | 'title'
+    | 'description'
+    | 'scan'
+    | 'command'
+    | 'busy'
+    | 'count'
+    | 'open'
+    | 'rewrite'
+    | 'warning'
+    | 'cancel'
+    | 'retry'
+    | 'done',
+    string
+  >;
   settings: {
     language: { name: string; description: string };
     openAutomatically: { name: string; description: string };

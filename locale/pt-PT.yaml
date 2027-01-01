@@ -15,7 +15,7 @@ settings:
     description: Ao ativar, as hiperligações da JW Library serão criados sem o parâmetro de idioma. As hiperligações serão abertas no idioma do aplicativo JW Library.
   reconvertExistingLinks:
     name: Reconverter hiperligações existentes
-    description: Quando ativado, as hiperligações jwlibrary:// já convertidas serão reconvertidas de acordo com as configurações de formatação atuais. Isso permite atualizar todas as hiperligações para corresponder às suas preferências mais recentes.
+    description: Quando ativado, as hiperligações JW Library já convertidas serão reconvertidas de acordo com as configurações de formatação atuais. Isso permite atualizar todas as hiperligações para corresponder às suas preferências mais recentes.
   bookLength:
     name: Comprimento do texto da hiperligação do livro bíblico
     description: Escolha o comprimento do texto do livro bíblico na hiperligação
@@ -62,8 +62,8 @@ settings:
       name: Predefinições de modelo
       short: Link + citação
       plain: Link na citação
-      foldable: Destaque recolhível
-      expanded: Destaque expandido
+      foldable: Callout recolhível
+      expanded: Callout expandido
     template:
       name: Modelo de citação
       description: 'Personalize o formato da citação usando variáveis: {bibleRef}, {bibleRefLinked}, {quote}'
@@ -74,7 +74,7 @@ settings:
     description: Import a Bible EPUB once and use local chapter data for offline citation lookup.
     allowOnlineFallback:
       name: Allow online fallback
-      description: If offline data is missing, allow the plugin to try the online citation provider.
+      description: Se faltarem dados locais, permitir que o plugin procure a citação online.
     installedList:
       name: Bíblias offline instaladas
       description: Pode ser instalada uma Bíblia offline por idioma. O idioma é detectado a partir dos metadados do EPUB.
@@ -133,7 +133,20 @@ errors:
   invalidVerseFormat: Formato de versículo inválido
   invalidReferenceFormat: Formato de referência inválido
   unsupportedLanguage: Idioma não suportado para referências bíblicas
-  offlineBibleNotInstalled: Nenhuma Bíblia offline está instalada para {{language}}. Importe um EPUB da Bíblia nas configurações para habilitar citações offline.
+  offlineBibleNotInstalled: Nenhuma Bíblia offline está instalada para {{language}}. Importe um EPUB da Bíblia em Settings para habilitar citações offline.
   offlineBibleVerseMissing: Os versículos solicitados estão ausentes ou ilegíveis na Bíblia offline para {{language}}.
   offlineBibleLookupFailed: A pesquisa na Bíblia offline falhou.
   onlineFallbackDisabled: A alternativa online está desativada.
+migration:
+  title: "Atualizar ligações bíblicas antigas"
+  description: "Pesquisar ligações bíblicas antigas nas notas Markdown. As restantes não serão alteradas."
+  scan: "Analisar o Vault"
+  command: "Procurar ligações bíblicas antigas no Vault"
+  busy: "A processar…"
+  count: "Ligações: {{links}} · Notas: {{notes}}"
+  open: "Abrir passagem"
+  rewrite: "Substituir todas"
+  warning: "Faça primeiro uma cópia de segurança do Vault. As ligações bíblicas listadas serão substituídas por ligações HTTPS para jw.org. Não é possível anular tudo de uma vez."
+  cancel: "Cancelar"
+  retry: "Não foi possível processar algumas notas ou definições. Repita a análise."
+  done: "Não restam ligações bíblicas antigas."

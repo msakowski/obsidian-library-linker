@@ -58,6 +58,41 @@ function findUnknownKeys(referenceKeys: string[], targetKeys: string[]): string[
 describe('Locale Translation Validation', () => {
   const englishKeys = getNestedKeys(en);
 
+  test.each(Object.entries(locales))(
+    '%s preserves Obsidian terms and product names',
+    (code, locale) => {
+      const terms = [
+        'Vault',
+        'Callout',
+        'Markdown',
+        'Settings',
+        'Command palette',
+        'Live Preview',
+        'Reading view',
+        'Source mode',
+        'Obsidian',
+        'JW Library',
+        'EPUB',
+      ];
+      function check(source: NestedObject, translation: NestedObject, prefix = ''): void {
+        for (const [key, value] of Object.entries(source)) {
+          const path = prefix + key;
+          const translated = translation[key];
+          if (typeof value !== 'string') {
+            if (typeof translated === 'object') check(value, translated, path + '.');
+            continue;
+          }
+          for (const term of terms) {
+            if (value.includes(term)) expect(translated, code + '.' + path).toContain(term);
+          }
+          if (/\bplugin\b/i.test(value))
+            expect(translated, code + '.' + path).toMatch(/\bplugin\b/i);
+        }
+      }
+      check(en, locale);
+    },
+  );
+
   describe('LOCALES ↔ locale/*.yaml file consistency', () => {
     const yamlLocales = localeFiles.map((file) => file.replace('.yaml', ''));
 
