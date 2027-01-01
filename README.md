@@ -2,7 +2,7 @@
 
 Instantly create, convert, and enrich Bible references with direct links to [JW Library](https://www.jw.org/en/online-help/jw-library/). Type a reference, get a clickable link — it's that simple.
 
-JW Library 26.12.1 on macOS no longer registers `jwlibrary:///`. Starting with JW Library Linker 1.0, new links use `https://www.jw.org/finder`. For example, `[John 3:16](https://www.jw.org/finder?bible=43003016&wtlocale=E)` opens the English passage when the device routes the link to JW Library.
+JW Library 26.12.1 on macOS no longer registers `jwlibrary:///`. Starting with JW Library Linker 0.20.0, new links use `https://www.jw.org/finder`. For example, `[John 3:16](https://www.jw.org/finder?bible=43003016&wtlocale=E)` opens the English passage when the device routes the link to JW Library.
 
 We verified this format with JW Library 26.12.1 on macOS. Older versions may also handle JW\.org sharing links. Before migrating, update JW Library and test a passage in each language you use on each device. If the app opens but stays on the previous chapter, check that a Bible is available in the linked language. The plugin still recognizes old Bible links for quotes and reconversion.
 

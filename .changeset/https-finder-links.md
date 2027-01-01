@@ -1,5 +1,5 @@
 ---
-'jw-library-linker': major
+'jw-library-linker': minor
 ---
 
 New links use `https://www.jw.org/finder` in place of `jwlibrary:///`. JW Library 26.12.1 on macOS no longer registers the old scheme. Update JW Library before migrating and test a passage on each device. If the device does not route JW.org links to the app, the link may open in a browser.
