@@ -22,10 +22,16 @@ export function normalizedBibleTarget(value: string): string | null {
   return codes.join('-');
 }
 
-export function bibleTarget(url: string): string | null {
+export function bibleTarget(url: string, mode: 'read' | 'rewrite' = 'read'): string | null {
   if (!/^(?:jwlibrary:\/\/\/|https:\/\/(?:www\.)?jw\.org\/)finder\?[^#\s]+$/i.test(url))
     return null;
   const params = new URLSearchParams(url.slice(url.indexOf('?') + 1));
+  // Legacy quotes need only an unambiguous passage. Rewrites and HTTPS
+  // links still require the supported finder parameters and values.
+  if (mode === 'read' && url.toLowerCase().startsWith(LEGACY_FINDER)) {
+    const codes = params.getAll('bible');
+    return codes.length === 1 && !params.has('docid') ? normalizedBibleTarget(codes[0]) : null;
+  }
   const seen = new Set<string>();
   for (const [key, value] of params) {
     if (

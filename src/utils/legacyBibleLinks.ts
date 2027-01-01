@@ -26,7 +26,7 @@ export function legacyBibleLinks(source: string): LegacyLink[] {
     while (comment && comment.index + comment[0].length <= offset) comment = comments.next().value;
     if (comment && comment.index <= offset) return;
     if (!url.toLowerCase().startsWith(LEGACY_FINDER)) return;
-    const target = bibleTarget(url);
+    const target = bibleTarget(url, 'rewrite');
     if (!target) return;
     // Keep ambiguous NWT omissions out of the automatic rewrite while still
     // allowing the normal reader to recognize links to other editions.
@@ -45,14 +45,23 @@ export function legacyBibleLinks(source: string): LegacyLink[] {
     const to = node.position?.end.offset;
     if (from === undefined || to === undefined) return;
     if (node.type === 'link' || node.type === 'definition') {
-      const raw = body.slice(from, to);
-      // Find the destination, never the label or an identical URL in a title.
       if (!node.url.toLowerCase().startsWith(LEGACY_FINDER)) return;
-      const prefix =
-        node.type === 'definition' ? /^\[(?:\\.|[^\]\\])*\]:\s*<?/ : /^(?:<|[\s\S]*?\]\(\s*<?)/;
-      const index = prefix.exec(raw)?.[0].length;
-      if (index === undefined || !raw.startsWith(node.url, index)) return;
-      add(from + index, node.url);
+      // The label may itself contain an image with the same destination.
+      // Start at the end of the parsed label, before any optional title.
+      let offset = from;
+      if (node.type === 'definition') {
+        const prefix = /^\[(?:\\.|[^\]\\])*\]:\s*<?/.exec(body.slice(from, to));
+        if (!prefix) return;
+        offset += prefix[0].length;
+      } else if (body[from] === '<') {
+        offset++;
+      } else {
+        const labelEnd = node.children[node.children.length - 1]?.position?.end.offset ?? from + 1;
+        const prefix = /^\]\(\s*<?/.exec(body.slice(labelEnd, to));
+        if (!prefix) return;
+        offset = labelEnd + prefix[0].length;
+      }
+      if (body.startsWith(node.url, offset)) add(offset, node.url);
       return;
     }
     if (node.type === 'text') {

@@ -17,6 +17,8 @@ Creating, scanning and updating links work offline. Following a link, including 
 
 The scan finds manual and generated `jwlibrary:///finder?bible=…` destinations, including verse ranges and whole chapters. It checks the reference against the New World Translation and keeps the existing labels, titles, language, edition and query order. Each destination counts once, including a reference definition shared by several links. It skips non-Bible links, properties, code, ambiguous targets and unsupported parameters. It does not convert publication or media links in bulk.
 
+If you migrated with 0.20.0 and used images as clickable Bible links, run **Scan Vault for old Bible links** again after updating. The scan can now find the link around the image. If the image and link originally shared a URL, check the image against your backup. Running migration again leaves the current image URL untouched.
+
 After a complete scan finds no eligible links, the box disappears for this vault. Only a count and completion flag are saved in plugin settings. If older notes arrive later, run **Scan Vault for old Bible links** from the command palette. Matches bring the box back.
 
 ## Supported Languages
