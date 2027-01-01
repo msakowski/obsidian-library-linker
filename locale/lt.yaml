@@ -15,7 +15,7 @@ settings:
     description: Įjungus, prie nuorodos nepridedamas kalbos parametras. Nuorodos atsidarys JW Library nustatyta kalba
   reconvertExistingLinks:
     name: Iš naujo konvertuoti esamas nuorodas
-    description: Įjungus, jau konvertuotos jwlibrary:// nuorodos bus konvertuojamos iš naujo pagal dabartinius formatavimo nustatymus. Taip visas nuorodas galite suderinti su naujausiais nustatymais.
+    description: Įjungus, jau konvertuotos JW Library nuorodos bus konvertuojamos iš naujo pagal dabartinius formatavimo nustatymus. Taip visas nuorodas galite suderinti su naujausiais nustatymais.
   bookLength:
     name: Nuorodos teksto ilgis
     description: Pasirinkite nuorodos teksto ilgį
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: 'Prašomų eilučių Biblijoje be interneto ({{language}}) nėra arba jų nepavyksta perskaityti.'
   offlineBibleLookupFailed: Nepavyko rasti teksto Biblijoje be interneto.
   onlineFallbackDisabled: Atsarginis gavimas internetu išjungtas.
+migration:
+  title: "Atnaujinti senas Biblijos nuorodas"
+  description: "Ieškoti senų Biblijos nuorodų „Markdown“ užrašuose. Kitos nuorodos nesikeis."
+  scan: "Tikrinti saugyklą"
+  command: "Ieškoti senų Biblijos nuorodų saugykloje"
+  busy: "Tikrinama…"
+  count: "Nuorodos: {{links}} · Užrašai: {{notes}}"
+  open: "Atverti ištrauką"
+  rewrite: "Pakeisti visas"
+  warning: "Pirmiausia sukurkite atsarginę kopiją. Nurodytos Biblijos nuorodos bus pakeistos HTTPS nuorodomis į jw.org. Visų pakeitimų kartu atšaukti negalima."
+  cancel: "Atšaukti"
+  retry: "Nepavyko apdoroti kai kurių užrašų ar nuostatų. Tikrinkite dar kartą."
+  done: "Senų Biblijos nuorodų nebeliko."

@@ -15,7 +15,7 @@ settings:
     description: Pokud je zapnuto, jazykový parametr nebude přidán do odkazu. Odkaz se otevře v jazyce aplikace JW Library
   reconvertExistingLinks:
     name: Znovu převést existující odkazy
-    description: Pokud je zapnuto, již převedené jwlibrary:// odkazy budou znovu převedeny podle aktuálního nastavení formátování. Umožňuje aktualizovat všechny odkazy podle nejnovějších preferencí.
+    description: Pokud je zapnuto, již převedené JW Library odkazy budou znovu převedeny podle aktuálního nastavení formátování. Umožňuje aktualizovat všechny odkazy podle nejnovějších preferencí.
   bookLength:
     name: Délka textu odkazu
     description: Vyberte délku textu odkazu
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: Požadované verše v offline Bibli pro jazyk {{language}} chybí nebo je nelze přečíst.
   offlineBibleLookupFailed: Vyhledání v offline Bibli se nezdařilo.
   onlineFallbackDisabled: Online záloha je vypnuta.
+migration:
+  title: "Aktualizovat staré biblické odkazy"
+  description: "Vyhledat staré biblické odkazy v poznámkách Markdown. Ostatní odkazy se nezmění."
+  scan: "Prohledat trezor"
+  command: "Vyhledat v trezoru staré biblické odkazy"
+  busy: "Pracuji…"
+  count: "Odkazy: {{links}} · Poznámky: {{notes}}"
+  open: "Otevřít pasáž"
+  rewrite: "Nahradit vše"
+  warning: "Nejprve trezor zálohujte. Uvedené biblické odkazy budou nahrazeny odkazy HTTPS na jw.org. Všechny změny nelze vrátit najednou."
+  cancel: "Zrušit"
+  retry: "Některé poznámky nebo nastavení nelze zpracovat. Opakujte hledání."
+  done: "Nezbývají žádné staré biblické odkazy."

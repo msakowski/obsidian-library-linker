@@ -15,7 +15,7 @@ settings:
     description: Kapag pinagana, walang parameter ng wika ang idaragdag sa link. Bubuksan ang mga link sa wika ng JW Library
   reconvertExistingLinks:
     name: I-reconvert ang mga umiiral na link
-    description: Kapag pinagana, ang mga na-convert na jwlibrary:// link ay muling iko-convert ayon sa kasalukuyang mga setting ng formatting. Ito ay nagbibigay-daan sa iyong i-update ang lahat ng link upang tumugma sa iyong pinakabagong mga kagustuhan.
+    description: Kapag pinagana, ang mga na-convert na JW Library link ay muling iko-convert ayon sa kasalukuyang mga setting ng formatting. Ito ay nagbibigay-daan sa iyong i-update ang lahat ng link upang tumugma sa iyong pinakabagong mga kagustuhan.
   bookLength:
     name: Haba ng teksto ng link
     description: Piliin ang haba ng teksto ng link
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: 'Ang mga hinihinging talata ay wala o hindi nababasa sa offline na Bibliya para sa {{language}}.'
   offlineBibleLookupFailed: Nabigo ang paghahanap sa offline na Bibliya.
   onlineFallbackDisabled: Naka-disable ang online na fallback.
+migration:
+  title: "I-update ang mga lumang link sa Bibliya"
+  description: "Hanapin ang mga lumang link sa Bibliya sa mga Markdown note. Hindi mababago ang ibang link."
+  scan: "I-scan ang vault"
+  command: "Maghanap ng mga lumang link sa Bibliya sa vault"
+  busy: "Pinoproseso…"
+  count: "Mga link: {{links}} · Mga note: {{notes}}"
+  open: "Buksan ang teksto"
+  rewrite: "Palitan lahat"
+  warning: "I-back up muna ang vault. Papalitan ang mga link sa Bibliya sa listahan ng mga HTTPS link sa jw.org. Hindi puwedeng i-undo nang sabay-sabay ang mga pagbabago."
+  cancel: "Kanselahin"
+  retry: "May mga note o setting na hindi naproseso. Mag-scan ulit."
+  done: "Wala nang lumang link sa Bibliya."

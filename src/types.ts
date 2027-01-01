@@ -49,6 +49,7 @@ interface OfflineBibleSettings {
 }
 
 export interface LinkReplacerSettings extends LinkStyles {
+  bibleLinkMigration?: { complete: boolean; detected: number };
   language: Language;
   openAutomatically: boolean;
   updatedLinkStructure: UpdatedLinkStructure;

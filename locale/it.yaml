@@ -15,7 +15,7 @@ settings:
     description: Se abilitato, nessun parametro di lingua viene aggiunto al link. I link si apriranno nella lingua di JW Library
   reconvertExistingLinks:
     name: Riconverti i link esistenti
-    description: Se abilitato, i link jwlibrary:// già convertiti verranno riconvertiti in base alle impostazioni di formattazione attuali. Ciò consente di aggiornare tutti i link secondo le preferenze più recenti.
+    description: Se abilitato, i link JW Library già convertiti verranno riconvertiti in base alle impostazioni di formattazione attuali. Ciò consente di aggiornare tutti i link secondo le preferenze più recenti.
   bookLength:
     name: Lunghezza del testo del link
     description: Scegli la lunghezza del testo del link
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: I versetti richiesti sono mancanti o illeggibili nella Bibbia offline per {{language}}.
   offlineBibleLookupFailed: Ricerca nella Bibbia offline non riuscita.
   onlineFallbackDisabled: Il fallback online è disabilitato.
+migration:
+  title: "Aggiorna i vecchi link biblici"
+  description: "Cerca i vecchi link biblici nelle note Markdown. Gli altri link resteranno invariati."
+  scan: "Scansiona il vault"
+  command: "Cerca i vecchi link biblici nel vault"
+  busy: "Elaborazione…"
+  count: "Link: {{links}} · Note: {{notes}}"
+  open: "Apri passo"
+  rewrite: "Sostituisci tutti"
+  warning: "Prima fai un backup del vault. I link biblici elencati saranno sostituiti con link HTTPS a jw.org. Non è possibile annullare tutto in una volta."
+  cancel: "Annulla"
+  retry: "Impossibile elaborare alcune note o impostazioni. Ripeti la scansione."
+  done: "Non restano vecchi link biblici."

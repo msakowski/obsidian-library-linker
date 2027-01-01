@@ -67,3 +67,16 @@
     border-left: 2px solid var(--background-modifier-border);
   }
 }
+
+.jw-link-migration .setting-item {
+  border-inline-start: 3px solid var(--interactive-accent);
+  padding-inline: var(--size-4-3);
+  background: var(--background-secondary);
+  border-radius: var(--radius-m);
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+}
+
+.jw-link-migration .setting-item-control {
+  flex-wrap: wrap;
+}

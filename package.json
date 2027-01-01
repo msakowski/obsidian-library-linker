@@ -44,6 +44,7 @@
     "@codemirror/view": "6.44.3",
     "@eslint/js": "^10.0.1",
     "@eslint/json": "2.1.2",
+    "@types/mdast": "4.0.4",
     "@types/node": "^26.6.12",
     "@typescript-eslint/eslint-plugin": "^8.76.0",
     "@typescript-eslint/parser": "^8.76.0",
@@ -70,6 +71,7 @@
   },
   "packageManager": "pnpm@11.1.2",
   "dependencies": {
-    "fflate": "^0.8.4"
+    "fflate": "^0.8.4",
+    "mdast-util-from-markdown": "2.0.3"
   }
 }

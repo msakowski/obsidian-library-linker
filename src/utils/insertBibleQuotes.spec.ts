@@ -96,7 +96,7 @@ describe.each([
     verseRanges: [range],
   }));
   // The quote keeps the label and target of the whole reference, not of its parts.
-  const expectedQuote = `[${label}](${url})\n> Chapter 3. Chapter 4.`;
+  const expectedQuote = `[${label}](${url.replace('jwlibrary:///', 'https://www.jw.org/')})\n> Chapter 3. Chapter 4.`;
 
   test('fetches every chapter when quoting the whole note', async (): Promise<void> => {
     const { editor, changes } = createEditor([`[${label}](${url})`]);

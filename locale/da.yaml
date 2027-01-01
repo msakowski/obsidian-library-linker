@@ -15,7 +15,7 @@ settings:
     description: Når den er aktiveret, tilføjes der ingen sprogparameter til linket. Links åbnes i JW Librarys sprog
   reconvertExistingLinks:
     name: Konvertér eksisterende links igen
-    description: Når den er aktiveret, konverteres allerede oprettede jwlibrary://-links igen efter de aktuelle formateringsindstillinger. Det gør det muligt at opdatere alle links, så de matcher dine nyeste præferencer.
+    description: Når den er aktiveret, konverteres allerede oprettede JW Library-links igen efter de aktuelle formateringsindstillinger. Det gør det muligt at opdatere alle links, så de matcher dine nyeste præferencer.
   bookLength:
     name: Længde på linktekst
     description: Vælg længden på linkteksten
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: De ønskede vers mangler eller kan ikke læses i offline-bibelen for {{language}}.
   offlineBibleLookupFailed: Offline-opslag i bibelen mislykkedes.
   onlineFallbackDisabled: Online reserve er deaktiveret.
+migration:
+  title: "Opdater gamle bibellinks"
+  description: "Find gamle bibellinks i Markdown-noter. Andre links ændres ikke."
+  scan: "Scan boks"
+  command: "Scan boksen for gamle bibellinks"
+  busy: "Arbejder…"
+  count: "Links: {{links}} · Noter: {{notes}}"
+  open: "Åbn skriftsted"
+  rewrite: "Erstat alle"
+  warning: "Tag først en sikkerhedskopi. De viste bibellinks erstattes med HTTPS-links til jw.org. Du kan ikke fortryde alle ændringer på én gang."
+  cancel: "Annuller"
+  retry: "Nogle noter eller indstillinger kunne ikke behandles. Scan igen."
+  done: "Ingen gamle bibellinks tilbage."

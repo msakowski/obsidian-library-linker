@@ -1,3 +1,4 @@
+import { FINDER_URL, hasBibleLink, bibleTarget } from '@/utils/finder';
 import { Editor, EditorPosition } from 'obsidian';
 import { convertBibleTextToMarkdownLink } from '@/utils/convertBibleTextToMarkdownLink';
 import { formatBibleText } from '@/utils/formatBibleText';
@@ -22,16 +23,16 @@ import type { TrackedRange } from '@/utils/createdLinkTracker';
 import { logger } from '@/utils/logger';
 import { getBookLanguage } from './signLanguage';
 
-const MARKDOWN_LINK_WITH_JWLIBRARY =
-  /\[[^\]]*\]\(jwlibrary:\/\/\/finder\?bible=\d{8}(?:-\d{8})?(?:&[^)]*?)?\)/g;
-const BARE_JWLIBRARY_LINK = /jwlibrary:\/\/\/finder\?bible=\d{8}(?:-\d{8})?(?:&[^\s)]*)?/g;
-
+const MARKDOWN_LINK_WITH_JWLIBRARY = new RegExp(
+  String.raw`\[[^\]]*\]\((${FINDER_URL.source})\)`,
+  'gi',
+);
 type LinkDecorations = Pick<LinkStyles, 'prefixOutsideLink' | 'suffixOutsideLink'>;
 
 function isLinkStandaloneOnLine(lineText: string, decorations?: LinkDecorations): boolean {
   let stripped = lineText
-    .replace(MARKDOWN_LINK_WITH_JWLIBRARY, '')
-    .replace(BARE_JWLIBRARY_LINK, '')
+    .replace(MARKDOWN_LINK_WITH_JWLIBRARY, (match, url: string) => (bibleTarget(url) ? '' : match))
+    .replace(FINDER_URL, (url) => (bibleTarget(url) ? '' : url))
     // A multi-range reference is written as several links joined by commas,
     // which still makes the line nothing but the reference.
     .replace(/[,;]/g, '');
@@ -271,18 +272,6 @@ export async function insertAllBibleQuotes(
   logger.log('insertAllBibleQuotes: found links:', links.length);
 
   if (links.length === 0) {
-    // Log all lines for debugging detection issues
-    const totalLines = editor.lastLine() + 1;
-    logger.log(`insertAllBibleQuotes: scanned ${totalLines} lines, no links found`);
-    for (let i = 0; i <= editor.lastLine(); i++) {
-      const line = editor.getLine(i);
-      if (line.includes('jwlibrary')) {
-        logger.warn(
-          `insertAllBibleQuotes: line ${i} contains 'jwlibrary' but regex did not match:`,
-          JSON.stringify(line),
-        );
-      }
-    }
     return { inserted: 0, linksFound: 0, fetchFailed: 0, tooManyChapters: 0 };
   }
 
@@ -484,7 +473,7 @@ export async function insertBibleQuoteAtCursor(
 export interface CreatedLinkAnchor {
   /** Line the link was written to. */
   line: number;
-  /** The `jwlibrary:///…` URL of the created link, used to find it again. */
+  /** The finder URL of the created link, used to find it again. */
   linkUrl: string;
   /**
    * The exact text that was written, including several comma-joined links for
@@ -728,7 +717,7 @@ function isOnlyCreatedLinkOnLine(
     rest = lineText.replace(created, '');
   }
 
-  return !rest.includes('jwlibrary:///') && isLinkStandaloneOnLine(rest, decorations);
+  return !hasBibleLink(rest) && isLinkStandaloneOnLine(rest, decorations);
 }
 
 /**

@@ -9,7 +9,7 @@ import { initializeTestBibleBooks } from '../__tests__/__helpers__/initializeBib
 import { beforeAll, beforeEach, describe, expect, test, vi, type Mock } from 'vitest';
 
 const JOHN_3_16: BibleReference = { book: 43, chapter: 3, verseRanges: [{ start: 16, end: 16 }] };
-const JOHN_3_16_URL = 'jwlibrary:///finder?bible=43003016&wtlocale=E';
+const JOHN_3_16_URL = 'https://www.jw.org/finder?bible=43003016&wtlocale=E';
 const QUOTE = 'For God loved the world so much.';
 
 let settings: LinkReplacerSettings;
@@ -383,7 +383,7 @@ describe('insertBibleQuoteForCreatedLink', () => {
 
     const result = await insertBibleQuoteForCreatedLink(editor, reference, settings, provider, {
       line: 0,
-      linkUrl: 'jwlibrary:///finder?bible=43001001-43001002&wtlocale=E',
+      linkUrl: 'https://www.jw.org/finder?bible=43001001-43001002&wtlocale=E',
       createdLink: link,
     });
 
@@ -418,7 +418,7 @@ describe('insertBibleQuoteForCreatedLink', () => {
 
     const result = await insertBibleQuoteForCreatedLink(editor, reference, settings, provider, {
       line: 0,
-      linkUrl: 'jwlibrary:///finder?bible=40003001-40004011&wtlocale=E',
+      linkUrl: 'https://www.jw.org/finder?bible=40003001-40004011&wtlocale=E',
     });
 
     expect(result.inserted).toBe(true);
@@ -462,7 +462,7 @@ describe('insertBibleQuoteForCreatedLink', () => {
 
     const result = await insertBibleQuoteForCreatedLink(editor, reference, settings, provider, {
       line: 0,
-      linkUrl: 'jwlibrary:///finder?bible=40003001-40004011&wtlocale=E',
+      linkUrl: 'https://www.jw.org/finder?bible=40003001-40004011&wtlocale=E',
     });
 
     expect(result.fetchFailed).toBe(true);
@@ -583,11 +583,11 @@ describe('insertBibleQuoteForCreatedLink', () => {
 
   test('does not take the quote of a longer range for the quote of this verse', async () => {
     settings.noLanguageParameter = true;
-    const url = 'jwlibrary:///finder?bible=43003016';
+    const url = 'https://www.jw.org/finder?bible=43003016';
     const link = convertBibleTextToMarkdownLink(JOHN_3_16, settings)!.trim();
     expect(link).toContain(`(${url})`);
     const editor = createFakeEditor(
-      `${link} in a sentence\n> [Jn 3:16-18](jwlibrary:///finder?bible=43003016-43003018)\n> Text.`,
+      `${link} in a sentence\n> [Jn 3:16-18](https://www.jw.org/finder?bible=43003016-43003018)\n> Text.`,
     );
 
     const result = await insertBibleQuoteForCreatedLink(editor, JOHN_3_16, settings, provider, {
@@ -603,11 +603,11 @@ describe('insertBibleQuoteForCreatedLink', () => {
   test('does not take the quote of another language for the quote of this link', async () => {
     // French (`F`) is a prefix of Finnish (`FI`)
     settings.language = 'F';
-    const url = 'jwlibrary:///finder?bible=43003016&wtlocale=F';
+    const url = 'https://www.jw.org/finder?bible=43003016&wtlocale=F';
     const link = convertBibleTextToMarkdownLink(JOHN_3_16, settings)!.trim();
     expect(link).toContain(`(${url})`);
     const editor = createFakeEditor(
-      `${link} in a sentence\n> [Joh 3:16](jwlibrary:///finder?bible=43003016&wtlocale=FI)\n> Text.`,
+      `${link} in a sentence\n> [Joh 3:16](https://www.jw.org/finder?bible=43003016&wtlocale=FI)\n> Text.`,
     );
 
     const result = await insertBibleQuoteForCreatedLink(editor, JOHN_3_16, settings, provider, {
@@ -671,7 +671,7 @@ describe('insertBibleQuoteForCreatedLink', () => {
     const MATT_5_3: BibleReference = { book: 40, chapter: 5, verseRanges: [{ start: 3, end: 3 }] };
     const john = createdLink(JOHN_3_16).trim();
     const matt = createdLink(MATT_5_3).trim();
-    const mattUrl = /\((jwlibrary:[^)]*)\)/.exec(matt)![1];
+    const mattUrl = /\((https:[^)]*)\)/.exec(matt)![1];
     const line = `- ${john}, ${matt}`;
     const editor = createFakeEditor(`${line}\n  ${john}\n  > ${QUOTE}\n- Next`, {
       line: 0,

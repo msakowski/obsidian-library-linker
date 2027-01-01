@@ -137,6 +137,6 @@ describe('findJWLibraryLinks', () => {
     // Matt. 27:1 - Mark 28:1 is not a chapter range of Matthew
     const [link] = findJWLibraryLinksInLine('jwlibrary:///finder?bible=40027001-41028001', 0);
 
-    expect(link.reference.endChapter).toBeUndefined();
+    expect(link).toBeUndefined();
   });
 });

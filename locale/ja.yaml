@@ -15,7 +15,7 @@ settings:
     description: 有効にすると、リンクに言語パラメータが追加されません。リンクはJW Libraryの言語で開きます
   reconvertExistingLinks:
     name: 既存のリンクを再変換する
-    description: 有効にすると、すでに変換済みの jwlibrary:// リンクが現在のフォーマット設定に従って再変換されます。これにより、すべてのリンクを最新の設定に合わせて更新できます。
+    description: 有効にすると、すでに変換済みの JW Library リンクが現在のフォーマット設定に従って再変換されます。これにより、すべてのリンクを最新の設定に合わせて更新できます。
   bookLength:
     name: リンクテキストの長さ
     description: リンクテキストの長さを選択してください
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: '{{language}}のオフライン聖書では、要求された節が見つからないか読み取れません。'
   offlineBibleLookupFailed: オフライン聖書の検索に失敗しました。
   onlineFallbackDisabled: オンラインフォールバックは無効です。
+migration:
+  title: "古い聖書リンクを更新"
+  description: "Markdown ノート内の古い聖書リンクを検索します。他のリンクは変更しません。"
+  scan: "保管庫を検索"
+  command: "保管庫内の古い聖書リンクを検索"
+  busy: "処理中…"
+  count: "リンク {{links}} 件・ノート {{notes}} 件"
+  open: "聖句を開く"
+  rewrite: "全て置換"
+  warning: "先にバックアップを作成してください。一覧の聖書リンクを jw.org の HTTPS リンクに置き換えます。全ての変更を一括で元に戻すことはできません。"
+  cancel: "キャンセル"
+  retry: "一部のノートまたは設定を処理できませんでした。再度検索してください。"
+  done: "古い聖書リンクはありません。"

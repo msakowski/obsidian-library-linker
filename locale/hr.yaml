@@ -15,7 +15,7 @@ settings:
     description: Kada je omogućeno, jezični parametar se ne dodaje na link. Linkovi se otvaraju na jeziku JW Library aplikacije
   reconvertExistingLinks:
     name: Ponovno pretvori postojeće linkove
-    description: Kada je omogućeno, već pretvoreni jwlibrary:// linkovi bit će ponovno pretvoreni prema trenutnim postavkama oblikovanja. To vam omogućuje ažuriranje svih linkova prema najnovijim postavkama.
+    description: Kada je omogućeno, već pretvoreni JW Library linkovi bit će ponovno pretvoreni prema trenutnim postavkama oblikovanja. To vam omogućuje ažuriranje svih linkova prema najnovijim postavkama.
   bookLength:
     name: Duljina teksta linka
     description: Odaberite duljinu teksta linka
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: Traženi retci nedostaju ili su nečitljivi u izvanmrežnoj Bibliji za {{language}}.
   offlineBibleLookupFailed: Pretraživanje izvanmrežne Biblije nije uspjelo.
   onlineFallbackDisabled: Mrežna zamjena je onemogućena.
+migration:
+  title: "Ažuriraj stare biblijske poveznice"
+  description: "Pronađi stare biblijske poveznice u Markdown bilješkama. Ostale se neće promijeniti."
+  scan: "Pretraži trezor"
+  command: "Pronađi stare biblijske poveznice u trezoru"
+  busy: "Obrada…"
+  count: "Poveznice: {{links}} · Bilješke: {{notes}}"
+  open: "Otvori redak"
+  rewrite: "Zamijeni sve"
+  warning: "Prvo napravi sigurnosnu kopiju. Navedene biblijske poveznice zamijenit će se HTTPS poveznicama na jw.org. Sve promjene nije moguće poništiti odjednom."
+  cancel: "Odustani"
+  retry: "Neke bilješke ili postavke nije bilo moguće obraditi. Ponovi pretragu."
+  done: "Nema više starih biblijskih poveznica."

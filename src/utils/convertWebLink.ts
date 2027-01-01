@@ -1,4 +1,4 @@
-import { chapterCounts } from '@/consts/chapterCounts';
+import { FINDER, normalizedBibleTarget } from '@/utils/finder';
 import { padBook, padChapter, padVerse } from '@/utils/padNumber';
 import type { ConversionType } from '@/utils/convertLinks';
 
@@ -24,7 +24,7 @@ export function convertWebLink(input: string, type: ConversionType): string | nu
   if (url.hostname === 'wol.jw.org') {
     const target = wolTarget(url);
     if (!target) return null;
-    url = new URL(`https://www.jw.org/finder?${target.toString()}`);
+    url = new URL(`${FINDER}${target.toString()}`);
   }
   if (url.pathname !== '/finder' || url.hash) return null;
 
@@ -41,7 +41,7 @@ export function convertWebLink(input: string, type: ConversionType): string | nu
   if (
     bible &&
     !docid &&
-    validBibleTarget(bible) &&
+    normalizedBibleTarget(bible) &&
     !url.searchParams.has('par') &&
     type !== 'publication'
   ) {
@@ -59,7 +59,7 @@ export function convertWebLink(input: string, type: ConversionType): string | nu
   if (language) params.set('wtlocale', language);
   const publication = url.searchParams.get('pub');
   if (publication) params.set('pub', publication);
-  return `jwlibrary:///finder?${params.toString()}`;
+  return `${FINDER}${params.toString()}`;
 }
 
 function wolTarget(url: URL): URLSearchParams | null {
@@ -84,19 +84,6 @@ function wolTarget(url: URL): URLSearchParams | null {
     wtlocale: bible[1].toUpperCase(),
     pub: bible[2],
   });
-}
-
-function validBibleTarget(value: string): boolean {
-  if (!/^\d{8}(?:-\d{8})?$/.test(value)) return false;
-  const codes = value.split('-');
-  for (const code of codes) {
-    const book = Number(code.slice(0, 2));
-    const chapter = Number(code.slice(2, 5));
-    if (!chapterCounts[book] || chapter < 1 || chapter > chapterCounts[book]) return false;
-  }
-  return (
-    codes.length === 1 || (codes[0].slice(0, 2) === codes[1].slice(0, 2) && codes[0] <= codes[1])
-  );
 }
 
 function validParagraph(value: string): boolean {

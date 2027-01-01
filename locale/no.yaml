@@ -15,7 +15,7 @@ settings:
     description: Når dette er aktivert, legges det ikke til noen språkparameter i lenken. Lenker åpnes på språket til JW Library
   reconvertExistingLinks:
     name: Konverter eksisterende lenker på nytt
-    description: Når dette er aktivert, konverteres allerede konverterte jwlibrary://-lenker på nytt i henhold til gjeldende formateringsinnstillinger. Dette gjør det mulig å oppdatere alle lenker slik at de samsvarer med dine nyeste preferanser.
+    description: Når dette er aktivert, konverteres allerede konverterte JW Library-lenker på nytt i henhold til gjeldende formateringsinnstillinger. Dette gjør det mulig å oppdatere alle lenker slik at de samsvarer med dine nyeste preferanser.
   bookLength:
     name: Lengde på lenketekst
     description: Velg lengde på lenketeksten
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: De forespurte versene mangler eller kan ikke leses i offline bibelen for {{language}}.
   offlineBibleLookupFailed: Offline bibeloppslag mislyktes.
   onlineFallbackDisabled: Nettbasert reserveløsning er deaktivert.
+migration:
+  title: "Oppdater gamle bibellenker"
+  description: "Finn gamle bibellenker i Markdown-notater. Andre lenker endres ikke."
+  scan: "Skann hvelvet"
+  command: "Skann hvelvet etter gamle bibellenker"
+  busy: "Arbeider…"
+  count: "Lenker: {{links}} · Notater: {{notes}}"
+  open: "Åpne skriftsted"
+  rewrite: "Erstatt alle"
+  warning: "Ta en sikkerhetskopi først. Bibellenkene i listen erstattes med HTTPS-lenker til jw.org. Du kan ikke angre alle endringene samtidig."
+  cancel: "Avbryt"
+  retry: "Noen notater eller innstillinger kunne ikke behandles. Skann på nytt."
+  done: "Ingen gamle bibellenker igjen."

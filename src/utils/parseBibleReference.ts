@@ -358,8 +358,6 @@ export function extractBibleReferenceFromMatch(
 }
 
 export const parseBibleReferenceFromUrl = (url: string): BibleReference => {
-  // Replace 'jwpub://' with 'jwlibrary://'
-  url = url.replace('jwpub://', 'jwlibrary://');
   // Extract the Bible reference parts
   const parts = url.split('/');
   const bibleRef = parts[parts.length - 1];

@@ -39,7 +39,7 @@ describe.each(['N', 'NDF'] as const)('Norwegian references in %s', (language): v
         {
           from: { line: 0, ch: 0 },
           to: { line: 0, ch: text.length },
-          text: `[${text}](jwlibrary:///finder?bible=${bibleId}&wtlocale=${language})`,
+          text: `[${text}](https://www.jw.org/finder?bible=${bibleId}&wtlocale=${language})`,
         },
       ]);
     });
@@ -67,7 +67,7 @@ describe.each(['IN', 'INI'] as const)('Indonesian references in %s', (language):
         {
           from: { line: 0, ch: 0 },
           to: { line: 0, ch: text.length },
-          text: `[${text}](jwlibrary:///finder?bible=${bibleId}&wtlocale=${language})`,
+          text: `[${text}](https://www.jw.org/finder?bible=${bibleId}&wtlocale=${language})`,
         },
       ]);
     });

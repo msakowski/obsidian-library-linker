@@ -1,3 +1,4 @@
+import { FINDER } from '@/utils/finder';
 export function convertPublicationReference(url: string): string {
   const parts = url.split('/');
   const pubRef = parts[3];
@@ -7,5 +8,5 @@ export function convertPublicationReference(url: string): string {
   const params = new URLSearchParams({ wtlocale: locale, docid: docId });
   if (paragraph) params.set('par', paragraph);
 
-  return `jwlibrary:///finder?${params.toString()}`;
+  return `${FINDER}${params.toString()}`;
 }

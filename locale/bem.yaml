@@ -15,7 +15,7 @@ settings:
     description: Nga cabikwa, ululimi tabwakubikwa muli linki. Linki yakeisula mu lulimi ulwaba mu JW Library
   reconvertExistingLinks:
     name: Pyangulula amalinki ayalipo
-    description: Nga cabikwa, amalinki ya jwlibrary:// ayalibembulwa kale yakapyangululwa ukulingana ne fyo wabika nomba. Ici cikalengo kuti wonse amalinki yacileelele ifyo waikatilako.
+    description: Nga cabikwa, amalinki ya JW Library ayalibembulwa kale yakapyangululwa ukulingana ne fyo wabika nomba. Ici cikalengo kuti wonse amalinki yacileelele ifyo waikatilako.
   bookLength:
     name: Ubutali bwa malembo ya linki
     description: Salapo ubutali bwa malembo ya linki
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: 'Ifikomo fyalombwa tafyabako nelyo te kufibelenga mu Baibolo wa kunse kwa intaneti uwa {{language}}.'
   offlineBibleLookupFailed: Ukufwaya muli Baibolo wa kunse kwa intaneti kwalifilwa.
   onlineFallbackDisabled: Ukufwaya pa intaneti kwaeshiwa.
+migration:
+  title: "Lungika amalinki ya kale aya mu Baibolo"
+  description: "Fwaya amalinki ya kale aya mu Baibolo mu manoti ya Markdown. Amalinki yambi tayakacinje."
+  scan: "Fwaya mu citente"
+  command: "Fwaya amalinki ya kale aya mu Baibolo mu citente"
+  busy: "Cilebomba…"
+  count: "Amalinki: {{links}} · Amanoti: {{notes}}"
+  open: "Isula ilembo"
+  rewrite: "Pilibula yonse"
+  warning: "Balilapo ukupanga kopi. Amalinki ya mu Baibolo ayali pa ndandanda yakapilibulwa ukuba amalinki ya HTTPS aya ku jw.org. Tekuti mubwekeshepo fyonse pa muku umo."
+  cancel: "Lekeni"
+  retry: "Amanoti yamo nangu amasetingi tayabombelwe. Fwayeni nakabili."
+  done: "Takuli amalinki ya kale aya mu Baibolo ayashala."

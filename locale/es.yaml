@@ -15,7 +15,7 @@ settings:
     description: Si está activado, no se añadirá ningún parámetro de idioma al enlace. Los enlaces se abrirán en el idioma correspondiente de JW Library
   reconvertExistingLinks:
     name: Reconvertir enlaces existentes
-    description: Si está activado, los enlaces jwlibrary:// ya convertidos se reconvertirán según la configuración de formato actual. Esto permite actualizar todos los enlaces para que coincidan con tus preferencias más recientes.
+    description: Si está activado, los enlaces JW Library ya convertidos se reconvertirán según la configuración de formato actual. Esto permite actualizar todos los enlaces para que coincidan con tus preferencias más recientes.
   bookLength:
     name: Longitud del texto del enlace
     description: Elige la longitud del texto del enlace
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: Los versículos solicitados faltan o no se pueden leer en la Biblia sin conexión para {{language}}.
   offlineBibleLookupFailed: La búsqueda en la Biblia sin conexión falló.
   onlineFallbackDisabled: La alternativa en línea está desactivada.
+migration:
+  title: "Actualizar enlaces bíblicos antiguos"
+  description: "Buscar enlaces bíblicos antiguos en las notas Markdown. Los demás enlaces no cambiarán."
+  scan: "Analizar bóveda"
+  command: "Buscar enlaces bíblicos antiguos en la bóveda"
+  busy: "Procesando…"
+  count: "Enlaces: {{links}} · Notas: {{notes}}"
+  open: "Abrir pasaje"
+  rewrite: "Reemplazar todos"
+  warning: "Haz una copia de seguridad primero. Los enlaces bíblicos de la lista se reemplazarán por enlaces HTTPS a jw.org. No se puede deshacer en toda la bóveda a la vez."
+  cancel: "Cancelar"
+  retry: "No se pudieron procesar algunas notas o ajustes. Vuelve a analizar."
+  done: "No quedan enlaces bíblicos antiguos."

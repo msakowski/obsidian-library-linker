@@ -15,7 +15,7 @@ settings:
     description: Ha be van kapcsolva, a hivatkozáshoz nem kerül nyelvi paraméter. A hivatkozások a JW Library nyelvén nyílnak meg
   reconvertExistingLinks:
     name: Meglévő hivatkozások újbóli átalakítása
-    description: Ha be van kapcsolva, a már átalakított jwlibrary:// hivatkozások a jelenlegi formázási beállítások szerint újra átalakulnak. Így az összes hivatkozás a legfrissebb beállításokhoz igazítható.
+    description: Ha be van kapcsolva, a már átalakított JW Library hivatkozások a jelenlegi formázási beállítások szerint újra átalakulnak. Így az összes hivatkozás a legfrissebb beállításokhoz igazítható.
   bookLength:
     name: Hivatkozásszöveg hossza
     description: Válaszd ki a hivatkozásszöveg hosszát
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: A kért versek hiányoznak vagy nem olvashatók az offline Bibliában ({{language}}).
   offlineBibleLookupFailed: Az offline Biblia keresése nem sikerült.
   onlineFallbackDisabled: Az online tartalék le van tiltva.
+migration:
+  title: "Régi bibliai hivatkozások frissítése"
+  description: "Régi bibliai hivatkozások keresése a Markdown-jegyzetekben. A többi hivatkozás nem változik."
+  scan: "Tároló átvizsgálása"
+  command: "Régi bibliai hivatkozások keresése a tárolóban"
+  busy: "Feldolgozás…"
+  count: "Hivatkozások: {{links}} · Jegyzetek: {{notes}}"
+  open: "Igehely megnyitása"
+  rewrite: "Összes cseréje"
+  warning: "Előbb készíts biztonsági másolatot. A listázott bibliai hivatkozások helyére a jw.org HTTPS-hivatkozásai kerülnek. A változtatások egyszerre nem vonhatók vissza."
+  cancel: "Mégse"
+  retry: "Néhány jegyzet vagy beállítás feldolgozása sikertelen. Próbáld újra."
+  done: "Nincs több régi bibliai hivatkozás."

@@ -15,7 +15,7 @@ settings:
     description: Indien ingeschakeld, worden geen taalparameters toegevoegd aan het einde van een link. Links worden geopend in de taal van de JW Library
   reconvertExistingLinks:
     name: Bestaande links opnieuw converteren
-    description: Indien ingeschakeld, worden reeds geconverteerde jwlibrary:// links opnieuw geconverteerd volgens de huidige opmaak-instellingen. Dit maakt het mogelijk om alle links bij te werken naar je nieuwste voorkeuren.
+    description: Indien ingeschakeld, worden reeds geconverteerde JW Library links opnieuw geconverteerd volgens de huidige opmaak-instellingen. Dit maakt het mogelijk om alle links bij te werken naar je nieuwste voorkeuren.
   bookLength:
     name: Linktekst-lengte
     description: Kies de lengte van de linktekst
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: De gevraagde verzen ontbreken of zijn onleesbaar in de offline Bijbel voor {{language}}.
   offlineBibleLookupFailed: Offline Bijbel-zoekopdracht mislukt.
   onlineFallbackDisabled: Online terugval is uitgeschakeld.
+migration:
+  title: "Oude Bijbellinks bijwerken"
+  description: "Zoek oude Bijbellinks in Markdown-notities. Andere links blijven ongewijzigd."
+  scan: "Kluis scannen"
+  command: "Kluis doorzoeken op oude Bijbellinks"
+  busy: "Bezig…"
+  count: "Links: {{links}} · Notities: {{notes}}"
+  open: "Bijbelgedeelte openen"
+  rewrite: "Alles vervangen"
+  warning: "Maak eerst een back-up. De getoonde Bijbellinks worden vervangen door HTTPS-links naar jw.org. Dit kan niet in één keer ongedaan worden gemaakt."
+  cancel: "Annuleren"
+  retry: "Sommige notities of instellingen konden niet worden verwerkt. Scan opnieuw."
+  done: "Geen oude Bijbellinks meer."

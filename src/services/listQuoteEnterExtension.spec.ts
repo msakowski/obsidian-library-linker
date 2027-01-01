@@ -6,7 +6,7 @@ import {
   createListQuoteEnterExtension,
 } from '@/services/listQuoteEnterExtension';
 
-const LINK = '[John 3:16](jwlibrary:///finder?bible=43003016&wtlocale=E)';
+const LINK = '[John 3:16](https://www.jw.org/finder?bible=43003016&wtlocale=E)';
 
 // Presses Enter with the cursor at the first `|` and returns the note, cursor shown as `|`.
 function enter(textWithCursor: string): string | null {

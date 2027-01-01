@@ -15,7 +15,7 @@ settings:
     description: Saat diaktifkan, parameter bahasa tidak akan ditambahkan ke dalam tautan. Tautan akan dibuka dalam bahasa JW Library
   reconvertExistingLinks:
     name: Konversi kembali tautan yang ada
-    description: Saat diaktifkan, tautan jwlibrary:// yang sudah terkonversi akan dikonversikan ulang sesuai dengan pengaturan format tautan anda sekarang. Ini memperbolehkan anda untuk memperbarui semua tautan yang ada agar sesuai dengan pengaturan terbaru anda.
+    description: Saat diaktifkan, tautan JW Library yang sudah terkonversi akan dikonversikan ulang sesuai dengan pengaturan format tautan anda sekarang. Ini memperbolehkan anda untuk memperbarui semua tautan yang ada agar sesuai dengan pengaturan terbaru anda.
   bookLength:
     name: Panjang teks tautan
     description: Pilih panjang text tautan
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: Ayat yang diminta tidak ada atau tidak dapat dibaca di Alkitab offline untuk {{language}}.
   offlineBibleLookupFailed: Pencarian Alkitab offline gagal.
   onlineFallbackDisabled: Cadangan online sedang dinonaktifkan.
+migration:
+  title: "Perbarui tautan Alkitab lama"
+  description: "Cari tautan Alkitab lama di catatan Markdown. Tautan lain tidak diubah."
+  scan: "Pindai brankas"
+  command: "Cari tautan Alkitab lama di brankas"
+  busy: "Memproses…"
+  count: "Tautan: {{links}} · Catatan: {{notes}}"
+  open: "Buka ayat"
+  rewrite: "Ganti semua"
+  warning: "Cadangkan brankas terlebih dahulu. Tautan Alkitab dalam daftar akan diganti dengan tautan HTTPS ke jw.org. Perubahan tidak dapat dibatalkan sekaligus."
+  cancel: "Batal"
+  retry: "Beberapa catatan atau pengaturan gagal diproses. Pindai lagi."
+  done: "Tidak ada lagi tautan Alkitab lama."

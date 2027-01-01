@@ -15,7 +15,7 @@ settings:
     description: Wenn aktiviert, werden am Ende eines Links keine Sprachparameter hinzugefügt. Links werden in der jeweiligen Sprache der JW Library geöffnet
   reconvertExistingLinks:
     name: Bestehende Links erneut konvertieren
-    description: Wenn aktiviert, werden bereits konvertierte jwlibrary:// Links gemäß den aktuellen Formatierungseinstellungen erneut konvertiert. Dies ermöglicht es, alle Links an die neuesten Einstellungen anzupassen.
+    description: Wenn aktiviert, werden bereits konvertierte JW Library Links gemäß den aktuellen Formatierungseinstellungen erneut konvertiert. Dies ermöglicht es, alle Links an die neuesten Einstellungen anzupassen.
   bookLength:
     name: Linktext-Länge
     description: Wähle die Länge des Linktextes
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: Die angeforderten Verse fehlen oder sind in der Offline-Bibel für {{language}} nicht lesbar.
   offlineBibleLookupFailed: Offline-Bibel-Suche fehlgeschlagen.
   onlineFallbackDisabled: Online-Rückfall ist deaktiviert.
+migration:
+  title: "Alte Bibellinks aktualisieren"
+  description: "Markdown-Notizen nach alten Bibellinks durchsuchen. Andere Links bleiben unverändert."
+  scan: "Tresor durchsuchen"
+  command: "Tresor nach alten Bibellinks durchsuchen"
+  busy: "In Arbeit…"
+  count: "Links: {{links}} · Notizen: {{notes}}"
+  open: "Bibelstelle öffnen"
+  rewrite: "Alle ersetzen"
+  warning: "Erstelle zuerst eine Sicherung deines Tresors. Die aufgeführten Bibellinks werden durch HTTPS-Links zu jw.org ersetzt. Das lässt sich nicht für den gesamten Tresor rückgängig machen."
+  cancel: "Abbrechen"
+  retry: "Einige Notizen oder Einstellungen konnten nicht verarbeitet werden. Bitte erneut suchen."
+  done: "Keine alten Bibellinks mehr vorhanden."

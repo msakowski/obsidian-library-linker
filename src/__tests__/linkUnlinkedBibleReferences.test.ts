@@ -45,20 +45,24 @@ describe('linkUnlinkedBibleReferences', () => {
     const changes = callbackArgs.changes;
 
     // First reference: Matt. 6:33
-    expect(changes[0].text).toBe('[Matt. 6:33](jwlibrary:///finder?bible=40006033&wtlocale=E)');
+    expect(changes[0].text).toBe(
+      '[Matt. 6:33](https://www.jw.org/finder?bible=40006033&wtlocale=E)',
+    );
 
     // Second reference: 2 Cor. 5:15
-    expect(changes[1].text).toBe('[2 Cor. 5:15](jwlibrary:///finder?bible=47005015&wtlocale=E)');
+    expect(changes[1].text).toBe(
+      '[2 Cor. 5:15](https://www.jw.org/finder?bible=47005015&wtlocale=E)',
+    );
 
     // Third reference: 2 Corinthians 6:1-3, 6-12
     expect(changes[2].text).toContain('2 Corinthians 6:1-3');
     expect(changes[2].text).toContain('6-12');
-    expect(changes[2].text).toContain('jwlibrary:///finder?bible=');
+    expect(changes[2].text).toContain('https://www.jw.org/finder?bible=');
   });
 
   test('should not link Bible references that are already links', () => {
     // Arrange
-    const textWithExistingLinks = `How can we respond appreciatively to Jehovah for having provided the ransom? By giving his work priority in our life. ([Matt. 6:33](jwlibrary:///finder?bible=40006033&wtlocale=E)) After all, Jesus died "so that those who live should live no longer for themselves, but for him who died for them and was raised up." (2 Cor. 5:15) We certainly do not want to miss the purpose of Jehovah's undeserved kindness.​—Read 2 Corinthians 6:1-3, 6-12.`;
+    const textWithExistingLinks = `How can we respond appreciatively to Jehovah for having provided the ransom? By giving his work priority in our life. ([Matt. 6:33](https://www.jw.org/finder?bible=40006033&wtlocale=E)) After all, Jesus died "so that those who live should live no longer for themselves, but for him who died for them and was raised up." (2 Cor. 5:15) We certainly do not want to miss the purpose of Jehovah's undeserved kindness.​—Read 2 Corinthians 6:1-3, 6-12.`;
 
     // Act
     linkUnlinkedBibleReferences(textWithExistingLinks, settings, callbackMock);
@@ -128,7 +132,7 @@ describe('linkUnlinkedBibleReferences', () => {
       expect(callbackArgs.error).toBeUndefined();
       expect(callbackArgs.changes.length).toBe(1);
       expect(callbackArgs.changes[0].text).toBe(
-        '[John 3:16](jwlibrary:///finder?bible=43003016&wtlocale=E)',
+        '[John 3:16](https://www.jw.org/finder?bible=43003016&wtlocale=E)',
       );
     });
   });
@@ -146,7 +150,7 @@ describe('linkUnlinkedBibleReferences', () => {
     const callbackArgs = callbackMock.mock.calls[0][0];
     expect(callbackArgs.error).toBeUndefined();
     expect(callbackArgs.changes.length).toBe(1);
-    expect(callbackArgs.changes[0].text).toContain('jwlibrary:///finder?bible=');
+    expect(callbackArgs.changes[0].text).toContain('https://www.jw.org/finder?bible=');
   });
 
   test('should find and create links for Korean digit-suffixed references', () => {
@@ -162,7 +166,7 @@ describe('linkUnlinkedBibleReferences', () => {
     const callbackArgs = callbackMock.mock.calls[0][0];
     expect(callbackArgs.error).toBeUndefined();
     expect(callbackArgs.changes.length).toBe(1);
-    expect(callbackArgs.changes[0].text).toContain('jwlibrary:///finder?bible=');
+    expect(callbackArgs.changes[0].text).toContain('https://www.jw.org/finder?bible=');
   });
 
   test('should find and create links for Vietnamese hyphenated references', () => {
@@ -203,8 +207,8 @@ describe('linkUnlinkedBibleReferences', () => {
     const callbackArgs = callbackMock.mock.calls[0][0];
     expect(callbackArgs.error).toBeUndefined();
     expect(callbackArgs.changes.length).toBe(2);
-    expect(callbackArgs.changes[0].text).toContain('jwlibrary:///finder?bible=65001003');
-    expect(callbackArgs.changes[1].text).toContain('jwlibrary:///finder?bible=57001005');
+    expect(callbackArgs.changes[0].text).toContain('https://www.jw.org/finder?bible=65001003');
+    expect(callbackArgs.changes[1].text).toContain('https://www.jw.org/finder?bible=57001005');
   });
 
   test('should find and link single-chapter books without colon (German)', () => {
@@ -220,8 +224,8 @@ describe('linkUnlinkedBibleReferences', () => {
     const callbackArgs = callbackMock.mock.calls[0][0];
     expect(callbackArgs.error).toBeUndefined();
     expect(callbackArgs.changes.length).toBe(2);
-    expect(callbackArgs.changes[0].text).toContain('jwlibrary:///finder?bible=65001003');
-    expect(callbackArgs.changes[1].text).toContain('jwlibrary:///finder?bible=64001014');
+    expect(callbackArgs.changes[0].text).toContain('https://www.jw.org/finder?bible=65001003');
+    expect(callbackArgs.changes[1].text).toContain('https://www.jw.org/finder?bible=64001014');
   });
 
   test('should preserve spaces around Bible references when converting to links', () => {
@@ -248,7 +252,7 @@ describe('linkUnlinkedBibleReferences', () => {
     expect(change.to.ch).toBe(26); // Position before " and some text after"
 
     // The replacement text should be the markdown link
-    expect(change.text).toBe('[John 3:16](jwlibrary:///finder?bible=43003016&wtlocale=E)');
+    expect(change.text).toBe('[John 3:16](https://www.jw.org/finder?bible=43003016&wtlocale=E)');
 
     // Verify the final text would preserve spaces by reconstructing what the result would be
     const originalLine = textWithSpaces;
@@ -257,7 +261,7 @@ describe('linkUnlinkedBibleReferences', () => {
     const resultText = beforeReference + change.text + afterReference;
 
     expect(resultText).toBe(
-      'Some text before [John 3:16](jwlibrary:///finder?bible=43003016&wtlocale=E) and some text after.',
+      'Some text before [John 3:16](https://www.jw.org/finder?bible=43003016&wtlocale=E) and some text after.',
     );
   });
 });

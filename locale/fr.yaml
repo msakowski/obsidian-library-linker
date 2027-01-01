@@ -15,7 +15,7 @@ settings:
     description: Lorsque activé, aucun paramètre de langue n'est ajouté au lien. Les liens s'ouvriront dans la langue de JW Library
   reconvertExistingLinks:
     name: Reconvertir les liens existants
-    description: Lorsque activé, les liens jwlibrary:// déjà convertis seront reconvertis selon les paramètres de formatage actuels. Cela vous permet de mettre à jour tous les liens pour correspondre à vos dernières préférences.
+    description: Lorsque activé, les liens JW Library déjà convertis seront reconvertis selon les paramètres de formatage actuels. Cela vous permet de mettre à jour tous les liens pour correspondre à vos dernières préférences.
   bookLength:
     name: Longueur du texte du lien
     description: Choisissez la longueur du texte du lien
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: Les versets demandés sont manquants ou illisibles dans la Bible hors ligne pour {{language}}.
   offlineBibleLookupFailed: La recherche dans la Bible hors ligne a échoué.
   onlineFallbackDisabled: Le recours en ligne est désactivé.
+migration:
+  title: "Mettre à jour les anciens liens bibliques"
+  description: "Rechercher les anciens liens bibliques dans les notes Markdown. Les autres liens restent inchangés."
+  scan: "Analyser le coffre"
+  command: "Rechercher les anciens liens bibliques dans le coffre"
+  busy: "Traitement…"
+  count: "Liens : {{links}} · Notes : {{notes}}"
+  open: "Ouvrir le passage"
+  rewrite: "Tout remplacer"
+  warning: "Sauvegardez votre coffre au préalable. Les liens bibliques de la liste seront remplacés par des liens HTTPS vers jw.org. L’annulation globale est impossible."
+  cancel: "Annuler"
+  retry: "Certaines notes ou préférences n’ont pas pu être traitées. Relancez l’analyse."
+  done: "Il ne reste aucun ancien lien biblique."

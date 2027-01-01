@@ -20,7 +20,7 @@ describe('convertBibleTextToMarkdownLink', () => {
             bookLength: 'long',
           }),
         ),
-      ).toBe('[John 3:16](jwlibrary:///finder?bible=43003016&wtlocale=E)');
+      ).toBe('[John 3:16](https://www.jw.org/finder?bible=43003016&wtlocale=E)');
       expect(
         convertBibleTextToMarkdownLink(
           {
@@ -33,7 +33,7 @@ describe('convertBibleTextToMarkdownLink', () => {
             language: 'X',
           }),
         ),
-      ).toBe('[Psalm 23:1](jwlibrary:///finder?bible=19023001&wtlocale=X)');
+      ).toBe('[Psalm 23:1](https://www.jw.org/finder?bible=19023001&wtlocale=X)');
       expect(
         convertBibleTextToMarkdownLink(
           {
@@ -47,7 +47,7 @@ describe('convertBibleTextToMarkdownLink', () => {
             noLanguageParameter: true,
           }),
         ),
-      ).toBe('[Psalm 23:1](jwlibrary:///finder?bible=19023001)');
+      ).toBe('[Psalm 23:1](https://www.jw.org/finder?bible=19023001)');
     });
 
     test('converts verse range to markdown link', () => {
@@ -63,7 +63,7 @@ describe('convertBibleTextToMarkdownLink', () => {
             language: 'X',
           }),
         ),
-      ).toBe('[Psalm 23:1-3](jwlibrary:///finder?bible=19023001-19023003&wtlocale=X)');
+      ).toBe('[Psalm 23:1-3](https://www.jw.org/finder?bible=19023001-19023003&wtlocale=X)');
       expect(
         convertBibleTextToMarkdownLink(
           {
@@ -76,7 +76,7 @@ describe('convertBibleTextToMarkdownLink', () => {
             language: 'X',
           }),
         ),
-      ).toBe('[Offenbarung 21:3-4](jwlibrary:///finder?bible=66021003-66021004&wtlocale=X)');
+      ).toBe('[Offenbarung 21:3-4](https://www.jw.org/finder?bible=66021003-66021004&wtlocale=X)');
     });
 
     test('converts complex verse reference to multiple markdown links', () => {
@@ -97,10 +97,10 @@ describe('convertBibleTextToMarkdownLink', () => {
           }),
         ),
       ).toBe(
-        '[John 1:1-2](jwlibrary:///finder?bible=43001001-43001002&wtlocale=E),' +
-          '[4](jwlibrary:///finder?bible=43001004&wtlocale=E),' +
-          '[6-8](jwlibrary:///finder?bible=43001006-43001008&wtlocale=E),' +
-          '[12-14](jwlibrary:///finder?bible=43001012-43001014&wtlocale=E)',
+        '[John 1:1-2](https://www.jw.org/finder?bible=43001001-43001002&wtlocale=E),' +
+          '[4](https://www.jw.org/finder?bible=43001004&wtlocale=E),' +
+          '[6-8](https://www.jw.org/finder?bible=43001006-43001008&wtlocale=E),' +
+          '[12-14](https://www.jw.org/finder?bible=43001012-43001014&wtlocale=E)',
       );
       expect(
         convertBibleTextToMarkdownLink(
@@ -119,9 +119,9 @@ describe('convertBibleTextToMarkdownLink', () => {
           }),
         ),
       ).toBe(
-        '[1. Mose 3:1-5](jwlibrary:///finder?bible=01003001-01003005&wtlocale=X),' +
-          '[7](jwlibrary:///finder?bible=01003007&wtlocale=X),' +
-          '[9](jwlibrary:///finder?bible=01003009&wtlocale=X)',
+        '[1. Mose 3:1-5](https://www.jw.org/finder?bible=01003001-01003005&wtlocale=X),' +
+          '[7](https://www.jw.org/finder?bible=01003007&wtlocale=X),' +
+          '[9](https://www.jw.org/finder?bible=01003009&wtlocale=X)',
       );
     });
   });
@@ -137,7 +137,7 @@ describe('convertBibleTextToMarkdownLink', () => {
           },
           createSettings(),
         ),
-      ).toBe('[Joh 3:16](jwlibrary:///finder?bible=43003016&wtlocale=E)');
+      ).toBe('[Joh 3:16](https://www.jw.org/finder?bible=43003016&wtlocale=E)');
       expect(
         convertBibleTextToMarkdownLink(
           {
@@ -149,7 +149,7 @@ describe('convertBibleTextToMarkdownLink', () => {
             language: 'X',
           }),
         ),
-      ).toBe('[Ps 23:1](jwlibrary:///finder?bible=19023001&wtlocale=X)');
+      ).toBe('[Ps 23:1](https://www.jw.org/finder?bible=19023001&wtlocale=X)');
     });
 
     test('converts verse range to markdown link', () => {
@@ -164,7 +164,7 @@ describe('convertBibleTextToMarkdownLink', () => {
             language: 'X',
           }),
         ),
-      ).toBe('[Ps 23:1-3](jwlibrary:///finder?bible=19023001-19023003&wtlocale=X)');
+      ).toBe('[Ps 23:1-3](https://www.jw.org/finder?bible=19023001-19023003&wtlocale=X)');
       expect(
         convertBibleTextToMarkdownLink(
           {
@@ -176,7 +176,7 @@ describe('convertBibleTextToMarkdownLink', () => {
             language: 'X',
           }),
         ),
-      ).toBe('[Off 21:3-4](jwlibrary:///finder?bible=66021003-66021004&wtlocale=X)');
+      ).toBe('[Off 21:3-4](https://www.jw.org/finder?bible=66021003-66021004&wtlocale=X)');
     });
 
     test('converts complex verse reference to multiple markdown links', () => {
@@ -195,10 +195,10 @@ describe('convertBibleTextToMarkdownLink', () => {
           createSettings(),
         ),
       ).toBe(
-        '[Joh 1:1-2](jwlibrary:///finder?bible=43001001-43001002&wtlocale=E),' +
-          '[4](jwlibrary:///finder?bible=43001004&wtlocale=E),' +
-          '[6-8](jwlibrary:///finder?bible=43001006-43001008&wtlocale=E),' +
-          '[12-14](jwlibrary:///finder?bible=43001012-43001014&wtlocale=E)',
+        '[Joh 1:1-2](https://www.jw.org/finder?bible=43001001-43001002&wtlocale=E),' +
+          '[4](https://www.jw.org/finder?bible=43001004&wtlocale=E),' +
+          '[6-8](https://www.jw.org/finder?bible=43001006-43001008&wtlocale=E),' +
+          '[12-14](https://www.jw.org/finder?bible=43001012-43001014&wtlocale=E)',
       );
       expect(
         convertBibleTextToMarkdownLink(
@@ -216,9 +216,9 @@ describe('convertBibleTextToMarkdownLink', () => {
           }),
         ),
       ).toBe(
-        '[1Mo 3:1-5](jwlibrary:///finder?bible=01003001-01003005&wtlocale=X),' +
-          '[7](jwlibrary:///finder?bible=01003007&wtlocale=X),' +
-          '[9](jwlibrary:///finder?bible=01003009&wtlocale=X)',
+        '[1Mo 3:1-5](https://www.jw.org/finder?bible=01003001-01003005&wtlocale=X),' +
+          '[7](https://www.jw.org/finder?bible=01003007&wtlocale=X),' +
+          '[9](https://www.jw.org/finder?bible=01003009&wtlocale=X)',
       );
     });
   });
@@ -247,9 +247,9 @@ describe('convertBibleTextToMarkdownLink', () => {
           }),
         ),
       ).toBe(
-        '([Psalm 119:1](jwlibrary:///finder?bible=19119001&wtlocale=X),' +
-          '[5-8](jwlibrary:///finder?bible=19119005-19119008&wtlocale=X),' +
-          '[50](jwlibrary:///finder?bible=19119050&wtlocale=X))',
+        '([Psalm 119:1](https://www.jw.org/finder?bible=19119001&wtlocale=X),' +
+          '[5-8](https://www.jw.org/finder?bible=19119005-19119008&wtlocale=X),' +
+          '[50](https://www.jw.org/finder?bible=19119050&wtlocale=X))',
       );
     });
 
@@ -276,9 +276,9 @@ describe('convertBibleTextToMarkdownLink', () => {
           }),
         ),
       ).toBe(
-        '[📖 Psalm 119:1](jwlibrary:///finder?bible=19119001&wtlocale=X),' +
-          '[5-8](jwlibrary:///finder?bible=19119005-19119008&wtlocale=X),' +
-          '[50 ✓](jwlibrary:///finder?bible=19119050&wtlocale=X)',
+        '[📖 Psalm 119:1](https://www.jw.org/finder?bible=19119001&wtlocale=X),' +
+          '[5-8](https://www.jw.org/finder?bible=19119005-19119008&wtlocale=X),' +
+          '[50 ✓](https://www.jw.org/finder?bible=19119050&wtlocale=X)',
       );
     });
 
@@ -306,9 +306,9 @@ describe('convertBibleTextToMarkdownLink', () => {
           'Psalm 119:1,5-8,50',
         ),
       ).toBe(
-        '[Psalm 119:1](jwlibrary:///finder?bible=19119001&wtlocale=X),' +
-          '[5-8](jwlibrary:///finder?bible=19119005-19119008&wtlocale=X),' +
-          '[50](jwlibrary:///finder?bible=19119050&wtlocale=X)',
+        '[Psalm 119:1](https://www.jw.org/finder?bible=19119001&wtlocale=X),' +
+          '[5-8](https://www.jw.org/finder?bible=19119005-19119008&wtlocale=X),' +
+          '[50](https://www.jw.org/finder?bible=19119050&wtlocale=X)',
       );
     });
   });

@@ -15,7 +15,7 @@ settings:
     description: Kun tämä on käytössä, linkkiin ei lisätä kieliparametria. Linkit avautuvat JW-kirjaston kielellä
   reconvertExistingLinks:
     name: Muunna olemassa olevat linkit uudelleen
-    description: Kun tämä on käytössä, jo muunnetut jwlibrary:// linkit muunnetaan uudelleen nykyisten muotoiluasetusten mukaan. Tämä mahdollistaa kaikkien linkkien päivittämisen vastaamaan uusimpia asetuksia.
+    description: Kun tämä on käytössä, jo muunnetut JW Library linkit muunnetaan uudelleen nykyisten muotoiluasetusten mukaan. Tämä mahdollistaa kaikkien linkkien päivittämisen vastaamaan uusimpia asetuksia.
   bookLength:
     name: Linkin tekstin pituus
     description: Valitse linkin tekstin pituus
@@ -137,3 +137,16 @@ errors:
   offlineBibleVerseMissing: Pyydetyt jakeet puuttuvat tai ovat lukukelvottomia offline-Raamatussa kielelle {{language}}.
   offlineBibleLookupFailed: Offline-Raamatun haku epäonnistui.
   onlineFallbackDisabled: Online-vaihtoehto on poistettu käytöstä.
+migration:
+  title: "Päivitä vanhat raamatunlinkit"
+  description: "Etsi vanhoja raamatunlinkkejä Markdown-muistiinpanoista. Muut linkit säilyvät ennallaan."
+  scan: "Tarkista holvi"
+  command: "Etsi holvista vanhoja raamatunlinkkejä"
+  busy: "Käsitellään…"
+  count: "Linkkejä: {{links}} · Muistiinpanoja: {{notes}}"
+  open: "Avaa raamatunkohta"
+  rewrite: "Korvaa kaikki"
+  warning: "Varmuuskopioi holvi ensin. Luetellut raamatunlinkit korvataan jw.org-sivuston HTTPS-linkeillä. Kaikkia muutoksia ei voi kumota kerralla."
+  cancel: "Peruuta"
+  retry: "Joitakin muistiinpanoja tai asetuksia ei voitu käsitellä. Tarkista uudelleen."
+  done: "Vanhoja raamatunlinkkejä ei ole jäljellä."

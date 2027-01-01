@@ -9,7 +9,7 @@ import { initializeTestBibleBooks } from '../__tests__/__helpers__/initializeBib
 const LINK = '[John 3:16](jwlibrary:///finder?bible=43003016&wtlocale=E)';
 const QUOTE = 'For God loved the world so much.';
 // The quote repeats the link in the format of the settings
-const QUOTED_LINK = LINK.replace('[John', '[Joh');
+const QUOTED_LINK = LINK.replace('jwlibrary:///', 'https://www.jw.org/').replace('[John', '[Joh');
 
 beforeAll(() => {
   initializeTestBibleBooks();
