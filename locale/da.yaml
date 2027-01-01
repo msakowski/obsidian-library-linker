@@ -9,7 +9,7 @@ settings:
     name: Behold linktekst
     description: Når den er aktiveret, beholdes den nuværende linktekst ved konvertering af bibeltekst
     keepCurrentStructure: Behold nuværende struktur
-    usePluginSettings: Brug pluginindstillinger
+    usePluginSettings: Brug indstillinger for plugin
   noLanguageParameter:
     name: Opret links uden sprogangivelse
     description: Når den er aktiveret, tilføjes der ingen sprogparameter til linket. Links åbnes i JW Librarys sprog
@@ -62,8 +62,8 @@ settings:
       name: Skabelonforvalg
       short: Link + citat
       plain: Link i citat
-      foldable: Sammenklappeligt callout
-      expanded: Udvidet callout
+      foldable: Sammenklappeligt Callout
+      expanded: Udvidet Callout
     template:
       name: Citatskabelon
       description: 'Tilpas citatformatet med variablerne: {bibleRef}, {bibleRefLinked}, {quote}'
@@ -74,7 +74,7 @@ settings:
     description: Importér en bibel-EPUB én gang og brug lokale kapiteldata til offline-citater.
     allowOnlineFallback:
       name: Tillad online reserve
-      description: Hvis offline-data mangler, må pluginet forsøge den online citeringskilde.
+      description: Hvis der mangler offlinedata, kan dette plugin hente citater online.
     installedList:
       name: Installerede offline-bibler
       description: Der kan installeres én offline-bibel pr. sprog. Sproget registreres ud fra EPUB-metadata.
@@ -133,20 +133,20 @@ errors:
   invalidVerseFormat: Ugyldigt versformat
   invalidReferenceFormat: Ugyldigt henvisningsformat
   unsupportedLanguage: Ikke understøttet sprog
-  offlineBibleNotInstalled: Der er ikke installeret nogen offline-bibel for {{language}}. Importér en bibel-EPUB i indstillingerne for at aktivere offline-citater.
+  offlineBibleNotInstalled: Der er ikke installeret nogen offline-bibel for {{language}}. Importér en bibel-EPUB under Settings for at aktivere offline-citater.
   offlineBibleVerseMissing: De ønskede vers mangler eller kan ikke læses i offline-bibelen for {{language}}.
   offlineBibleLookupFailed: Offline-opslag i bibelen mislykkedes.
   onlineFallbackDisabled: Online reserve er deaktiveret.
 migration:
   title: "Opdater gamle bibellinks"
   description: "Find gamle bibellinks i Markdown-noter. Andre links ændres ikke."
-  scan: "Scan boks"
-  command: "Scan boksen for gamle bibellinks"
+  scan: "Scan Vault"
+  command: "Scan Vault for gamle bibellinks"
   busy: "Arbejder…"
   count: "Links: {{links}} · Noter: {{notes}}"
   open: "Åbn skriftsted"
   rewrite: "Erstat alle"
-  warning: "Tag først en sikkerhedskopi. De viste bibellinks erstattes med HTTPS-links til jw.org. Du kan ikke fortryde alle ændringer på én gang."
+  warning: "Tag først en sikkerhedskopi af din Vault. De viste bibellinks erstattes med HTTPS-links til jw.org. Du kan ikke fortryde alle ændringer på én gang."
   cancel: "Annuller"
   retry: "Nogle noter eller indstillinger kunne ikke behandles. Scan igen."
   done: "Ingen gamle bibellinks tilbage."

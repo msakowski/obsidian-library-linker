@@ -9,7 +9,7 @@ settings:
     name: Išlaikyti nuorodos tekstą
     description: Įjungus, konvertuojant Biblijos tekstą bus išlaikytas dabartinis nuorodos tekstas
     keepCurrentStructure: Išlaikyti dabartinę struktūrą
-    usePluginSettings: Naudoti papildinio nustatymus
+    usePluginSettings: Naudoti „plugin“ nuostatas
   noLanguageParameter:
     name: Kurti nuorodas be kalbos
     description: Įjungus, prie nuorodos nepridedamas kalbos parametras. Nuorodos atsidarys JW Library nustatyta kalba
@@ -62,8 +62,8 @@ settings:
       name: Šablonai
       short: Nuoroda + citata
       plain: Nuoroda citatoje
-      foldable: Suskleidžiamas paaiškinimo blokas (callout)
-      expanded: Išskleistas paaiškinimo blokas (callout)
+      foldable: Suskleidžiamas Callout
+      expanded: Išskleistas Callout
     template:
       name: Citatos šablonas
       description: 'Pritaikykite citatos formatą naudodami kintamuosius: {bibleRef}, {bibleRefLinked}, {quote}'
@@ -74,7 +74,7 @@ settings:
     description: Vieną kartą importuokite Biblijos EPUB failą ir naudokite vietinius skyrių duomenis citatoms be interneto.
     allowOnlineFallback:
       name: Leisti atsarginį gavimą internetu
-      description: Jei vietinių duomenų nėra, leisti papildiniui bandyti gauti citatą internetu.
+      description: Jei vietinių duomenų nėra, „plugin“ gali ieškoti citatos internete.
     installedList:
       name: Įdiegtos Biblijos be interneto
       description: Kiekvienai kalbai galima įdiegti vieną Bibliją. Kalba nustatoma pagal EPUB metaduomenis.
@@ -133,20 +133,20 @@ errors:
   invalidVerseFormat: Neteisingas eilutės formatas
   invalidReferenceFormat: Neteisingas nuorodos formatas
   unsupportedLanguage: Nepalaikoma kalba
-  offlineBibleNotInstalled: 'Biblija be interneto kalbai {{language}} neįdiegta. Kad galėtumėte naudoti citatas be interneto, nustatymuose importuokite Biblijos EPUB failą.'
+  offlineBibleNotInstalled: 'Biblija be interneto kalbai {{language}} neįdiegta. Kad galėtumėte naudoti citatas be interneto, skiltyje „Settings“ importuokite Biblijos EPUB failą.'
   offlineBibleVerseMissing: 'Prašomų eilučių Biblijoje be interneto ({{language}}) nėra arba jų nepavyksta perskaityti.'
   offlineBibleLookupFailed: Nepavyko rasti teksto Biblijoje be interneto.
   onlineFallbackDisabled: Atsarginis gavimas internetu išjungtas.
 migration:
   title: "Atnaujinti senas Biblijos nuorodas"
   description: "Ieškoti senų Biblijos nuorodų „Markdown“ užrašuose. Kitos nuorodos nesikeis."
-  scan: "Tikrinti saugyklą"
-  command: "Ieškoti senų Biblijos nuorodų saugykloje"
+  scan: "Tikrinti Vault"
+  command: "Ieškoti senų Biblijos nuorodų „Vault“"
   busy: "Tikrinama…"
   count: "Nuorodos: {{links}} · Užrašai: {{notes}}"
   open: "Atverti ištrauką"
   rewrite: "Pakeisti visas"
-  warning: "Pirmiausia sukurkite atsarginę kopiją. Nurodytos Biblijos nuorodos bus pakeistos HTTPS nuorodomis į jw.org. Visų pakeitimų kartu atšaukti negalima."
+  warning: "Pirmiausia sukurkite atsarginę „Vault“ kopiją. Nurodytos Biblijos nuorodos bus pakeistos HTTPS nuorodomis į jw.org. Visų pakeitimų kartu atšaukti negalima."
   cancel: "Atšaukti"
   retry: "Nepavyko apdoroti kai kurių užrašų ar nuostatų. Tikrinkite dar kartą."
   done: "Senų Biblijos nuorodų nebeliko."

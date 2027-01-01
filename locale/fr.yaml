@@ -74,7 +74,7 @@ settings:
     description: Import a Bible EPUB once and use local chapter data for offline citation lookup.
     allowOnlineFallback:
       name: Allow online fallback
-      description: If offline data is missing, allow the plugin to try the online citation provider.
+      description: Si les données hors ligne manquent, autoriser le plugin à rechercher la citation en ligne.
     installedList:
       name: Bibles hors ligne installées
       description: Une Bible hors ligne peut être installée par langue. La langue est détectée à partir des métadonnées EPUB.
@@ -133,20 +133,20 @@ errors:
   invalidVerseFormat: Format de verset invalide
   invalidReferenceFormat: Format de référence invalide
   unsupportedLanguage: Langue non prise en charge
-  offlineBibleNotInstalled: Aucune Bible hors ligne n'est installée pour {{language}}. Importez un EPUB de la Bible dans les paramètres pour activer les citations hors ligne.
+  offlineBibleNotInstalled: Aucune Bible hors ligne n'est installée pour {{language}}. Importez un EPUB de la Bible dans Settings pour activer les citations hors ligne.
   offlineBibleVerseMissing: Les versets demandés sont manquants ou illisibles dans la Bible hors ligne pour {{language}}.
   offlineBibleLookupFailed: La recherche dans la Bible hors ligne a échoué.
   onlineFallbackDisabled: Le recours en ligne est désactivé.
 migration:
   title: "Mettre à jour les anciens liens bibliques"
   description: "Rechercher les anciens liens bibliques dans les notes Markdown. Les autres liens restent inchangés."
-  scan: "Analyser le coffre"
-  command: "Rechercher les anciens liens bibliques dans le coffre"
+  scan: "Analyser le Vault"
+  command: "Rechercher les anciens liens bibliques dans le Vault"
   busy: "Traitement…"
   count: "Liens : {{links}} · Notes : {{notes}}"
   open: "Ouvrir le passage"
   rewrite: "Tout remplacer"
-  warning: "Sauvegardez votre coffre au préalable. Les liens bibliques de la liste seront remplacés par des liens HTTPS vers jw.org. L’annulation globale est impossible."
+  warning: "Sauvegardez d’abord votre Vault. Les liens bibliques de la liste seront remplacés par des liens HTTPS vers jw.org. L’annulation globale est impossible."
   cancel: "Annuler"
   retry: "Certaines notes ou préférences n’ont pas pu être traitées. Relancez l’analyse."
   done: "Il ne reste aucun ancien lien biblique."

@@ -133,20 +133,20 @@ errors:
   invalidVerseFormat: Formato del versetto non valido
   invalidReferenceFormat: Formato del riferimento non valido
   unsupportedLanguage: Lingua non supportata
-  offlineBibleNotInstalled: Nessuna Bibbia offline è installata per {{language}}. Importa un EPUB della Bibbia nelle impostazioni per abilitare le citazioni offline.
+  offlineBibleNotInstalled: Nessuna Bibbia offline è installata per {{language}}. Importa un EPUB della Bibbia in Settings per abilitare le citazioni offline.
   offlineBibleVerseMissing: I versetti richiesti sono mancanti o illeggibili nella Bibbia offline per {{language}}.
   offlineBibleLookupFailed: Ricerca nella Bibbia offline non riuscita.
   onlineFallbackDisabled: Il fallback online è disabilitato.
 migration:
   title: "Aggiorna i vecchi link biblici"
   description: "Cerca i vecchi link biblici nelle note Markdown. Gli altri link resteranno invariati."
-  scan: "Scansiona il vault"
-  command: "Cerca i vecchi link biblici nel vault"
+  scan: "Scansiona il Vault"
+  command: "Cerca i vecchi link biblici nel Vault"
   busy: "Elaborazione…"
   count: "Link: {{links}} · Note: {{notes}}"
   open: "Apri passo"
   rewrite: "Sostituisci tutti"
-  warning: "Prima fai un backup del vault. I link biblici elencati saranno sostituiti con link HTTPS a jw.org. Non è possibile annullare tutto in una volta."
+  warning: "Prima fai un backup del Vault. I link biblici elencati saranno sostituiti con link HTTPS a jw.org. Non è possibile annullare tutto in una volta."
   cancel: "Annulla"
   retry: "Impossibile elaborare alcune note o impostazioni. Ripeti la scansione."
   done: "Non restano vecchi link biblici."

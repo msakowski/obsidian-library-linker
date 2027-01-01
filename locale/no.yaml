@@ -62,8 +62,8 @@ settings:
       name: Malforvalg
       short: Lenke + sitat
       plain: Lenke i sitat
-      foldable: Sammenleggbar callout
-      expanded: Utvidet callout
+      foldable: Sammenleggbar Callout
+      expanded: Utvidet Callout
     template:
       name: Sitatmal
       description: 'Tilpass sitatformatet med variablene: {bibleRef}, {bibleRefLinked}, {quote}'
@@ -74,7 +74,7 @@ settings:
     description: Importer en bibel-EPUB én gang, og bruk lokale kapitteldata for offline sitatoppslag.
     allowOnlineFallback:
       name: Tillat online reserveløsning
-      description: Hvis offline data mangler, tillat at pluginet forsøker den nettbaserte sitatkilden.
+      description: Hvis frakoblede data mangler, kan dette plugin hente sitatet på nettet.
     installedList:
       name: Installerte offline bibler
       description: Én offline bibel kan installeres per språk. Språket registreres ut fra EPUB-metadataene.
@@ -133,20 +133,20 @@ errors:
   invalidVerseFormat: Ugyldig versformat
   invalidReferenceFormat: Ugyldig henvisningsformat
   unsupportedLanguage: Språket støttes ikke
-  offlineBibleNotInstalled: Ingen offline bibel er installert for {{language}}. Importer en bibel-EPUB i innstillingene for å aktivere offline sitater.
+  offlineBibleNotInstalled: Ingen offline bibel er installert for {{language}}. Importer en bibel-EPUB under Settings for å aktivere offline sitater.
   offlineBibleVerseMissing: De forespurte versene mangler eller kan ikke leses i offline bibelen for {{language}}.
   offlineBibleLookupFailed: Offline bibeloppslag mislyktes.
   onlineFallbackDisabled: Nettbasert reserveløsning er deaktivert.
 migration:
   title: "Oppdater gamle bibellenker"
   description: "Finn gamle bibellenker i Markdown-notater. Andre lenker endres ikke."
-  scan: "Skann hvelvet"
-  command: "Skann hvelvet etter gamle bibellenker"
+  scan: "Skann Vault"
+  command: "Skann Vault etter gamle bibellenker"
   busy: "Arbeider…"
   count: "Lenker: {{links}} · Notater: {{notes}}"
   open: "Åpne skriftsted"
   rewrite: "Erstatt alle"
-  warning: "Ta en sikkerhetskopi først. Bibellenkene i listen erstattes med HTTPS-lenker til jw.org. Du kan ikke angre alle endringene samtidig."
+  warning: "Ta en sikkerhetskopi av Vault først. Bibellenkene i listen erstattes med HTTPS-lenker til jw.org. Du kan ikke angre alle endringene samtidig."
   cancel: "Avbryt"
   retry: "Noen notater eller innstillinger kunne ikke behandles. Skann på nytt."
   done: "Ingen gamle bibellenker igjen."

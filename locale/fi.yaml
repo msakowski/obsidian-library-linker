@@ -12,10 +12,10 @@ settings:
     usePluginSettings: Käytä plugin-asetuksia
   noLanguageParameter:
     name: Luo linkit kielestä riippumattomiksi
-    description: Kun tämä on käytössä, linkkiin ei lisätä kieliparametria. Linkit avautuvat JW-kirjaston kielellä
+    description: Kun tämä on käytössä, linkkiin ei lisätä kieliparametria. Linkit avautuvat JW Library -sovelluksen kielellä
   reconvertExistingLinks:
     name: Muunna olemassa olevat linkit uudelleen
-    description: Kun tämä on käytössä, jo muunnetut JW Library linkit muunnetaan uudelleen nykyisten muotoiluasetusten mukaan. Tämä mahdollistaa kaikkien linkkien päivittämisen vastaamaan uusimpia asetuksia.
+    description: Kun tämä on käytössä, jo muunnetut JW Library -linkit muunnetaan uudelleen nykyisten muotoiluasetusten mukaan. Tämä mahdollistaa kaikkien linkkien päivittämisen vastaamaan uusimpia asetuksia.
   bookLength:
     name: Linkin tekstin pituus
     description: Valitse linkin tekstin pituus
@@ -62,8 +62,8 @@ settings:
       name: Malliesiasutukset
       short: Linkki + lainaus
       plain: Linkki lainauksessa
-      foldable: Taitettava callout
-      expanded: Laajennettu callout
+      foldable: Taitettava Callout
+      expanded: Laajennettu Callout
     template:
       name: Lainausmalli
       description: 'Mukauta lainausmuotoa muuttujilla: {bibleRef}, {bibleRefLinked}, {quote}'
@@ -74,7 +74,7 @@ settings:
     description: Import a Bible EPUB once and use local chapter data for offline citation lookup.
     allowOnlineFallback:
       name: Allow online fallback
-      description: If offline data is missing, allow the plugin to try the online citation provider.
+      description: Jos paikalliset tiedot puuttuvat, plugin voi hakea lainauksen verkosta.
     installedList:
       name: Asennetut offline-Raamatut
       description: Yksi offline-Raamattu voidaan asentaa kieltä kohden. Kieli tunnistetaan EPUB-metatiedoista.
@@ -88,8 +88,8 @@ settings:
       openFolder: Avaa offline-Raamatun kansio
 commands:
   linkUnlinkedBibleReferences: Linkitä linkittömät raamatunviitteet
-  convertToJWLibraryLinks: Muunna valitun tekstin linkit JW-kirjastolinkkiksi
-  insertBibleQuotes: Lisää raamatunlainaukset JW-kirjastolinkeille
+  convertToJWLibraryLinks: Muunna valitun tekstin linkit JW Library -linkeiksi
+  insertBibleQuotes: Lisää raamatunlainaukset JW Library -linkeille
   insertBibleQuoteAtCursor: Lisää raamatunlainaus kursoriin
 convertSuggester:
   emptyStateText: Valitse muunnostyyppi
@@ -104,10 +104,10 @@ notices:
   pleaseSelectText: Valitse teksti muunnettavaksi
   noBibleReferencesFound: Ei raamatunviitteitä löytynyt
   bibleQuotesInserted: Raamatunlainaukset lisätty onnistuneesti
-  noBibleLinksFound: JW-kirjastolinkkejä ei löytynyt
+  noBibleLinksFound: JW Library -linkkejä ei löytynyt
   bibleQuotesInsertedSelection: Raamatunlainaukset lisätty valinnalle
   bibleQuoteInsertedAtCursor: Raamatunlainaus lisätty kursoriin
-  noBibleLinkAtCursor: JW-kirjastolinkkiä ei löytynyt kursorista
+  noBibleLinkAtCursor: JW Library -linkkiä ei löytynyt kursorista
   bibleQuoteAlreadyExists: Raamatunlainaus on jo olemassa
   errorInsertingQuotes: Virhe raamatunlainausten lisäämisessä
   bibleQuoteFetchFailed: Raamatuntekstiä ei voitu hakea — yritä uudelleen
@@ -133,20 +133,20 @@ errors:
   invalidVerseFormat: Virheellinen jaeformaatti
   invalidReferenceFormat: Virheellinen viiteformaatti
   unsupportedLanguage: Ei tuettu kieli
-  offlineBibleNotInstalled: Offline-Raamattua ei ole asennettu kielelle {{language}}. Tuo Raamattu-EPUB asetuksissa ottaaksesi offline-lainaukset käyttöön.
+  offlineBibleNotInstalled: Offline-Raamattua ei ole asennettu kielelle {{language}}. Tuo Raamattu-EPUB Settings-valikossa ottaaksesi offline-lainaukset käyttöön.
   offlineBibleVerseMissing: Pyydetyt jakeet puuttuvat tai ovat lukukelvottomia offline-Raamatussa kielelle {{language}}.
   offlineBibleLookupFailed: Offline-Raamatun haku epäonnistui.
   onlineFallbackDisabled: Online-vaihtoehto on poistettu käytöstä.
 migration:
   title: "Päivitä vanhat raamatunlinkit"
   description: "Etsi vanhoja raamatunlinkkejä Markdown-muistiinpanoista. Muut linkit säilyvät ennallaan."
-  scan: "Tarkista holvi"
-  command: "Etsi holvista vanhoja raamatunlinkkejä"
+  scan: "Tarkista Vault"
+  command: "Etsi vanhoja raamatunlinkkejä kohteesta Vault"
   busy: "Käsitellään…"
   count: "Linkkejä: {{links}} · Muistiinpanoja: {{notes}}"
   open: "Avaa raamatunkohta"
   rewrite: "Korvaa kaikki"
-  warning: "Varmuuskopioi holvi ensin. Luetellut raamatunlinkit korvataan jw.org-sivuston HTTPS-linkeillä. Kaikkia muutoksia ei voi kumota kerralla."
+  warning: "Varmuuskopioi Vault ensin. Luetellut raamatunlinkit korvataan jw.org-sivuston HTTPS-linkeillä. Kaikkia muutoksia ei voi kumota kerralla."
   cancel: "Peruuta"
   retry: "Joitakin muistiinpanoja tai asetuksia ei voitu käsitellä. Tarkista uudelleen."
   done: "Vanhoja raamatunlinkkejä ei ole jäljellä."

@@ -281,7 +281,7 @@ test('preview and cancel do not edit notes and approval triggers a fresh verific
     this.onChooseItem(first, new MouseEvent('click'));
   });
   render();
-  await actions.get('Scan vault')!();
+  await actions.get('Scan Vault')!();
   render();
   await actions.get('Open passage')!();
   expect(open).toHaveBeenCalledWith(web);

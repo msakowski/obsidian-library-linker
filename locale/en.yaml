@@ -133,20 +133,20 @@ errors:
   invalidVerseFormat: Invalid verse format
   invalidReferenceFormat: Invalid reference format
   unsupportedLanguage: Unsupported language
-  offlineBibleNotInstalled: No offline Bible is installed for {{language}}. Import a Bible EPUB in settings to enable offline quotes.
+  offlineBibleNotInstalled: No offline Bible is installed for {{language}}. Import a Bible EPUB in Settings to enable offline quotes.
   offlineBibleVerseMissing: The requested verses are missing or unreadable in the offline Bible for {{language}}.
   offlineBibleLookupFailed: Offline Bible lookup failed.
   onlineFallbackDisabled: Online fallback is disabled.
 migration:
   title: "Update old Bible links"
   description: "Scan Markdown notes for old Bible links. Other links stay unchanged."
-  scan: "Scan vault"
-  command: "Scan vault for old Bible links"
+  scan: "Scan Vault"
+  command: "Scan Vault for old Bible links"
   busy: "Working…"
   count: "Links: {{links}} · Notes: {{notes}}"
   open: "Open passage"
   rewrite: "Rewrite all"
-  warning: "Back up your vault first. This replaces the listed Bible links with HTTPS links to jw.org. There is no vault-wide undo."
+  warning: "Back up your Vault first. This replaces the listed Bible links with HTTPS links to jw.org. You cannot undo all changes at once."
   cancel: "Cancel"
   retry: "Some notes or settings could not be processed. Scan again."
   done: "No old Bible links remain."

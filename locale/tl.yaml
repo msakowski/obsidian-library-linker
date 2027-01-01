@@ -62,7 +62,7 @@ settings:
       name: Mga preset na template
       short: Link + sipi
       plain: Link sa sipi
-      foldable: Naitutupig na Callout
+      foldable: Natitiklop na Callout
       expanded: Pinalawak na Callout
     template:
       name: Template ng sipi
@@ -133,20 +133,20 @@ errors:
   invalidVerseFormat: Hindi wastong format ng talata
   invalidReferenceFormat: Hindi wastong format ng reperensiya
   unsupportedLanguage: Hindi suportadong wika
-  offlineBibleNotInstalled: 'Walang naka-install na offline na Bibliya para sa {{language}}. Mag-import ng Bible EPUB sa mga setting upang paganahin ang mga offline na sipi.'
+  offlineBibleNotInstalled: 'Walang naka-install na offline na Bibliya para sa {{language}}. Mag-import ng Bible EPUB sa Settings upang paganahin ang mga offline na sipi.'
   offlineBibleVerseMissing: 'Ang mga hinihinging talata ay wala o hindi nababasa sa offline na Bibliya para sa {{language}}.'
   offlineBibleLookupFailed: Nabigo ang paghahanap sa offline na Bibliya.
   onlineFallbackDisabled: Naka-disable ang online na fallback.
 migration:
   title: "I-update ang mga lumang link sa Bibliya"
   description: "Hanapin ang mga lumang link sa Bibliya sa mga Markdown note. Hindi mababago ang ibang link."
-  scan: "I-scan ang vault"
-  command: "Maghanap ng mga lumang link sa Bibliya sa vault"
+  scan: "I-scan ang Vault"
+  command: "Maghanap ng mga lumang link sa Bibliya sa Vault"
   busy: "Pinoproseso…"
   count: "Mga link: {{links}} · Mga note: {{notes}}"
   open: "Buksan ang teksto"
   rewrite: "Palitan lahat"
-  warning: "I-back up muna ang vault. Papalitan ang mga link sa Bibliya sa listahan ng mga HTTPS link sa jw.org. Hindi puwedeng i-undo nang sabay-sabay ang mga pagbabago."
+  warning: "I-back up muna ang Vault. Papalitan ang mga link sa Bibliya sa listahan ng mga HTTPS link sa jw.org. Hindi puwedeng i-undo nang sabay-sabay ang mga pagbabago."
   cancel: "Kanselahin"
   retry: "May mga note o setting na hindi naproseso. Mag-scan ulit."
   done: "Wala nang lumang link sa Bibliya."

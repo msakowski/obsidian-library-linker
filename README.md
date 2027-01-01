@@ -10,14 +10,14 @@ Creating, scanning and updating links work offline. Following a link, including 
 
 ## Update old Bible links
 
-1. Back up your vault and let sync finish. In **Settings → JW Library Linker**, select **Scan vault**. This only reads Markdown notes. No notes change during a scan.
+1. Back up your vault and let sync finish. In **Settings → JW Library Linker**, select **Scan Vault**. This only reads Markdown notes. No notes change during a scan.
 2. Check the link and note counts. Select **Open passage** to search by passage or note path and open a result using its new URL. You can leave the old links in place.
 3. Choose **Rewrite all** and confirm to change the matched URLs. Cancel to leave the notes untouched. Each note is updated separately. There is no single undo for the vault.
-4. The plugin scans again. If a link changed during review or a file failed, check the notes and run **Scan vault** again. Completed edits are kept.
+4. The plugin scans again. If a link changed during review or a file failed, check the notes and run **Scan Vault** again. Completed edits are kept.
 
 The scan finds manual and generated `jwlibrary:///finder?bible=…` destinations, including verse ranges and whole chapters. It checks the reference against the New World Translation and keeps the existing labels, titles, language, edition and query order. Each destination counts once, including a reference definition shared by several links. It skips non-Bible links, properties, code, ambiguous targets and unsupported parameters. It does not convert publication or media links in bulk.
 
-After a complete scan finds no eligible links, the box disappears for this vault. Only a count and completion flag are saved in plugin settings. If older notes arrive later, run **Scan vault for old Bible links** from the command palette. Matches bring the box back.
+After a complete scan finds no eligible links, the box disappears for this vault. Only a count and completion flag are saved in plugin settings. If older notes arrive later, run **Scan Vault for old Bible links** from the command palette. Matches bring the box back.
 
 ## Supported Languages
 
@@ -175,7 +175,7 @@ Off by default. When turned on, choosing "Create link" in silent mode or with `/
 
 | Command                                        | Description                                                |
 | ---------------------------------------------- | ---------------------------------------------------------- |
-| Scan vault for old Bible links                 | Find old Bible links and reopen migration when needed      |
+| Scan Vault for old Bible links                 | Find old Bible links and reopen migration when needed      |
 | Link unlinked Bible references                 | Convert plain text references in selection to links        |
 | Convert links in selection to JW Library links | Convert jwpub/web links to JW Library format               |
 | Insert Bible quotes for JW Library links       | Fetch and insert Bible text for links in selection or note |

@@ -9,7 +9,7 @@ settings:
     name: Zadrži tekst linka
     description: Kada je omogućeno, trenutni tekst linka bit će zadržan prilikom pretvaranja biblijskog teksta
     keepCurrentStructure: Zadrži trenutnu strukturu
-    usePluginSettings: Koristi postavke dodatka
+    usePluginSettings: Koristi postavke za plugin
   noLanguageParameter:
     name: Izradi linkove neovisno o jeziku
     description: Kada je omogućeno, jezični parametar se ne dodaje na link. Linkovi se otvaraju na jeziku JW Library aplikacije
@@ -62,8 +62,8 @@ settings:
       name: Predlošci predložaka
       short: Link + citat
       plain: Link u citatu
-      foldable: Sklopivi okvir
-      expanded: Prošireni okvir
+      foldable: Sklopivi Callout
+      expanded: Prošireni Callout
     template:
       name: Predložak citata
       description: 'Prilagodite format citata pomoću varijabli: {bibleRef}, {bibleRefLinked}, {quote}'
@@ -74,7 +74,7 @@ settings:
     description: Import a Bible EPUB once and use local chapter data for offline citation lookup.
     allowOnlineFallback:
       name: Allow online fallback
-      description: If offline data is missing, allow the plugin to try the online citation provider.
+      description: Ako nedostaju izvanmrežni podaci, plugin može potražiti citat na internetu.
     installedList:
       name: Instalirane izvanmrežne Biblije
       description: Po jeziku se može instalirati jedna izvanmrežna Biblija. Jezik se otkriva iz EPUB metapodataka.
@@ -133,20 +133,20 @@ errors:
   invalidVerseFormat: Nevažeći format retka
   invalidReferenceFormat: Nevažeći format reference
   unsupportedLanguage: Nepodržani jezik
-  offlineBibleNotInstalled: Nije instalirana izvanmrežna Biblija za {{language}}. Uvezite EPUB Biblije u postavkama kako biste omogućili izvanmrežne citate.
+  offlineBibleNotInstalled: Nije instalirana izvanmrežna Biblija za {{language}}. Uvezite EPUB Biblije u odjeljku Settings kako biste omogućili izvanmrežne citate.
   offlineBibleVerseMissing: Traženi retci nedostaju ili su nečitljivi u izvanmrežnoj Bibliji za {{language}}.
   offlineBibleLookupFailed: Pretraživanje izvanmrežne Biblije nije uspjelo.
   onlineFallbackDisabled: Mrežna zamjena je onemogućena.
 migration:
   title: "Ažuriraj stare biblijske poveznice"
   description: "Pronađi stare biblijske poveznice u Markdown bilješkama. Ostale se neće promijeniti."
-  scan: "Pretraži trezor"
-  command: "Pronađi stare biblijske poveznice u trezoru"
+  scan: "Pretraži Vault"
+  command: "Pretraži Vault i pronađi stare biblijske poveznice"
   busy: "Obrada…"
   count: "Poveznice: {{links}} · Bilješke: {{notes}}"
   open: "Otvori redak"
   rewrite: "Zamijeni sve"
-  warning: "Prvo napravi sigurnosnu kopiju. Navedene biblijske poveznice zamijenit će se HTTPS poveznicama na jw.org. Sve promjene nije moguće poništiti odjednom."
+  warning: "Prvo izradi sigurnosnu kopiju za Vault. Navedene biblijske poveznice zamijenit će se HTTPS poveznicama na jw.org. Sve promjene nije moguće poništiti odjednom."
   cancel: "Odustani"
   retry: "Neke bilješke ili postavke nije bilo moguće obraditi. Ponovi pretragu."
   done: "Nema više starih biblijskih poveznica."

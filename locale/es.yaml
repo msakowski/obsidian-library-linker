@@ -9,7 +9,7 @@ settings:
     name: Conservar texto del enlace
     description: Si está activado, se conservará el texto actual del enlace al convertir textos bíblicos
     keepCurrentStructure: Conservar estructura actual
-    usePluginSettings: Usar configuración del complemento
+    usePluginSettings: Usar la configuración del plugin
   noLanguageParameter:
     name: Crear enlaces sin idioma específico
     description: Si está activado, no se añadirá ningún parámetro de idioma al enlace. Los enlaces se abrirán en el idioma correspondiente de JW Library
@@ -74,7 +74,7 @@ settings:
     description: Import a Bible EPUB once and use local chapter data for offline citation lookup.
     allowOnlineFallback:
       name: Allow online fallback
-      description: If offline data is missing, allow the plugin to try the online citation provider.
+      description: Si faltan datos sin conexión, permite que el plugin busque la cita en línea.
     installedList:
       name: Biblias sin conexión instaladas
       description: Se puede instalar una Biblia sin conexión por idioma. El idioma se detecta a partir de los metadatos del EPUB.
@@ -88,8 +88,8 @@ settings:
       openFolder: Abrir carpeta de la Biblia sin conexión
 commands:
   linkUnlinkedBibleReferences: Enlazar referencias bíblicas no enlazadas
-  convertToJWLibraryLinks: Convertir los enlaces de la selección en enlaces de la Biblioteca JW
-  insertBibleQuotes: Insertar citas bíblicas para enlaces de la Biblioteca JW
+  convertToJWLibraryLinks: Convertir los enlaces de la selección en enlaces de JW Library
+  insertBibleQuotes: Insertar citas bíblicas para enlaces de JW Library
   insertBibleQuoteAtCursor: Insertar cita bíblica en el cursor
 convertSuggester:
   emptyStateText: Selecciona un tipo de conversión
@@ -106,8 +106,8 @@ notices:
   bibleQuotesInserted: Citas bíblicas insertadas exitosamente
   bibleQuotesInsertedSelection: Citas bíblicas insertadas para la selección
   bibleQuoteInsertedAtCursor: Cita bíblica insertada en el cursor
-  noBibleLinksFound: No se encontraron enlaces de la Biblioteca JW
-  noBibleLinkAtCursor: No se encontró enlace de Biblioteca JW en el cursor
+  noBibleLinksFound: No se encontraron enlaces de JW Library
+  noBibleLinkAtCursor: No se encontró enlace de JW Library en el cursor
   bibleQuoteAlreadyExists: La cita bíblica ya existe
   errorInsertingQuotes: Error al insertar citas bíblicas
   bibleQuoteFetchFailed: No se pudo obtener el texto bíblico — inténtelo de nuevo
@@ -133,20 +133,20 @@ errors:
   invalidVerseFormat: Formato de versículo no válido
   invalidReferenceFormat: Formato de referencia no válido
   unsupportedLanguage: Idioma no compatible
-  offlineBibleNotInstalled: No hay una Biblia sin conexión instalada para {{language}}. Importe un EPUB de la Biblia en los ajustes para habilitar las citas sin conexión.
+  offlineBibleNotInstalled: No hay una Biblia sin conexión instalada para {{language}}. Importe un EPUB de la Biblia en Settings para habilitar las citas sin conexión.
   offlineBibleVerseMissing: Los versículos solicitados faltan o no se pueden leer en la Biblia sin conexión para {{language}}.
   offlineBibleLookupFailed: La búsqueda en la Biblia sin conexión falló.
   onlineFallbackDisabled: La alternativa en línea está desactivada.
 migration:
   title: "Actualizar enlaces bíblicos antiguos"
   description: "Buscar enlaces bíblicos antiguos en las notas Markdown. Los demás enlaces no cambiarán."
-  scan: "Analizar bóveda"
-  command: "Buscar enlaces bíblicos antiguos en la bóveda"
+  scan: "Analizar Vault"
+  command: "Buscar enlaces bíblicos antiguos en el Vault"
   busy: "Procesando…"
   count: "Enlaces: {{links}} · Notas: {{notes}}"
   open: "Abrir pasaje"
   rewrite: "Reemplazar todos"
-  warning: "Haz una copia de seguridad primero. Los enlaces bíblicos de la lista se reemplazarán por enlaces HTTPS a jw.org. No se puede deshacer en toda la bóveda a la vez."
+  warning: "Primero haz una copia de seguridad del Vault. Los enlaces bíblicos de la lista se reemplazarán por enlaces HTTPS a jw.org. No se pueden deshacer todos los cambios a la vez."
   cancel: "Cancelar"
   retry: "No se pudieron procesar algunas notas o ajustes. Vuelve a analizar."
   done: "No quedan enlaces bíblicos antiguos."
