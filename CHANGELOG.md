@@ -1,5 +1,17 @@
 # obsidian-library-linker
 
+## 0.20.0
+
+### Minor Changes
+
+- [#387](https://github.com/msakowski/obsidian-library-linker/pull/387) [`49f5576`](https://github.com/msakowski/obsidian-library-linker/commit/49f5576d8c47fc84414d5d962a762dbfbc1e0cb6) Thanks [@msakowski](https://github.com/msakowski)! - New links use `https://www.jw.org/finder` in place of `jwlibrary:///`. JW Library 26.12.1 on macOS no longer registers the old scheme. Update JW Library before migrating and test a passage on each device. If the device does not route JW.org links to the app, the link may open in a browser.
+
+  The plugin still recognizes old Bible links. To update existing notes, scan the vault in settings, preview a passage, back up your vault and choose **Rewrite all**. The optional migration preserves labels and language settings and skips publication and media links.
+
+### Patch Changes
+
+- [#387](https://github.com/msakowski/obsidian-library-linker/pull/387) [`49f5576`](https://github.com/msakowski/obsidian-library-linker/commit/49f5576d8c47fc84414d5d962a762dbfbc1e0cb6) Thanks [@msakowski](https://github.com/msakowski)! - Keep Obsidian terms such as Vault and Callout in English across all UI languages. Preserve the JW Library name in Spanish and Finnish.
+
 ## 0.19.0
 
 ### Minor Changes
